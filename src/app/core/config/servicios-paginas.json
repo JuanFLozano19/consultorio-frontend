@@ -1,0 +1,156 @@
+[
+  {
+    "slug": "consulta-medica-general",
+    "servicioId": 1,
+    "icono": "stethoscope",
+    "nombre": "Consulta médica general",
+    "h1": "Consulta médica general en Bogotá, con <em>tiempo para escucharte</em>",
+    "titulo": "Consulta médica general en Bogotá · Dr. Jeison Patiño",
+    "descripcion": "Consulta médica general particular en Bogotá, sin filas y sin afán. Te escucho, te examino y te explico cada síntoma, su posible causa, el manejo y cómo prevenir. Habital Medical Center, Cra. 18 # 80-74.",
+    "intro": "Una consulta particular donde sí hay tiempo para contar lo que sientes y salir entendiendo qué te pasa: qué puede estar causando tus síntomas, qué opciones de manejo hay y qué puedes hacer tú para cuidarte.",
+    "incluye": [
+      "Escucha sin afán: me cuentas qué sientes, desde cuándo y qué te preocupa.",
+      "Examen físico y toma de signos vitales.",
+      "Explicación clara de cada síntoma, su posible causa y la forma de manejo.",
+      "Tratamiento y, si hace falta, órdenes de exámenes o remisiones.",
+      "Recomendaciones de prevención y cuándo volver a control."
+    ],
+    "paraQuien": [
+      "Tienes un síntoma nuevo o uno que no se va.",
+      "Quieres hacer control de una condición que ya conoces.",
+      "Tienes resultados de exámenes y quieres entenderlos.",
+      "Buscas una segunda opinión explicada con calma."
+    ],
+    "faq": [
+      {
+        "p": "¿La consulta es por EPS?",
+        "r": "No. Es una consulta particular: agendas directamente por WhatsApp, sin autorizaciones ni filas."
+      },
+      {
+        "p": "¿Qué debo llevar?",
+        "r": "Tus exámenes recientes, la lista de medicamentos que tomas (con dosis) y las preguntas que quieras hacer. En la página tienes la herramienta «Prepara tu consulta» para anotarlas."
+      },
+      {
+        "p": "¿Cuánto cuesta?",
+        "r": "Escríbenos por WhatsApp y te damos la información actualizada de la consulta y los horarios disponibles."
+      }
+    ],
+    "video": { "archivo": "consejos-con-tiempo", "titulo": "Con tiempo para escucharte" },
+    "mensaje": "Hola Dr. Patiño, quiero agendar una consulta médica general."
+  },
+  {
+    "slug": "chequeo-preventivo",
+    "servicioId": 3,
+    "icono": "heart",
+    "nombre": "Chequeo preventivo",
+    "h1": "Chequeo preventivo: revisa tu salud <em>antes</em> de que algo duela",
+    "titulo": "Chequeo médico preventivo en Bogotá · Dr. Jeison Patiño",
+    "descripcion": "Chequeo médico preventivo particular en Bogotá: presión, peso, hábitos y factores de riesgo, con un plan claro para cuidarte. Agenda por WhatsApp con el Dr. Jeison Patiño.",
+    "intro": "El chequeo preventivo es para cuando te sientes bien. Algunas condiciones, como la presión alta, pueden no dar síntomas por mucho tiempo; revisarte a tiempo te permite actuar antes.",
+    "incluye": [
+      "Historia clínica: tus antecedentes y los de tu familia.",
+      "Signos vitales: presión arterial, peso, talla e índice de masa corporal.",
+      "Revisión de hábitos: sueño, alimentación, actividad física, tabaco y alcohol.",
+      "Exámenes que correspondan según tu edad y tus factores de riesgo.",
+      "Un plan preventivo claro y la fecha de tu próximo control."
+    ],
+    "paraQuien": [
+      "Hace más de un año no te revisas.",
+      "En tu familia hay casos de presión alta, diabetes o enfermedades del corazón.",
+      "Quieres empezar a hacer ejercicio y prefieres hacerlo con una valoración.",
+      "Simplemente quieres saber cómo estás."
+    ],
+    "faq": [
+      {
+        "p": "¿Cada cuánto debo hacerme un chequeo?",
+        "r": "Depende de tu edad, tus antecedentes y tus hábitos. En la consulta definimos juntos cuándo volver."
+      },
+      {
+        "p": "¿Y si algo sale alterado?",
+        "r": "Te explico qué significa, qué se hace y te acompaño con el seguimiento o la remisión que haga falta."
+      },
+      {
+        "p": "¿Necesito ir en ayunas?",
+        "r": "Para la consulta no. Si te piden exámenes de sangre, te indico cómo prepararte para cada uno."
+      }
+    ],
+    "video": { "archivo": "consejos-5-preguntas", "titulo": "5 preguntas para tu médico" },
+    "mensaje": "Hola Dr. Patiño, quiero agendar un chequeo preventivo."
+  },
+  {
+    "slug": "certificados-medicos",
+    "servicioId": 4,
+    "icono": "document",
+    "nombre": "Certificados médicos",
+    "h1": "Certificados médicos, <em>después de una valoración</em>",
+    "titulo": "Certificados médicos en Bogotá · Dr. Jeison Patiño",
+    "descripcion": "Certificados médicos en Bogotá expedidos después de una valoración médica, en consulta particular y sin filas. Escríbenos por WhatsApp para confirmar el tipo de certificado que necesitas.",
+    "intro": "Los certificados se expiden después de valorarte en consulta: el documento refleja lo que encontramos en tu examen. Escríbenos antes para confirmar el tipo de certificado que necesitas y qué debes traer.",
+    "incluye": [
+      "Valoración médica completa antes de expedir el certificado.",
+      "Revisión de tus antecedentes y, si hace falta, de exámenes previos.",
+      "Certificado firmado por el médico, con lo encontrado en la valoración.",
+      "Orientación si necesitas algún examen adicional."
+    ],
+    "paraQuien": [
+      "Te pidieron un certificado de salud para un trámite, estudio o trabajo.",
+      "Vas a empezar una actividad física o deportiva y te piden un certificado.",
+      "Necesitas un soporte médico de tu estado de salud."
+    ],
+    "faq": [
+      {
+        "p": "¿Se pueden expedir sin consulta?",
+        "r": "No. Todo certificado requiere una valoración médica; así se protege tu salud y la validez del documento."
+      },
+      {
+        "p": "¿Qué tipo de certificados expiden?",
+        "r": "Escríbenos por WhatsApp qué te pidieron y te confirmamos si lo podemos expedir y qué debes traer."
+      },
+      {
+        "p": "¿Me lo entregan el mismo día?",
+        "r": "Si la valoración no requiere exámenes adicionales, normalmente sí. Te lo confirmamos al agendar."
+      }
+    ],
+    "video": { "archivo": "consejos-preguntale-1", "titulo": "Pregúntale al doctor" },
+    "mensaje": "Hola Dr. Patiño, necesito un certificado médico. ¿Qué debo hacer?"
+  },
+  {
+    "slug": "actividad-fisica-y-salud",
+    "servicioId": 2,
+    "icono": "pulse",
+    "nombre": "Asesoría en actividad física y salud",
+    "h1": "Asesoría en actividad física: <em>moverte también es medicina</em>",
+    "titulo": "Asesoría en actividad física y salud en Bogotá · Dr. Jeison Patiño",
+    "descripcion": "Plan de ejercicio a tu medida con un médico Máster en Actividad Física y Salud: tipo, intensidad, frecuencia y repeticiones según tu valoración. Consulta particular en Bogotá.",
+    "intro": "Un plan de ejercicio hecho a tu medida, después de una valoración médica. Respaldado por un Máster en Actividad Física y Salud y por las recomendaciones de la Organización Mundial de la Salud.",
+    "incluye": [
+      "Valoración médica y revisión de tus antecedentes antes de empezar.",
+      "Tu plan por escrito: tipo de ejercicio, intensidad, frecuencia y repeticiones.",
+      "Metas realistas según tu punto de partida y tu tiempo disponible.",
+      "Señales para saber cuándo bajar el ritmo o consultar.",
+      "Seguimiento para ajustar el plan a medida que avanzas."
+    ],
+    "paraQuien": [
+      "Llevas mucho tiempo sin moverte y no sabes por dónde empezar.",
+      "Tienes una condición de salud y quieres hacer ejercicio de forma segura.",
+      "Ya entrenas y quieres un plan con criterio médico.",
+      "Quieres mejorar tu energía, tu sueño o tu condición física."
+    ],
+    "faq": [
+      {
+        "p": "¿Cuánto ejercicio recomienda la OMS?",
+        "r": "Para adultos, entre 150 y 300 minutos a la semana de actividad moderada (o 75–150 de intensa), más 2 días de fuerza. Si estás empezando, se llega poco a poco."
+      },
+      {
+        "p": "¿Necesito ir a un gimnasio?",
+        "r": "No necesariamente. El plan se arma con lo que tienes a mano: caminar, ejercicios en casa, bicicleta o el gimnasio si ya vas."
+      },
+      {
+        "p": "¿Sirve si tengo presión alta o diabetes?",
+        "r": "Moverse suele ayudar, pero primero hay que valorarte para definir el tipo y la intensidad que te convienen."
+      }
+    ],
+    "video": { "archivo": "sabias-que-11", "titulo": "¿Sabías que…? Pequeños hábitos" },
+    "mensaje": "Hola Dr. Patiño, quiero una asesoría en actividad física."
+  }
+]

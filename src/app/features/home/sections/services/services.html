@@ -18,6 +18,9 @@
           <span class="svc__icon"><app-icon [name]="s.icono" [size]="34" /></span>
           <h3>{{ s.nombre }}</h3>
           <p>{{ s.descripcion }}</p>
+          @if (slug(s.id); as sl) {
+            <a class="svc__mas" [routerLink]="['/servicios', sl]">Ver más del servicio</a>
+          }
           <a class="svc__link" href="#reserva">
             Agendar
             <svg

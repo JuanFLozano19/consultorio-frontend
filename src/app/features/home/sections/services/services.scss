@@ -104,6 +104,14 @@ p {
   font-size: 16px;
   flex: 1;
 }
+.svc__mas {
+  position: relative;
+  z-index: 1;
+  color: var(--clay);
+  font-weight: 500;
+  font-size: 15px;
+  text-underline-offset: 4px;
+}
 .svc__link {
   display: inline-flex;
   align-items: center;

@@ -25,6 +25,11 @@ export const routes: Routes = [
   },
   ...(SITE.features.citasEnLinea ? adminRoutes : []),
   {
+    path: 'servicios/:slug',
+    loadComponent: () => import('./features/servicios/servicio.page').then((m) => m.ServicioPage),
+    title: 'Servicios · Dr. Jeison Patiño',
+  },
+  {
     path: 'privacidad',
     loadComponent: () => import('./features/legal/privacidad.page').then((m) => m.PrivacidadPage),
     title: 'Aviso de privacidad · Dr. Jeison Patiño',
