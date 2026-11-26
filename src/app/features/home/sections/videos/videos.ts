@@ -8,7 +8,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { hoyTemporada, temporadaActiva } from '../../../../core/config/temporada';
-import { CategoriaVideo, VIDEOS, categoriasVisibles } from '../../../../core/config/videos';
+import {
+  CategoriaVideo,
+  VIDEOS,
+  categoriasVisibles,
+  cuantos,
+} from '../../../../core/config/videos';
 import { Reveal } from '../../../../shared/directives/reveal';
 
 /** Videos cortos (Reels) por categoría; se reproducen al tocarlos, uno a la vez. */
@@ -26,7 +31,10 @@ import { Reveal } from '../../../../shared/directives/reveal';
           <div class="section-head" appReveal>
             <p class="eyebrow">Videos</p>
             <h2 id="videos-titulo">Salud en <em>un minuto</em></h2>
-            <p>Mitos, datos curiosos y un poco de humor. Tócalos para verlos con sonido.</p>
+            <p>
+              Mitos, datos curiosos, palabras médicas explicadas, casos para pensar y un poco de
+              humor. Tócalos para verlos con sonido.
+            </p>
           </div>
           <div class="flechas" [appReveal]="100">
             <button type="button" (click)="mover(-1)" aria-label="Videos anteriores">←</button>
@@ -46,10 +54,12 @@ import { Reveal } from '../../../../shared/directives/reveal';
               (click)="elegir(c.id)"
               (keydown)="teclado($event)"
             >
-              {{ c.nombre }}
+              {{ c.nombre }} <span class="n" aria-hidden="true">{{ c.n }}</span>
             </button>
           }
         </div>
+
+        <p class="desc" aria-live="polite">{{ descripcion() }}</p>
 
         <div
           #pista
@@ -143,8 +153,29 @@ import { Reveal } from '../../../../shared/directives/reveal';
           background: var(--slate-ink);
           border-color: var(--slate-ink);
           color: var(--on-slate);
+          .n {
+            background: var(--clay);
+            color: #fff;
+          }
         }
       }
+      .n {
+        display: inline-grid;
+        place-items: center;
+        min-width: 22px;
+        height: 22px;
+        margin-left: 6px;
+        padding: 0 6px;
+        border-radius: 999px;
+        background: var(--line);
+        font-size: 12px;
+        font-weight: 600;
+      }
+    }
+    .desc {
+      margin: -8px 0 18px;
+      color: var(--muted);
+      font-size: 15px;
     }
     .pista {
       display: grid;
@@ -202,6 +233,16 @@ import { Reveal } from '../../../../shared/directives/reveal';
       .flechas {
         display: none;
       }
+      .tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-inline: -20px;
+        padding: 2px 20px 6px;
+        scrollbar-width: none;
+        button {
+          flex: none;
+        }
+      }
       .pista {
         grid-auto-columns: 62vw;
         margin-inline: -20px;
@@ -214,14 +255,25 @@ import { Reveal } from '../../../../shared/directives/reveal';
 export class Videos {
   private readonly pista = viewChild.required<ElementRef<HTMLElement>>('pista');
   protected readonly navidad = temporadaActiva(hoyTemporada());
-  protected readonly categorias = categoriasVisibles(this.navidad);
+  protected readonly categorias = categoriasVisibles(this.navidad).map((c) => ({
+    ...c,
+    n: cuantos(c.id),
+  }));
   protected readonly activa = signal<CategoriaVideo>(this.categorias[0].id);
   protected readonly lista = computed(() => VIDEOS.filter((v) => v.categoria === this.activa()));
+  protected readonly descripcion = computed(
+    () => this.categorias.find((c) => c.id === this.activa())?.desc ?? '',
+  );
 
   protected elegir(id: CategoriaVideo): void {
     this.pausarTodos();
     this.activa.set(id);
     this.pista().nativeElement.scrollTo({ left: 0 });
+    const tab = document.getElementById('tab-' + id);
+    const fila = tab?.parentElement;
+    if (tab && fila) {
+      fila.scrollTo({ left: tab.offsetLeft - fila.clientWidth / 2 + tab.clientWidth / 2 });
+    }
   }
 
   /** Flechas izquierda/derecha entre pestañas (patrón de pestañas accesible). */
