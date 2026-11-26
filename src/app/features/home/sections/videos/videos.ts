@@ -15,11 +15,12 @@ import {
   cuantos,
 } from '../../../../core/config/videos';
 import { Reveal } from '../../../../shared/directives/reveal';
+import { RouterLink } from '@angular/router';
 
 /** Videos cortos (Reels) por categoría; se reproducen al tocarlos, uno a la vez. */
 @Component({
   selector: 'app-videos',
-  imports: [Reveal, Adornos],
+  imports: [Reveal, Adornos, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="videos" class="band videos" aria-labelledby="videos-titulo">
@@ -59,7 +60,12 @@ import { Reveal } from '../../../../shared/directives/reveal';
           }
         </div>
 
-        <p class="desc" aria-live="polite">{{ descripcion() }}</p>
+        <p class="desc" aria-live="polite">
+          {{ descripcion() }}
+          @if (activa() === 'traduce') {
+            <a routerLink="/glosario">Ver el glosario completo →</a>
+          }
+        </p>
 
         <div
           #pista
@@ -176,6 +182,11 @@ import { Reveal } from '../../../../shared/directives/reveal';
       margin: -8px 0 18px;
       color: var(--muted);
       font-size: 15px;
+      a {
+        color: var(--clay);
+        font-weight: 600;
+        margin-left: 6px;
+      }
     }
     .pista {
       display: grid;

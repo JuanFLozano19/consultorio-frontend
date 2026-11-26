@@ -1,0 +1,203 @@
+[
+  {
+    "t": "Agudo",
+    "c": "consulta",
+    "d": "Que empezó hace poco y suele durar poco tiempo. Lo contrario de crónico."
+  },
+  { "t": "Analgésico", "c": "medicamentos", "d": "Medicamento para calmar el dolor." },
+  {
+    "t": "Antecedentes",
+    "c": "consulta",
+    "d": "Enfermedades, cirugías, alergias y hábitos que has tenido tú o tu familia. Ayudan a entender tu salud."
+  },
+  {
+    "t": "Antibiótico",
+    "c": "medicamentos",
+    "d": "Medicamento contra infecciones causadas por bacterias. No sirve contra virus como el de la gripa."
+  },
+  {
+    "t": "Antiinflamatorio",
+    "c": "medicamentos",
+    "d": "Medicamento que baja la inflamación y el dolor. Conviene usarlo solo con indicación médica."
+  },
+  {
+    "t": "Arritmia",
+    "c": "condiciones",
+    "d": "Cuando el corazón late con un ritmo irregular: muy rápido, muy lento o desordenado.",
+    "v": "traduce-3"
+  },
+  {
+    "t": "Artralgia",
+    "c": "sintomas",
+    "d": "Dolor en una o varias articulaciones (rodillas, muñecas, tobillos…)."
+  },
+  {
+    "t": "Asintomático",
+    "c": "consulta",
+    "d": "Que no da síntomas. Por eso existen los chequeos preventivos.",
+    "v": "traduce-1"
+  },
+  {
+    "t": "Astenia",
+    "c": "sintomas",
+    "d": "Cansancio o debilidad general, sensación de falta de energía."
+  },
+  { "t": "Bradicardia", "c": "condiciones", "d": "Cuando el corazón late más lento de lo normal." },
+  { "t": "Cefalea", "c": "sintomas", "d": "Dolor de cabeza.", "v": "traduce-1" },
+  {
+    "t": "Colesterol",
+    "c": "examenes",
+    "d": "Grasa que circula en la sangre. En exceso puede acumularse en las arterias; se mide con un examen de sangre."
+  },
+  {
+    "t": "Comorbilidad",
+    "c": "condiciones",
+    "d": "Cuando una persona tiene dos o más condiciones de salud al mismo tiempo."
+  },
+  {
+    "t": "Contraindicación",
+    "c": "medicamentos",
+    "d": "Situación en la que un medicamento o tratamiento no se debe usar porque puede hacer daño."
+  },
+  {
+    "t": "Crónico",
+    "c": "consulta",
+    "d": "Que dura mucho tiempo o vuelve a aparecer. Lo contrario de agudo.",
+    "v": "traduce-2"
+  },
+  {
+    "t": "Diagnóstico",
+    "c": "consulta",
+    "d": "Identificar qué condición o enfermedad explica lo que te pasa."
+  },
+  {
+    "t": "Disnea",
+    "c": "sintomas",
+    "d": "Sensación de falta de aire.",
+    "v": "traduce-2",
+    "alarma": true
+  },
+  { "t": "Disuria", "c": "sintomas", "d": "Dolor o ardor al orinar." },
+  {
+    "t": "Edema",
+    "c": "sintomas",
+    "d": "Hinchazón por acumulación de líquido, por ejemplo en los tobillos.",
+    "v": "traduce-3"
+  },
+  {
+    "t": "Efecto secundario",
+    "c": "medicamentos",
+    "d": "Efecto no buscado de un medicamento. Si notas alguno, coméntalo con tu médico."
+  },
+  {
+    "t": "Frecuencia cardíaca",
+    "c": "examenes",
+    "d": "Número de veces que late el corazón en un minuto; también se le dice pulso."
+  },
+  {
+    "t": "Gastritis",
+    "c": "condiciones",
+    "d": "Inflamación de la capa interna del estómago.",
+    "v": "traduce-2"
+  },
+  {
+    "t": "Glicemia",
+    "c": "examenes",
+    "d": "Nivel de azúcar (glucosa) en la sangre.",
+    "v": "traduce-1"
+  },
+  {
+    "t": "Hemograma",
+    "c": "examenes",
+    "d": "Examen de sangre que cuenta los glóbulos rojos, los glóbulos blancos y las plaquetas."
+  },
+  { "t": "Hiperglicemia", "c": "condiciones", "d": "Nivel de azúcar alto en la sangre." },
+  {
+    "t": "Hipertensión",
+    "c": "condiciones",
+    "d": "Presión arterial alta. Muchas veces no da síntomas.",
+    "v": "traduce-1"
+  },
+  {
+    "t": "Hipoglicemia",
+    "c": "condiciones",
+    "d": "Nivel de azúcar bajo en la sangre.",
+    "v": "traduce-3"
+  },
+  { "t": "Hipotensión", "c": "condiciones", "d": "Presión arterial baja." },
+  { "t": "Idiopático", "c": "consulta", "d": "De causa desconocida.", "v": "traduce-2" },
+  {
+    "t": "IMC",
+    "c": "examenes",
+    "d": "Índice de masa corporal: relación entre tu peso y tu estatura. Es una guía, no un diagnóstico por sí solo."
+  },
+  { "t": "Mialgia", "c": "sintomas", "d": "Dolor muscular." },
+  { "t": "Odinofagia", "c": "sintomas", "d": "Dolor al tragar." },
+  {
+    "t": "Pirosis",
+    "c": "sintomas",
+    "d": "Ardor en la boca del estómago o detrás del pecho, lo que muchos llaman acidez."
+  },
+  {
+    "t": "Presión diastólica",
+    "c": "examenes",
+    "d": "El número de abajo en la presión arterial: la presión cuando el corazón descansa entre latido y latido."
+  },
+  {
+    "t": "Presión sistólica",
+    "c": "examenes",
+    "d": "El número de arriba en la presión arterial: la presión cuando el corazón bombea."
+  },
+  {
+    "t": "Profilaxis",
+    "c": "consulta",
+    "d": "Medidas para prevenir una enfermedad.",
+    "v": "traduce-2"
+  },
+  {
+    "t": "Pronóstico",
+    "c": "consulta",
+    "d": "Cómo se espera que evolucione una condición.",
+    "v": "traduce-3"
+  },
+  { "t": "Prurito", "c": "sintomas", "d": "Picazón o rasquiña en la piel." },
+  { "t": "Rinorrea", "c": "sintomas", "d": "Secreción por la nariz; lo que solemos llamar mocos." },
+  {
+    "t": "Saturación de oxígeno",
+    "c": "examenes",
+    "d": "Porcentaje de oxígeno que lleva la sangre. Se mide con un aparatico en el dedo (oxímetro)."
+  },
+  {
+    "t": "Sedentarismo",
+    "c": "condiciones",
+    "d": "Moverse muy poco en el día a día.",
+    "v": "traduce-3"
+  },
+  {
+    "t": "Signos vitales",
+    "c": "examenes",
+    "d": "Mediciones básicas del cuerpo: presión arterial, pulso, respiración, temperatura y saturación de oxígeno."
+  },
+  {
+    "t": "Síncope",
+    "c": "sintomas",
+    "d": "Desmayo: pérdida breve del conocimiento.",
+    "alarma": true
+  },
+  {
+    "t": "Taquicardia",
+    "c": "condiciones",
+    "d": "Cuando el corazón late más rápido de lo normal.",
+    "v": "traduce-1"
+  },
+  {
+    "t": "Triglicéridos",
+    "c": "examenes",
+    "d": "Tipo de grasa de la sangre que se mide junto con el colesterol."
+  },
+  {
+    "t": "Vértigo",
+    "c": "sintomas",
+    "d": "Sensación de que todo gira a tu alrededor o de que tú giras."
+  }
+]

@@ -3,6 +3,8 @@ import { About } from './sections/about/about';
 import { Activity } from './sections/activity/activity';
 import { Booking } from './sections/booking/booking';
 import { Faq } from './sections/faq/faq';
+import { Descargables } from './sections/descargables/descargables';
+import { Preguntale } from './sections/preguntale/preguntale';
 import { Galeria } from './sections/galeria/galeria';
 import { Manifiesto } from './sections/manifiesto/manifiesto';
 import { Cinta } from './sections/cinta/cinta';
@@ -49,6 +51,8 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
     Temporada,
     Booking,
     Faq,
+    Descargables,
+    Preguntale,
     Instagram,
     Location,
     Footer,
@@ -110,6 +114,11 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
         <div id="preparar" class="diferido" style="--h-d: 887px; --h-m: 1260px"></div>
       }
       @defer (on viewport; prefetch on idle) {
+        <app-descargables />
+      } @placeholder {
+        <div id="descargables" class="diferido" style="--h-d: 900px; --h-m: 1500px"></div>
+      }
+      @defer (on viewport; prefetch on idle) {
         <app-booking />
       } @placeholder {
         <div id="reserva" class="diferido" style="--h-d: 1365px; --h-m: 2163px"></div>
@@ -123,6 +132,11 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
         <app-faq />
       } @placeholder {
         <div id="preguntas" class="diferido" style="--h-d: 669px; --h-m: 1112px"></div>
+      }
+      @defer (on viewport; prefetch on idle) {
+        <app-preguntale />
+      } @placeholder {
+        <div id="preguntale" class="diferido" style="--h-d: 700px; --h-m: 1200px"></div>
       }
       @defer (on viewport; prefetch on idle) {
         <app-noticias />
