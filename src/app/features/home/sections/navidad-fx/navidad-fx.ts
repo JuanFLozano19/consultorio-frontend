@@ -42,6 +42,9 @@ const CHISPAS = ['#f2b705', '#e2774a', '#2a8c82', '#c8553d', '#ffd23f'];
         </span>
       </div>
     }
+    @if (sorpresa()) {
+      <div class="sorpresa" role="status">🎁 ¡Encontraste la sorpresa! Feliz Navidad</div>
+    }
   `,
   styles: `
     :host {
@@ -53,7 +56,7 @@ const CHISPAS = ['#f2b705', '#e2774a', '#2a8c82', '#c8553d', '#ffd23f'];
     .saludo {
       position: absolute;
       left: 50%;
-      top: 96px;
+      top: 150px;
       width: min(440px, calc(100vw - 32px));
       transform: translateX(-50%);
       padding: 26px 28px 22px;
@@ -162,9 +165,23 @@ const CHISPAS = ['#f2b705', '#e2774a', '#2a8c82', '#c8553d', '#ffd23f'];
         opacity: 0.9;
       }
     }
+    .sorpresa {
+      position: absolute;
+      left: 50%;
+      bottom: 110px;
+      transform: translateX(-50%);
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: #c8553d;
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 16px 36px -12px rgb(0 0 0 / 0.5);
+      animation: entra 500ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    }
     @media (max-width: 560px) {
       .saludo {
-        top: 76px;
+        top: 132px;
       }
       .t {
         font-size: 38px;
@@ -177,6 +194,7 @@ export class NavidadFx {
   protected readonly saludo = saludoTemporada(this.hoy);
   protected readonly visible = signal(false);
   protected readonly saliendo = signal(false);
+  protected readonly sorpresa = signal(false);
   protected readonly luces = Array.from({ length: 12 }, (_, i) => COLORES[i % COLORES.length]);
   protected readonly brillos = Array.from({ length: 9 }, (_, i) => ({
     x: 6 + ((i * 37) % 88),
@@ -199,8 +217,16 @@ export class NavidadFx {
       } catch {
         /* sin almacenamiento: no mostrar */
       }
+      const raiz = document.documentElement;
+      raiz.classList.add('temporada');
       const quitar = iniciarChispitas();
+      const quitarSorpresa = iniciarSorpresaDelLogo(() => {
+        this.sorpresa.set(true);
+        setTimeout(() => this.sorpresa.set(false), 3200);
+      });
       destroy.onDestroy(() => {
+        raiz.classList.remove('temporada');
+        quitarSorpresa();
         quitar();
         clearTimeout(this.temporizador);
       });
@@ -255,4 +281,54 @@ function iniciarChispitas(): () => void {
     document.removeEventListener('pointerdown', alClic);
     capa.remove();
   };
+}
+
+const REGALOS = ['#e2774a', '#1d4e57', '#c8553d', '#4a6670', '#8a4b2e', '#2a8c82'];
+const LAZOS = ['#ffd23f', '#f6efe4', '#f0b893'];
+
+/** Si tocan el logo 5 veces seguidas, cae una lluvia de regalos. Devuelve cómo apagarla. */
+function iniciarSorpresaDelLogo(avisar: () => void): () => void {
+  let toques: number[] = [];
+  const alClic = (e: Event) => {
+    if (!(e.target as Element | null)?.closest?.('.brand__logo')) return;
+    const ahora = performance.now();
+    toques = [...toques.filter((t) => ahora - t < 2500), ahora];
+    if (toques.length < 5) return;
+    toques = [];
+    avisar();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) lluviaDeRegalos();
+  };
+  document.addEventListener('click', alClic, true);
+  return () => document.removeEventListener('click', alClic, true);
+}
+
+function lluviaDeRegalos(): void {
+  const capa = document.createElement('div');
+  capa.setAttribute('aria-hidden', 'true');
+  capa.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden';
+  document.body.appendChild(capa);
+  const alto = innerHeight;
+  for (let i = 0; i < 28; i++) {
+    const tam = 26 + Math.random() * 26;
+    const caja = REGALOS[i % REGALOS.length];
+    const lazo = LAZOS[i % LAZOS.length];
+    const d = document.createElement('div');
+    d.style.cssText = `position:absolute;top:-70px;left:${Math.random() * 96}%;width:${tam}px;height:${tam}px`;
+    d.innerHTML = `<svg viewBox="0 0 24 24" width="100%" height="100%"><rect x="3" y="9" width="18" height="13" rx="2" fill="${caja}"/><rect x="2" y="6" width="20" height="5" rx="1.5" fill="${caja}" opacity=".85"/><rect x="11" y="6" width="2.4" height="16" fill="${lazo}"/><path d="M12 6c-2.4-4.6-6-3.4-4.8-1.2S12 6 12 6zm0 0c2.4-4.6 6-3.4 4.8-1.2S12 6 12 6z" fill="${lazo}"/></svg>`;
+    capa.appendChild(d);
+    const giro = (Math.random() - 0.5) * 540;
+    d.animate(
+      [
+        { transform: 'translateY(0) rotate(0deg)' },
+        { transform: `translateY(${alto + 140}px) rotate(${giro}deg)` },
+      ],
+      {
+        duration: 1800 + Math.random() * 1400,
+        delay: Math.random() * 900,
+        easing: 'cubic-bezier(.45,.05,.55,.95)',
+        fill: 'both',
+      },
+    );
+  }
+  setTimeout(() => capa.remove(), 4300);
 }

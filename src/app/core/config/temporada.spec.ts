@@ -9,8 +9,9 @@ describe('avisoTemporada', () => {
   });
 
   it('antes de la novena no hay aviso (salvo el Día de Velitas)', () => {
-    expect(avisoTemporada(dia(2026, 12, 2))).toBeNull();
-    expect(avisoTemporada(dia(2026, 12, 15))).toBeNull();
+    expect(avisoTemporada(dia(2026, 12, 2))?.etiqueta).toBe('Faltan 23 días para Navidad');
+    expect(avisoTemporada(dia(2026, 12, 15))?.etiqueta).toBe('Faltan 10 días para Navidad');
+    expect(avisoTemporada(dia(2026, 12, 15))?.accion?.destino).toBe('adviento');
     expect(avisoTemporada(dia(2026, 12, 16))?.etiqueta).toContain('Día 1');
   });
 

@@ -65,13 +65,17 @@ const LLAVE = 'aviso-temporada-cerrado';
           <span class="sep" aria-hidden="true">·</span>
           <span>{{ a.texto }}</span>
           @if (a.accion; as acc) {
-            <a
-              class="cta"
-              [href]="acc.destino === 'whatsapp' ? wa : ig"
-              target="_blank"
-              rel="noopener"
-              >{{ acc.texto }} →</a
-            >
+            @if (acc.destino === 'adviento') {
+              <a class="cta" href="#adviento">{{ acc.texto }} →</a>
+            } @else {
+              <a
+                class="cta"
+                [href]="acc.destino === 'whatsapp' ? wa : ig"
+                target="_blank"
+                rel="noopener"
+                >{{ acc.texto }} →</a
+              >
+            }
           }
         </p>
         <button type="button" class="cerrar" (click)="cerrar(a.clave)" aria-label="Cerrar aviso">

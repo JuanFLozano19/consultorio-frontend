@@ -20,7 +20,7 @@ export interface AvisoTemporada {
   clave: string;
   etiqueta: string;
   texto: string;
-  accion?: { texto: string; destino: 'instagram' | 'whatsapp' };
+  accion?: { texto: string; destino: 'instagram' | 'whatsapp' | 'adviento' };
   /** Ícono del aviso. */
   icono?: 'estrella' | 'vela' | 'regalo' | 'uvas' | 'confeti';
 }
@@ -161,7 +161,17 @@ export function avisoTemporada(hoy: Date, minutos = 0): AvisoTemporada | null {
       accion: { texto: 'Agenda por WhatsApp', destino: 'whatsapp' },
     };
   }
-  // Antes del 16 de diciembre no se anuncia la novena: el aviso aparece cuando empieza.
+  // 1 al 15 de diciembre: cuenta regresiva a Navidad y el regalo del día del calendario.
+  if (m === 12 && d <= 15) {
+    const faltan = 25 - d;
+    return {
+      clave: `cuenta-regresiva-${a}-${d}`,
+      etiqueta: `Faltan ${faltan} días para Navidad`,
+      texto: 'Abre el regalo de hoy en el calendario de adviento de la salud.',
+      accion: { texto: 'Abrir el regalo', destino: 'adviento' },
+      icono: 'regalo',
+    };
+  }
   return null;
 }
 

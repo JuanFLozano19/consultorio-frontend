@@ -1,0 +1,25 @@
+{
+  "name": "Dr. Jeison Patiño · Médico general",
+  "short_name": "Dr. Jeison",
+  "description": "Consulta médica general particular en Bogotá, con tiempo para escucharte.",
+  "lang": "es-CO",
+  "start_url": "/?app=1",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF8F3",
+  "theme_color": "#1D4E57",
+  "icons": [
+    { "src": "icons/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "icons/icono-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Agendar por WhatsApp", "url": "/#reserva" },
+    { "name": "Glosario médico", "url": "/glosario" }
+  ]
+}
