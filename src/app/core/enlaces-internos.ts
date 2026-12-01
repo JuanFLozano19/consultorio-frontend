@@ -10,6 +10,7 @@
  */
 export function iniciarEnlacesInternos(): void {
   if (typeof window === 'undefined') return;
+  irASeccionPedida();
 
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
@@ -76,4 +77,24 @@ function corregirAlTerminar(destinoInicial: HTMLElement): void {
     const delta = destino.getBoundingClientRect().top - margen;
     if (Math.abs(delta) > 6) window.scrollBy({ top: delta, behavior: 'auto' });
   }, 2400);
+}
+
+/**
+ * Enlaces desde redes (historias de Instagram, WhatsApp) que deben abrir una sección:
+ * `/?ir=adviento`. A diferencia del «#», solo se usa una vez: se quita de la dirección.
+ */
+function irASeccionPedida(): void {
+  const params = new URLSearchParams(location.search);
+  const id = params.get('ir');
+  if (!id || !/^[a-z0-9-]+$/.test(id)) return;
+  params.delete('ir');
+  const resto = params.toString();
+  history.replaceState(null, '', location.pathname + (resto ? `?${resto}` : ''));
+  let intentos = 0;
+  const buscar = () => {
+    const el = document.getElementById(id);
+    if (el) irA(el);
+    else if (++intentos < 20) setTimeout(buscar, 150);
+  };
+  setTimeout(buscar, 400);
 }
