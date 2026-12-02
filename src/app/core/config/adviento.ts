@@ -112,3 +112,56 @@ export function mensajePostal(para: string, de: string, url: string): string {
     `tu salud y los tuyos 🎄${firma}\n\nArma la tuya aquí: ${url}`
   );
 }
+
+/** Consejos de fin de año (25 de diciembre al 6 de enero), uno por día en rotación. */
+const FIN_DE_ANIO: ConsejoAdviento[] = [
+  {
+    titulo: 'Feliz Navidad',
+    texto: 'Hoy disfruta sin afán: come despacio y comparte sin pantallas.',
+  },
+  {
+    titulo: 'Retoma el movimiento',
+    texto: 'Una caminata después de las comidas de fiesta te ayuda a sentirte mejor.',
+  },
+  {
+    titulo: 'Plato balanceado',
+    texto: 'Llena la mitad del plato con verduras y frutas, también en las fiestas.',
+  },
+  { titulo: 'Brinda con medida', texto: 'Alterna con agua y, si tomas, no manejes.' },
+  {
+    titulo: 'Sin pólvora',
+    texto: 'Celebra con luces, música y abrazos: tus manos y tus ojos te lo agradecen.',
+  },
+  { titulo: 'Descansa', texto: 'Dormir bien también es un buen propósito para el año nuevo.' },
+  { titulo: 'Chequeo del año', texto: 'Arranca el año sabiendo cómo estás: agenda tu chequeo.' },
+];
+
+export interface ConsejoDelDia extends ConsejoAdviento {
+  etiqueta: string;
+}
+
+/** El consejo que lleva la carta de Papá Noel según la fecha (null fuera de temporada). */
+export function consejoDelDia(hoy: Date): ConsejoDelDia | null {
+  const m = hoy.getMonth() + 1;
+  const d = hoy.getDate();
+  if (m === 12 && d <= 24) return { etiqueta: `Consejo del día ${d}`, ...ADVIENTO[d - 1] };
+  const fin = m === 12 && d >= 25 ? d - 25 : m === 1 && d <= 6 ? d + 6 : -1;
+  if (fin < 0) return null;
+  return { etiqueta: 'Consejo de hoy', ...FIN_DE_ANIO[fin % FIN_DE_ANIO.length] };
+}
+
+/** 31 de diciembre y 1 de enero: la noche de Papá Noel trae fuegos artificiales (sin ruido). */
+export function esFinDeAnio(hoy: Date): boolean {
+  const m = hoy.getMonth() + 1;
+  const d = hoy.getDate();
+  return (m === 12 && d === 31) || (m === 1 && d === 1);
+}
+
+/** Nombre para la carta tomado de un enlace (?para=): solo letras y espacios, corto. */
+export function nombreDeCarta(valor: string | null | undefined): string {
+  return (valor ?? '')
+    .replace(/[^\p{L}\p{M} .'-]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 30);
+}

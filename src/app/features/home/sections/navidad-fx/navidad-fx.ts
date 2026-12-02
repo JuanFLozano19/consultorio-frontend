@@ -10,7 +10,12 @@ import {
 } from '@angular/core';
 import { PapaNoel } from './papa-noel';
 import { hoyTemporada, temporadaActiva } from '../../../../core/config/temporada';
-import { saludoTemporada } from '../../../../core/config/adviento';
+import {
+  consejoDelDia,
+  esFinDeAnio,
+  nombreDeCarta,
+  saludoTemporada,
+} from '../../../../core/config/adviento';
 
 /** Chispitas: colores con contraste sobre fondo claro y oscuro. */
 const CHISPAS = ['#f2b705', '#e2774a', '#2a8c82', '#c8553d', '#ffd23f'];
@@ -25,7 +30,14 @@ const CHISPAS = ['#f2b705', '#e2774a', '#2a8c82', '#c8553d', '#ffd23f'];
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <canvas #nieve class="nieve" aria-hidden="true"></canvas>
-    <app-papa-noel #noel [titulo]="titulo" [mensaje]="mensaje" />
+    <app-papa-noel
+      #noel
+      [titulo]="titulo"
+      [mensaje]="mensaje"
+      [para]="para"
+      [consejo]="consejo"
+      [fuegos]="fuegos"
+    />
     <button
       type="button"
       class="otra-vez"
@@ -188,6 +200,13 @@ export class NavidadFx {
   protected readonly mensaje = this.anioNuevo
     ? 'Empieza 2027 cuidándote: agenda tu chequeo y arranca el año sabiendo cómo estás. En el consultorio del Dr. Jeison Patiño te esperamos con tiempo para escucharte.'
     : 'Papá Noel pasó a recordarte que el mejor regalo es tu salud: disfruta las fiestas comiendo con medida, moviéndote, descansando y celebrando sin pólvora. En el consultorio del Dr. Jeison Patiño te esperamos con tiempo para escucharte.';
+  protected readonly consejo = consejoDelDia(this.hoy);
+  protected readonly fuegos = esFinDeAnio(this.hoy);
+  /** Quien abre un enlace compartido (?para=Ana) ve la carta con su nombre. */
+  protected readonly para =
+    typeof location === 'undefined'
+      ? ''
+      : nombreDeCarta(new URLSearchParams(location.search).get('para'));
   protected readonly sorpresa = signal(false);
   /** En celular el botón de Papá Noel solo aparece arriba, para no tapar contenido. */
   protected readonly lejos = signal(false);
@@ -206,7 +225,14 @@ export class NavidadFx {
       } catch {
         /* sin almacenamiento */
       }
-      const vuelo = primera ? setTimeout(() => this.noel().volar(true), 900) : undefined;
+      if (this.para) {
+        // Quitar el nombre de la dirección para que no quede al recargar o al compartir de nuevo.
+        const u = new URL(location.href);
+        u.searchParams.delete('para');
+        history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      }
+      const vuelo =
+        primera || this.para ? setTimeout(() => this.noel().volar(true), 900) : undefined;
       // Cada tanto vuelve a pasar a lo lejos, sin cartel, mientras la persona esté arriba.
       const repaso = setInterval(() => {
         if (document.visibilityState === 'visible' && scrollY < innerHeight * 0.8) {

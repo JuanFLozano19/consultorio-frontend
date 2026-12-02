@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   ElementRef,
   inject,
   input,
@@ -11,6 +12,7 @@ import {
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { SITE } from '../../../../core/config/site.config';
+import { ConsejoDelDia, nombreDeCarta } from '../../../../core/config/adviento';
 
 /** Reno galopando (mira a la izquierda). El primero lleva la nariz roja que brilla. */
 function reno(x: number, roja: boolean, k: number): string {
@@ -99,6 +101,7 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
   host: { '(document:keydown.escape)': 'cerrar()' },
   template: `
     <div class="noche" [class.on]="noche()" (click)="cerrar()" aria-hidden="true">
+      <canvas #fuegos class="fuegos"></canvas>
       <div class="luna"></div>
       @for (e of estrellas; track $index) {
         <i [style.left.%]="e.x" [style.top.%]="e.y" [style.--k]="e.k"></i>
@@ -164,7 +167,7 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
             <text x="92" y="29" text-anchor="middle">BOGOTÁ</text>
             <text x="92" y="41" text-anchor="middle">DIC · {{ anio }}</text>
           </svg>
-          <p class="para">Para ti · de parte de Papá Noel</p>
+          <p class="para">Para {{ nombre() || 'ti' }} · de parte de Papá Noel</p>
           <h2 id="pn-titulo" [attr.aria-label]="titulo()">
             @for (p of palabras(); track $index) {
               <span class="palabra" aria-hidden="true">
@@ -176,6 +179,13 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
             }
           </h2>
           <p class="msg">{{ mensaje() }}</p>
+          @if (consejo(); as c) {
+            <div class="nota">
+              <span class="etiqueta">🎁 {{ c.etiqueta }}</span>
+              <strong>{{ c.titulo }}</strong>
+              <span>{{ c.texto }}</span>
+            </div>
+          }
           <p class="adorno" aria-hidden="true"><span></span>✦<span></span></p>
           <div class="firma">
             <span>Con cariño,</span>
@@ -188,13 +198,30 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
             >
             <button type="button" class="btn seguir" (click)="cerrar()">Seguir viendo</button>
           </div>
-          <button type="button" class="compartir" (click)="compartir()">
-            {{
-              compartida()
-                ? '¡Listo! Gracias por compartir 💚'
-                : 'Enviarle esta carta a alguien que quieras 🎄'
-            }}
-          </button>
+          @if (!enviando()) {
+            <button type="button" class="abrir-envio" (click)="abrirEnvio()">
+              Envíale esta carta a alguien que quieras 🎄
+            </button>
+          } @else {
+            <form class="enviar" (submit)="$event.preventDefault(); compartir()">
+              <label for="pn-nombre">¿Para quién es? Le llegará con su nombre</label>
+              <div class="fila">
+                <input
+                  #campoNombre
+                  id="pn-nombre"
+                  autocomplete="off"
+                  maxlength="30"
+                  placeholder="Su nombre (opcional)"
+                  [value]="nombreEnvio()"
+                  (input)="escribirNombre($event)"
+                />
+                <button type="submit">Enviar</button>
+              </div>
+              @if (compartida()) {
+                <small role="status">¡Listo! Gracias por compartir 💚</small>
+              }
+            </form>
+          }
         </div>
         <span class="lacre" aria-hidden="true">JP</span>
       </div>
@@ -517,7 +544,7 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
       }
     }
     .para {
-      margin: 64px 0 2px;
+      margin: 50px 0 2px;
       font: 600 12px var(--body);
       letter-spacing: 0.22em;
       text-transform: uppercase;
@@ -559,7 +586,7 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin: 16px 0 8px;
+      margin: 12px 0 4px;
       color: #c9a227;
       font-size: 14px;
       span {
@@ -594,7 +621,7 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 14px;
       animation: aparece 500ms ease-out 1550ms both;
     }
     @keyframes aparece {
@@ -618,8 +645,36 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
     .btn:active {
       transform: scale(0.97);
     }
-    .compartir {
-      margin-top: 14px;
+    .nota {
+      position: relative;
+      display: grid;
+      gap: 2px;
+      max-width: 420px;
+      margin: 14px auto 0;
+      padding: 10px 16px;
+      border: 1.5px dashed #e2c46a;
+      border-radius: 10px;
+      background: #fff6d8;
+      transform: rotate(-1deg);
+      text-align: left;
+      animation: aparece 500ms ease-out 1300ms both;
+      .etiqueta {
+        font: 700 11px var(--body);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #8a4b2e;
+      }
+      strong {
+        font-size: 15.5px;
+        color: #1d4e57;
+      }
+      span:last-child {
+        font-size: 14.5px;
+        line-height: 1.45;
+      }
+    }
+    .abrir-envio {
+      margin-top: 12px;
       padding: 6px 10px;
       border: 0;
       background: none;
@@ -630,8 +685,62 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
       cursor: pointer;
       animation: aparece 500ms ease-out 1650ms both;
     }
-    .compartir:hover {
+    .abrir-envio:hover {
       color: #b3261e;
+    }
+    .enviar {
+      display: grid;
+      gap: 8px;
+      max-width: 380px;
+      margin: 14px auto 0;
+      padding-top: 12px;
+      border-top: 1px dashed rgb(138 75 46 / 0.35);
+      animation: aparece 360ms ease-out both;
+      label {
+        font: 600 14px var(--body);
+        color: #8a4b2e;
+      }
+      .fila {
+        display: flex;
+        gap: 8px;
+      }
+      input {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 14px;
+        border: 1.5px solid rgb(29 78 87 / 0.3);
+        border-radius: 999px;
+        background: #fffdf8;
+        color: #2b3a40;
+        font: 15px var(--body);
+      }
+      input:focus-visible {
+        outline: 2px solid #c8302c;
+        outline-offset: 1px;
+      }
+      button {
+        padding: 10px 18px;
+        border: 0;
+        border-radius: 999px;
+        background: #c8302c;
+        color: #fff;
+        font: 600 15px var(--body);
+        cursor: pointer;
+        transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      button:active {
+        transform: scale(0.96);
+      }
+      small {
+        color: #137a3d;
+        font-weight: 600;
+      }
+    }
+    .fuegos {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
     }
     .carta:focus {
       outline: none;
@@ -669,7 +778,9 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
       .msg,
       .firma,
       .acciones,
-      .compartir,
+      .nota,
+      .enviar,
+      .abrir-envio,
       .lacre,
       .noche i {
         animation: none;
@@ -682,12 +793,37 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
         right: 22px;
       }
       .carta {
-        top: 112px;
+        top: 96px;
         padding: 7px;
       }
       .papel {
-        max-height: calc(100dvh - 150px);
-        padding: 24px 18px 30px;
+        max-height: calc(100dvh - 128px);
+        padding: 20px 16px 30px;
+      }
+      .adorno,
+      .firma small {
+        display: none;
+      }
+      .firma {
+        margin-top: 10px;
+      }
+      .acciones {
+        flex-wrap: nowrap;
+        gap: 8px;
+        .btn {
+          padding: 12px 16px;
+          font-size: 14.5px;
+          white-space: nowrap;
+        }
+      }
+      .nota {
+        margin-top: 10px;
+        strong {
+          font-size: 14.5px;
+        }
+        span:last-child {
+          font-size: 13.5px;
+        }
       }
       .acebo {
         width: 58px;
@@ -706,9 +842,9 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
         top: 34px;
       }
       .para {
-        margin-top: 52px;
-        font-size: 11px;
-        letter-spacing: 0.16em;
+        margin-top: 54px;
+        font-size: 10.5px;
+        letter-spacing: 0.12em;
       }
       .msg {
         font-size: 15px;
@@ -748,6 +884,11 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
 export class PapaNoel {
   readonly titulo = input('¡La Navidad ha llegado!');
   readonly mensaje = input('');
+  /** Nombre que llega en el enlace de quien compartió la carta. */
+  readonly para = input('');
+  readonly consejo = input<ConsejoDelDia | null>(null);
+  /** 31 de diciembre y 1 de enero: fuegos artificiales sin ruido detrás de la carta. */
+  readonly fuegos = input(false);
   readonly cerrado = output<void>();
 
   // Dibujos fijos hechos por nosotros (no vienen del usuario): se marcan como seguros para conservar el SVG.
@@ -761,6 +902,11 @@ export class PapaNoel {
   protected readonly desde = signal(120);
   protected readonly anio = new Date().getFullYear();
   protected readonly compartida = signal(false);
+  /** Nombre de quien recibe esta carta (llega en el enlace). */
+  protected readonly nombre = computed(() => nombreDeCarta(this.para()));
+  /** Nombre que escribe la persona para enviarla a alguien más. */
+  protected readonly nombreEnvio = signal('');
+  protected readonly enviando = signal(false);
   /** Mientras dura el vuelo o la carta está abierta. */
   readonly enEscena = signal(false);
   protected readonly luces = Array.from(
@@ -790,6 +936,15 @@ export class PapaNoel {
   private readonly caja = viewChild.required<ElementRef<HTMLElement>>('regalo');
   private readonly sombra = viewChild.required<ElementRef<HTMLElement>>('sombra');
   private readonly cartaEl = viewChild<ElementRef<HTMLElement>>('carta');
+  private readonly campoNombre = viewChild<ElementRef<HTMLInputElement>>('campoNombre');
+  private readonly lienzoFuegos = viewChild.required<ElementRef<HTMLCanvasElement>>('fuegos');
+
+  constructor() {
+    effect((alLimpiar) => {
+      if (!this.noche() || !this.fuegos()) return;
+      alLimpiar(iniciarFuegos(this.lienzoFuegos().nativeElement));
+    });
+  }
   private focoPrevio: HTMLElement | null = null;
   private raf = 0;
   private relojes: ReturnType<typeof setTimeout>[] = [];
@@ -982,6 +1137,8 @@ export class PapaNoel {
   private mostrarCartel(): void {
     this.saliendo.set(false);
     this.compartida.set(false);
+    this.enviando.set(false);
+    this.nombreEnvio.set('');
     this.focoPrevio = document.activeElement as HTMLElement | null;
     this.cartel.set(true);
     // Llevar el foco a la carta para quien navega con teclado o lector de pantalla.
@@ -1004,9 +1161,23 @@ export class PapaNoel {
     }, 360);
   }
 
+  protected abrirEnvio(): void {
+    this.enviando.set(true);
+    setTimeout(() => this.campoNombre()?.nativeElement.focus(), 30);
+  }
+
+  protected escribirNombre(e: Event): void {
+    this.compartida.set(false);
+    this.nombreEnvio.set((e.target as HTMLInputElement).value.slice(0, 30));
+  }
+
+  /** Comparte el enlace; si lleva nombre, quien lo abre ve su carta con su nombre. */
   protected async compartir(): Promise<void> {
-    const url = location.origin + '/';
-    const texto = `🎄 ${this.titulo()} Papá Noel te dejó una carta en la página del Dr. Jeison Patiño, médico general: `;
+    const nombre = nombreDeCarta(this.nombreEnvio());
+    const url = location.origin + '/' + (nombre ? `?para=${encodeURIComponent(nombre)}` : '');
+    const texto =
+      `🎅 ${nombre ? nombre + ', ' : ''}Papá Noel te dejó una carta de Navidad ` +
+      'en la página del Dr. Jeison Patiño, médico general. Ábrela aquí: ';
     try {
       if (navigator.share) {
         await navigator.share({ title: this.titulo(), text: texto, url });
@@ -1094,6 +1265,109 @@ function cascabeles(): void {
     fuente.start(ctx.currentTime + 0.05 + b * negra);
   }
   setTimeout(() => ctx.close(), 6000);
+}
+
+/** Fuegos artificiales de luz (sin ruido) en el cielo de la noche. Devuelve cómo detenerlos. */
+function iniciarFuegos(c: HTMLCanvasElement): () => void {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+  const ctx = c.getContext('2d');
+  if (!ctx) return () => {};
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const W = innerWidth;
+  const H = innerHeight;
+  c.width = W * dpr;
+  c.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const colores = ['#ffd23f', '#e2774a', '#8fd3c8', '#ff6b5e', '#fff6d8', '#7fd18b', '#f0b893'];
+  type Chispa = {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    vida: number;
+    color: string;
+    cohete?: boolean;
+    meta?: number;
+  };
+  let chispas: Chispa[] = [];
+  let proximo = 0;
+  let raf = 0;
+  const lanzar = () => {
+    const x = W * (0.1 + Math.random() * 0.8);
+    const meta = H * (0.1 + Math.random() * 0.32);
+    chispas.push({
+      x,
+      y: H + 10,
+      vx: (Math.random() - 0.5) * 1.2,
+      vy: -(9 + Math.random() * 3),
+      vida: 1,
+      color: '#fff6d8',
+      cohete: true,
+      meta,
+    });
+  };
+  const estallar = (x: number, y: number) => {
+    const color = colores[Math.floor(Math.random() * colores.length)];
+    const otro = colores[Math.floor(Math.random() * colores.length)];
+    const n = 60 + Math.floor(Math.random() * 30);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const v = 1.6 + Math.random() * 3.2;
+      chispas.push({
+        x,
+        y,
+        vx: Math.cos(a) * v,
+        vy: Math.sin(a) * v,
+        vida: 1,
+        color: i % 3 ? color : otro,
+      });
+    }
+  };
+  const paso = (t: number) => {
+    raf = requestAnimationFrame(paso);
+    if (document.hidden) return;
+    if (t > proximo) {
+      lanzar();
+      if (Math.random() < 0.35) lanzar();
+      proximo = t + 650 + Math.random() * 900;
+    }
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    const siguen: Chispa[] = [];
+    for (const p of chispas) {
+      if (p.cohete) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.12;
+        if (p.y <= p.meta! || p.vy >= -1) {
+          estallar(p.x, p.y);
+          continue;
+        }
+      } else {
+        p.vx *= 0.975;
+        p.vy = p.vy * 0.975 + 0.045;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vida -= 0.012;
+        if (p.vida <= 0) continue;
+      }
+      ctx.globalAlpha = Math.max(0, p.vida);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.cohete ? 2.2 : 1.9, 0, Math.PI * 2);
+      ctx.fill();
+      siguen.push(p);
+    }
+    ctx.globalAlpha = 1;
+    chispas = siguen;
+  };
+  raf = requestAnimationFrame(paso);
+  return () => {
+    cancelAnimationFrame(raf);
+    ctx.clearRect(0, 0, W, H);
+  };
 }
 
 /** Nubecita de nieve que levanta el regalo al caer. */
