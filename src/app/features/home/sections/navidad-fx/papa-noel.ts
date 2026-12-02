@@ -105,43 +105,95 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
       }
     </div>
     @if (cartel()) {
-      <div class="cartel" [class.sale]="saliendo()" role="dialog" aria-labelledby="pn-titulo">
-        <span class="gorrito" aria-hidden="true">
-          <svg viewBox="0 0 60 50">
-            <path d="M4 40 Q14 6 40 8 Q54 12 56 30 L46 30 Q42 20 34 22 Z" fill="#c8302c" />
-            <path d="M3 40 H40" stroke="#fff" stroke-width="9" stroke-linecap="round" />
-            <circle cx="54" cy="33" r="6" fill="#fff" />
-          </svg>
-        </span>
-        <span class="luces" aria-hidden="true">
+      <div
+        class="carta"
+        [class.sale]="saliendo()"
+        [style.--dy.px]="desde()"
+        role="dialog"
+        aria-labelledby="pn-titulo"
+      >
+        <span class="guirnalda" aria-hidden="true">
           @for (c of luces; track $index) {
-            <i [style.background]="c" [style.--k]="$index"></i>
+            <i [style.background]="c" [style.color]="c" [style.--k]="$index"></i>
           }
         </span>
-        <h2 id="pn-titulo" [attr.aria-label]="titulo()">
-          @for (p of palabras(); track $index) {
-            <span class="palabra" aria-hidden="true">
-              @for (l of p; track $index) {
-                <span class="letra" [style.--i]="l.i">{{ l.c }}</span>
-              }
-            </span>
-            {{ ' ' }}
-          }
-        </h2>
-        <p class="msg">{{ mensaje() }}</p>
-        <div class="acciones">
-          <a class="btn agendar" [href]="wa" target="_blank" rel="noopener" data-clic="whatsapp"
-            >Agendar mi cita</a
-          >
-          <button type="button" class="btn seguir" (click)="cerrar()">Seguir viendo</button>
+        <div class="papel">
+          <svg class="acebo" viewBox="0 0 90 60" aria-hidden="true">
+            <path
+              d="M44 34 C30 14 12 22 4 10 C10 26 2 30 8 40 C20 34 30 44 44 34Z"
+              fill="#2f6b3e"
+            />
+            <path d="M44 34 C34 26 20 24 8 18" stroke="#1f4d2b" stroke-width="1.4" fill="none" />
+            <path
+              d="M46 34 C62 18 78 28 88 18 C80 32 88 38 80 46 C68 38 58 46 46 34Z"
+              fill="#3d8450"
+            />
+            <path d="M46 34 C58 28 70 28 82 24" stroke="#1f4d2b" stroke-width="1.4" fill="none" />
+            <circle cx="40" cy="38" r="6" fill="#c8302c" />
+            <circle cx="50" cy="40" r="6" fill="#d9382f" />
+            <circle cx="45" cy="30" r="6" fill="#b3261e" />
+            <circle cx="38" cy="36" r="1.6" fill="#fff" opacity=".7" />
+            <circle cx="43" cy="28" r="1.6" fill="#fff" opacity=".7" />
+          </svg>
+          <div class="estampilla" aria-hidden="true">
+            <div>
+              <svg viewBox="0 0 40 46">
+                <path d="M20 6 L34 36 H6 Z" fill="#3d8450" />
+                <path d="M20 14 L30 34 H10 Z" fill="#2f6b3e" />
+                <rect x="17" y="36" width="6" height="5" fill="#8a4b2e" />
+                <path
+                  d="M20 1 l1.6 3.4 3.6.4 -2.7 2.4 .8 3.6 -3.3 -1.9 -3.3 1.9 .8 -3.6 -2.7 -2.4 3.6 -.4z"
+                  fill="#ffd23f"
+                />
+                <circle cx="15" cy="24" r="1.8" fill="#e2774a" />
+                <circle cx="24" cy="29" r="1.8" fill="#ffd23f" />
+                <circle cx="22" cy="19" r="1.6" fill="#8fd3c8" />
+              </svg>
+              <b>{{ anio }}</b>
+            </div>
+          </div>
+          <svg class="matasellos" viewBox="0 0 130 64" aria-hidden="true">
+            <path
+              d="M0 22 q8 -6 16 0 t16 0 t16 0 M0 32 q8 -6 16 0 t16 0 t16 0 M0 42 q8 -6 16 0 t16 0 t16 0"
+            />
+            <circle cx="92" cy="32" r="27" />
+            <circle cx="92" cy="32" r="21" />
+            <text x="92" y="29" text-anchor="middle">BOGOTÁ</text>
+            <text x="92" y="41" text-anchor="middle">DIC · {{ anio }}</text>
+          </svg>
+          <p class="para">Para ti · de parte de Papá Noel</p>
+          <h2 id="pn-titulo" [attr.aria-label]="titulo()">
+            @for (p of palabras(); track $index) {
+              <span class="palabra" aria-hidden="true">
+                @for (l of p; track $index) {
+                  <span class="letra" [style.--i]="l.i">{{ l.c }}</span>
+                }
+              </span>
+              {{ ' ' }}
+            }
+          </h2>
+          <p class="msg">{{ mensaje() }}</p>
+          <p class="adorno" aria-hidden="true"><span></span>✦<span></span></p>
+          <div class="firma">
+            <span>Con cariño,</span>
+            <strong>Dr. Jeison Patiño</strong>
+            <small>Médico general · Con tiempo para escucharte</small>
+          </div>
+          <div class="acciones">
+            <a class="btn agendar" [href]="wa" target="_blank" rel="noopener" data-clic="whatsapp"
+              >Agendar mi cita</a
+            >
+            <button type="button" class="btn seguir" (click)="cerrar()">Seguir viendo</button>
+          </div>
         </div>
-        <p class="firma">Con cariño, Dr. Jeison Patiño · Con tiempo para escucharte</p>
+        <span class="lacre" aria-hidden="true">JP</span>
       </div>
     }
     <div #cielo class="cielo" aria-hidden="true">
       <div #silueta class="trineo silueta" [innerHTML]="dibujo"></div>
       <div #trineo class="trineo" [innerHTML]="dibujo"></div>
       <div #burbuja class="jojo"><span>¡Jo, jo, jo!</span></div>
+      <div #sombra class="sombra"></div>
       <div #regalo class="regalo" [innerHTML]="dibujoRegalo"></div>
     </div>
   `,
@@ -308,42 +360,54 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
       transform-box: fill-box;
       transform-origin: 50% 100%;
     }
-    .cartel {
+    .sombra {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 90px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
+      opacity: 0;
+    }
+    .carta {
       position: absolute;
       left: 50%;
-      top: 150px;
-      width: min(520px, calc(100vw - 28px));
-      transform: translateX(-50%);
-      padding: 42px 30px 24px;
-      border-radius: 28px;
-      background: #13343b;
-      background-image:
-        radial-gradient(rgb(246 239 228 / 0.1) 2px, transparent 2.5px),
-        linear-gradient(160deg, #1d4e57, #13343b);
-      background-size:
-        18px 18px,
-        auto;
-      color: #f6efe4;
-      text-align: center;
-      box-shadow:
-        0 0 0 4px #c8302c,
-        0 0 0 9px #ffd23f,
-        0 0 60px 10px rgb(255 210 63 / 0.25),
-        0 40px 80px -20px rgb(0 0 0 / 0.6);
+      top: 140px;
+      width: min(540px, calc(100vw - 28px));
       z-index: 2;
+      padding: 9px;
+      border-radius: 22px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #c8302c 0 13px,
+        #fbf8f3 13px 20px,
+        #2f6b3e 20px 33px,
+        #fbf8f3 33px 40px
+      );
+      box-shadow:
+        0 0 50px 6px rgb(255 210 63 / 0.22),
+        0 40px 80px -20px rgb(0 0 0 / 0.65);
+      transform: translateX(-50%);
       pointer-events: auto;
-      animation: brota 760ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+      animation: sale-del-regalo 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .cartel.sale {
+    .carta.sale {
       animation: sube 360ms ease-in both;
     }
-    @keyframes brota {
-      from {
+    @keyframes sale-del-regalo {
+      0% {
         opacity: 0;
-        transform: translate(-50%, 90px) scale(0.2);
+        transform: translate(-50%, var(--dy, 120px)) scale(0.08) rotate(-6deg);
       }
-      40% {
+      18% {
         opacity: 1;
+      }
+      45% {
+        transform: translate(-50%, calc(var(--dy, 120px) - 130px)) scale(0.34) rotate(4deg);
+      }
+      100% {
+        transform: translate(-50%, 0) scale(1) rotate(0deg);
       }
     }
     @keyframes sube {
@@ -352,43 +416,111 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
         transform: translate(-50%, -24px) scale(0.96);
       }
     }
-    .gorrito {
-      position: absolute;
-      left: -22px;
-      top: -30px;
-      width: 78px;
-      transform: rotate(-24deg);
-      filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.3));
+    .papel {
+      position: relative;
+      max-height: calc(100dvh - 190px);
+      overflow: auto;
+      padding: 30px 34px 26px;
+      border-radius: 14px;
+      background:
+        radial-gradient(120% 80% at 50% 0%, #fffdf8, transparent 70%),
+        repeating-linear-gradient(transparent 0 33px, rgb(74 102 112 / 0.07) 33px 34px), #f8f1e6;
+      color: #2b3a40;
+      text-align: center;
+      scrollbar-width: thin;
     }
-    .luces {
+    .guirnalda {
       position: absolute;
-      left: 48px;
-      right: 18px;
-      top: 14px;
+      left: 40px;
+      right: 40px;
+      top: -9px;
+      z-index: 3;
       display: flex;
       justify-content: space-between;
+      border-top: 2px solid #1f4d2b;
+      border-radius: 50%;
       i {
         width: 10px;
-        height: 14px;
-        border-radius: 50%;
+        height: 15px;
+        margin-top: 1px;
+        border-radius: 45% 45% 50% 50%;
+        box-shadow: 0 0 10px currentColor;
         animation: prende 1.4s ease-in-out infinite;
         animation-delay: calc(var(--k) * 0.12s);
       }
     }
     @keyframes prende {
       50% {
-        opacity: 0.3;
+        opacity: 0.35;
       }
     }
+    .acebo {
+      position: absolute;
+      left: 8px;
+      top: 6px;
+      width: 74px;
+      transform: rotate(-12deg);
+    }
+    .estampilla {
+      position: absolute;
+      right: 16px;
+      top: 14px;
+      width: 62px;
+      height: 74px;
+      padding: 5px;
+      transform: rotate(5deg);
+      background: radial-gradient(circle, transparent 2.6px, #fff 3px) -5px -5px / 9px 9px;
+      filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.18));
+      div {
+        height: 100%;
+        display: grid;
+        place-items: center;
+        align-content: center;
+        gap: 1px;
+        background: linear-gradient(#fdf3dc, #f3dfb6);
+        border: 1.5px solid #c8302c;
+      }
+      svg {
+        width: 34px;
+      }
+      b {
+        font: 700 10px var(--body);
+        letter-spacing: 0.08em;
+        color: #c8302c;
+      }
+    }
+    .matasellos {
+      position: absolute;
+      right: 44px;
+      top: 40px;
+      width: 104px;
+      fill: none;
+      stroke: rgb(29 78 87 / 0.42);
+      stroke-width: 1.6;
+      transform: rotate(-10deg);
+      pointer-events: none;
+      text {
+        fill: rgb(29 78 87 / 0.5);
+        stroke: none;
+        font: 700 8.5px var(--body);
+        letter-spacing: 0.08em;
+      }
+    }
+    .para {
+      margin: 64px 0 2px;
+      font: 600 12px var(--body);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #8a4b2e;
+    }
     h2 {
-      margin: 10px 0 12px;
+      margin: 4px 0 12px;
       font-family: var(--display);
-      font-weight: 400;
+      font-weight: 500;
       font-style: italic;
-      font-size: clamp(36px, 7vw, 50px);
-      line-height: 1.05;
-      color: #ffd23f;
-      text-shadow: 0 0 18px rgb(255 210 63 / 0.35);
+      font-size: clamp(36px, 7vw, 52px);
+      line-height: 1.04;
+      color: #b3261e;
     }
     .palabra {
       display: inline-block;
@@ -397,7 +529,7 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
     .letra {
       display: inline-block;
       animation: letra 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-      animation-delay: calc(300ms + var(--i) * 38ms);
+      animation-delay: calc(650ms + var(--i) * 38ms);
     }
     @keyframes letra {
       from {
@@ -407,18 +539,53 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
     }
     .msg {
       margin: 0 auto;
-      max-width: 430px;
-      font-size: 17px;
-      line-height: 1.5;
-      animation: aparece 500ms ease-out 900ms both;
+      max-width: 440px;
+      font-size: 16.5px;
+      line-height: 1.6;
+      animation: aparece 500ms ease-out 1200ms both;
+    }
+    .adorno {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0 8px;
+      color: #c9a227;
+      font-size: 14px;
+      span {
+        width: 54px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #c9a227, transparent);
+      }
+    }
+    .firma {
+      display: grid;
+      gap: 0;
+      animation: aparece 500ms ease-out 1400ms both;
+      span {
+        font-size: 14px;
+        color: #5b6b70;
+      }
+      strong {
+        font-family: var(--display);
+        font-style: italic;
+        font-weight: 500;
+        font-size: 30px;
+        line-height: 1.1;
+        color: #1d4e57;
+      }
+      small {
+        font-size: 12.5px;
+        color: #6b7a7f;
+      }
     }
     .acciones {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-top: 22px;
-      animation: aparece 500ms ease-out 1100ms both;
+      margin-top: 18px;
+      animation: aparece 500ms ease-out 1550ms both;
     }
     @keyframes aparece {
       from {
@@ -432,8 +599,8 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
     }
     .seguir {
       background: transparent;
-      color: #f6efe4;
-      border: 1.5px solid rgb(246 239 228 / 0.5);
+      color: #1d4e57;
+      border: 1.5px solid rgb(29 78 87 / 0.45);
     }
     .btn {
       transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
@@ -441,18 +608,40 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
     .btn:active {
       transform: scale(0.97);
     }
-    .firma {
-      margin: 18px 0 0;
-      font-size: 13px;
-      opacity: 0.75;
+    .lacre {
+      position: absolute;
+      left: 50%;
+      bottom: -26px;
+      width: 56px;
+      height: 56px;
+      margin-left: -28px;
+      display: grid;
+      place-items: center;
+      border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+      background: radial-gradient(circle at 35% 30%, #e0594f, #a3211a 62%, #7d1712);
+      box-shadow:
+        inset 0 0 0 5px rgb(0 0 0 / 0.12),
+        0 6px 12px -4px rgb(0 0 0 / 0.5);
+      color: rgb(255 230 220 / 0.85);
+      font: italic 600 20px var(--display);
+      text-shadow: 0 -1px 0 rgb(0 0 0 / 0.35);
+      animation: lacre 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 1700ms both;
+    }
+    @keyframes lacre {
+      from {
+        opacity: 0;
+        transform: scale(1.8) rotate(-30deg);
+      }
     }
     @media (prefers-reduced-motion: reduce) {
-      .cartel,
-      .cartel.sale,
-      .luces i,
+      .carta,
+      .carta.sale,
+      .guirnalda i,
       .letra,
       .msg,
+      .firma,
       .acciones,
+      .lacre,
       .noche i {
         animation: none;
       }
@@ -463,20 +652,48 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
         top: 34px;
         right: 22px;
       }
-      .cartel {
-        top: 118px;
-        padding: 40px 20px 20px;
+      .carta {
+        top: 112px;
+        padding: 7px;
       }
-      .gorrito {
-        left: -12px;
-        top: -26px;
-        width: 62px;
+      .papel {
+        max-height: calc(100dvh - 150px);
+        padding: 24px 18px 30px;
+      }
+      .acebo {
+        width: 58px;
+      }
+      .estampilla {
+        width: 50px;
+        height: 60px;
+        right: 12px;
+        svg {
+          width: 26px;
+        }
+      }
+      .matasellos {
+        width: 84px;
+        right: 34px;
+        top: 34px;
+      }
+      .para {
+        margin-top: 52px;
+        font-size: 11px;
+        letter-spacing: 0.16em;
       }
       .msg {
         font-size: 15px;
+        line-height: 1.5;
       }
-      .firma {
-        display: none;
+      .firma strong {
+        font-size: 25px;
+      }
+      .lacre {
+        width: 46px;
+        height: 46px;
+        margin-left: -23px;
+        bottom: -20px;
+        font-size: 17px;
       }
     }
   `,
@@ -493,6 +710,9 @@ export class PapaNoel {
   protected readonly cartel = signal(false);
   protected readonly saliendo = signal(false);
   protected readonly noche = signal(false);
+  /** Distancia vertical desde el regalo hasta la carta, para que salga de la caja. */
+  protected readonly desde = signal(120);
+  protected readonly anio = new Date().getFullYear();
   protected readonly luces = Array.from(
     { length: 13 },
     (_, i) => ['#ffd23f', '#e2774a', '#8fd3c8', '#f0b893', '#fff6d8'][i % 5],
@@ -518,6 +738,7 @@ export class PapaNoel {
   private readonly silueta = viewChild.required<ElementRef<HTMLElement>>('silueta');
   private readonly burbuja = viewChild.required<ElementRef<HTMLElement>>('burbuja');
   private readonly caja = viewChild.required<ElementRef<HTMLElement>>('regalo');
+  private readonly sombra = viewChild.required<ElementRef<HTMLElement>>('sombra');
   private raf = 0;
   private relojes: ReturnType<typeof setTimeout>[] = [];
 
@@ -538,8 +759,9 @@ export class PapaNoel {
     const H = innerHeight;
     const movil = W < 700;
     const dur = movil ? 5600 : 7200;
-    const y0 = H * (movil ? 0.1 : 0.12);
-    const amp = H * (movil ? 0.2 : 0.26);
+    // Con carta vuela más alto, para que el regalo caiga a la vista y no quede tapado por el trineo.
+    const y0 = H * (movil ? 0.1 : conCartel ? 0.06 : 0.12);
+    const amp = H * (movil ? 0.2 : conCartel ? 0.1 : 0.26);
     const pos = (k: number) => ({
       x: W + 40 - k * (W + ancho + 160),
       y: y0 + Math.sin(k * Math.PI) * amp + Math.sin(k * Math.PI * 5) * 10,
@@ -557,8 +779,11 @@ export class PapaNoel {
       el.style.transform = `translate(${x}px, ${y}px) rotate(${giro}deg)`;
       // La estela sale de los patines del trineo.
       if (k > 0) polvo.soltar(x + (430 + 80) * s, y + (24 + 145) * s);
-      jo.classList.toggle('ve', k > 0.1 && k < 0.42);
-      jo.style.transform = `translate(${x + (300 + 80) * s}px, ${y - 30}px)`;
+      const texto = soltado ? '¡Un regalo para ti! 🎁' : '¡Jo, jo, jo!';
+      if (jo.firstElementChild!.textContent !== texto) jo.firstElementChild!.textContent = texto;
+      jo.classList.toggle('ve', k > 0.1 && k < (conCartel ? 0.5 : 0.42));
+      const jx = Math.min(x + (300 + 80) * s, W - jo.offsetWidth - 10);
+      jo.style.transform = `translate(${jx}px, ${y - 30}px)`;
       if (conCartel && !soltado && k > 0.3) {
         soltado = true;
         this.soltarRegalo(x + (380 + 80) * s, y + (-60 + 145) * s, movil);
@@ -573,57 +798,114 @@ export class PapaNoel {
     this.raf = requestAnimationFrame(paso);
   }
 
-  /** El regalo cae girando, rebota, se abre con un destello y de ahí brota el cartel. */
+  /**
+   * Papá Noel lanza el regalo hacia arriba; cae girando con estela, su sombra crece en el piso,
+   * rebota, tiembla, se le salta la tapa con un destello y de la caja sale la carta.
+   */
   private soltarRegalo(sx: number, sy: number, movil: boolean): void {
     const caja = this.caja().nativeElement;
+    const sombra = this.sombra().nativeElement;
+    const capa = this.cielo().nativeElement;
+    const arriba = movil ? 112 : 140;
     const lx = innerWidth / 2 - 36;
-    const ly = (movil ? 118 : 150) + 170;
+    const ly = arriba + (movil ? 250 : 270);
+    this.desde.set(ly + 36 - (arriba + (movil ? 300 : 290)));
+    const en = (x: number, y: number, extra = '') => `translate(${x}px, ${y}px) ${extra}`;
     const caida = caja.animate(
       [
-        { transform: `translate(${sx}px, ${sy}px) rotate(0deg) scale(.6)`, opacity: 0 },
+        { transform: en(sx, sy, 'rotate(0deg) scale(.5)'), opacity: 0 },
         {
-          transform: `translate(${sx - 30}px, ${sy + 10}px) rotate(-20deg) scale(.8)`,
+          transform: en(sx + 20, sy - 70, 'rotate(40deg) scale(.85)'),
           opacity: 1,
-          offset: 0.12,
+          offset: 0.22,
+          easing: 'ease-in',
         },
         {
-          transform: `translate(${lx}px, ${ly}px) rotate(-372deg) scale(1)`,
+          transform: en((sx + lx) / 2, (sy + ly) / 2 - 20, 'rotate(220deg) scale(.95)'),
           opacity: 1,
-          offset: 0.72,
+          offset: 0.5,
+          easing: 'ease-in',
+        },
+        {
+          transform: en(lx, ly + 4, 'rotate(360deg) scale(1.16, .8)'),
+          opacity: 1,
+          offset: 0.74,
           easing: 'ease-out',
         },
         {
-          transform: `translate(${lx}px, ${ly - 22}px) rotate(-360deg) scale(1.04, .96)`,
+          transform: en(lx, ly - 34, 'rotate(360deg) scale(.95, 1.06)'),
           opacity: 1,
-          offset: 0.84,
+          offset: 0.87,
           easing: 'ease-in',
         },
-        { transform: `translate(${lx}px, ${ly}px) rotate(-360deg) scale(1.08, .9)`, opacity: 1 },
+        { transform: en(lx, ly, 'rotate(360deg) scale(1.08, .92)'), opacity: 1, offset: 0.95 },
+        { transform: en(lx, ly, 'rotate(360deg) scale(1)'), opacity: 1 },
       ],
-      { duration: 1250, easing: 'cubic-bezier(.45,0,.8,.5)', fill: 'forwards' },
+      { duration: 1500, fill: 'forwards' },
     );
+    sombra.animate(
+      [
+        { transform: en(lx - 9, ly + 66, 'scale(.2)'), opacity: 0 },
+        { transform: en(lx - 9, ly + 66, 'scale(1.1)'), opacity: 0.9, offset: 0.74 },
+        { transform: en(lx - 9, ly + 66, 'scale(.7)'), opacity: 0.5, offset: 0.87 },
+        { transform: en(lx - 9, ly + 66, 'scale(1)'), opacity: 0.8 },
+      ],
+      { duration: 1500, fill: 'forwards' },
+    );
+    // Estela dorada que sigue al regalo mientras cae.
+    const estela = new Polvo(capa);
+    let sigue = true;
+    const seguir = () => {
+      if (!sigue) return;
+      const r = caja.getBoundingClientRect();
+      estela.soltar(r.left + r.width / 2 - 6, r.top + r.height / 2);
+      requestAnimationFrame(seguir);
+    };
+    requestAnimationFrame(seguir);
+    this.relojes.push(setTimeout(() => polvillo(capa, lx + 36, ly + 70), 1110));
     caida.onfinish = () => {
-      caja
-        .querySelector<SVGGElement>('.tapa')
-        ?.animate(
-          [{ transform: 'none' }, { transform: 'translate(26px,-60px) rotate(38deg)', opacity: 0 }],
-          { duration: 520, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' },
-        );
-      destello(this.cielo().nativeElement, lx + 36, ly + 30);
-      this.relojes.push(
-        setTimeout(() => {
-          this.mostrarCartel();
-          caja
-            .animate(
-              [
-                { opacity: 1, transform: `translate(${lx}px, ${ly}px)` },
-                { opacity: 0, transform: `translate(${lx}px, ${ly}px) scale(.4)` },
-              ],
-              { duration: 300, fill: 'forwards' },
-            )
-            .finished.then(() => caja.getAnimations().forEach((a) => a.cancel()));
-        }, 220),
+      sigue = false;
+      // Tiembla un par de veces, como si algo quisiera salir.
+      const tiembla = caja.animate(
+        [0, -9, 9, -7, 7, -3, 0].map((g) => ({ transform: en(lx, ly, `rotate(${g}deg)`) })),
+        { duration: 460, easing: 'ease-in-out', fill: 'forwards' },
       );
+      tiembla.onfinish = () => {
+        caja
+          .querySelector<SVGGElement>('.tapa')
+          ?.animate(
+            [
+              { transform: 'none' },
+              { transform: 'translate(10px,-70px) rotate(25deg)', offset: 0.6 },
+              { transform: 'translate(46px,-30px) rotate(80deg)', opacity: 0 },
+            ],
+            { duration: 700, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' },
+          );
+        destello(capa, lx + 36, ly + 30);
+        this.mostrarCartel();
+        this.relojes.push(
+          setTimeout(() => {
+            const fin = { duration: 400, fill: 'forwards' as const };
+            sombra.animate([{ opacity: 0.8 }, { opacity: 0 }], fin);
+            caja
+              .animate(
+                [
+                  { opacity: 1, transform: en(lx, ly) },
+                  { opacity: 0, transform: en(lx, ly + 10, 'scale(.6)') },
+                ],
+                fin,
+              )
+              .finished.then(() => {
+                caja.getAnimations().forEach((a) => a.cancel());
+                sombra.getAnimations().forEach((a) => a.cancel());
+                caja
+                  .querySelector('.tapa')
+                  ?.getAnimations()
+                  .forEach((a) => a.cancel());
+              });
+          }, 650),
+        );
+      };
     };
   }
 
@@ -665,6 +947,27 @@ export class PapaNoel {
     cancelAnimationFrame(this.raf);
     this.relojes.forEach(clearTimeout);
     this.relojes = [];
+  }
+}
+
+/** Nubecita de nieve que levanta el regalo al caer. */
+function polvillo(capa: HTMLElement, x: number, y: number): void {
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('span');
+    const t = 5 + Math.random() * 7;
+    const lado = i % 2 ? 1 : -1;
+    p.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${t}px;height:${t}px;border-radius:50%;background:#fff;opacity:.9`;
+    capa.appendChild(p);
+    p.animate(
+      [
+        { transform: 'translate(0,0) scale(1)', opacity: 0.9 },
+        {
+          transform: `translate(${lado * (30 + Math.random() * 60)}px,${-10 - Math.random() * 28}px) scale(.3)`,
+          opacity: 0,
+        },
+      ],
+      { duration: 600 + Math.random() * 400, easing: 'cubic-bezier(.2,.8,.4,1)' },
+    ).onfinish = () => p.remove();
   }
 }
 
