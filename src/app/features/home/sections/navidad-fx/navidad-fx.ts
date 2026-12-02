@@ -26,6 +26,20 @@ const CHISPAS = ['#f2b705', '#e2774a', '#2a8c82', '#c8553d', '#ffd23f'];
   template: `
     <canvas #nieve class="nieve" aria-hidden="true"></canvas>
     <app-papa-noel #noel [titulo]="titulo" [mensaje]="mensaje" />
+    <button
+      type="button"
+      class="otra-vez"
+      [class.oculto]="noel.enEscena() || lejos()"
+      (click)="noel.volar(true, true)"
+      aria-label="Ver otra vez a Papá Noel con su carta"
+    >
+      <svg viewBox="0 0 60 50" aria-hidden="true">
+        <path d="M4 40 Q14 6 40 8 Q54 12 56 30 L46 30 Q42 20 34 22 Z" fill="#c8302c" />
+        <path d="M3 40 H40" stroke="#fff" stroke-width="9" stroke-linecap="round" />
+        <circle cx="54" cy="33" r="6" fill="#fff" />
+      </svg>
+      <span>Ver a Papá Noel</span>
+    </button>
     @if (sorpresa()) {
       <div class="sorpresa" role="status">🎁 ¡Encontraste la sorpresa! Feliz Navidad</div>
     }
@@ -42,6 +56,106 @@ const CHISPAS = ['#f2b705', '#e2774a', '#2a8c82', '#c8553d', '#ffd23f'];
       inset: 0;
       width: 100%;
       height: 100%;
+    }
+    .otra-vez {
+      position: absolute;
+      left: 18px;
+      bottom: 22px;
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #2a6773, #13343b);
+      box-shadow:
+        0 0 0 2.5px #ffd23f,
+        0 0 0 5px #c8302c,
+        0 12px 26px -8px rgb(0 0 0 / 0.5);
+      pointer-events: auto;
+      cursor: pointer;
+      transition:
+        transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+        opacity 300ms ease;
+      animation: asoma 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 2s both;
+      svg {
+        width: 32px;
+        margin: 0 0 0 3px;
+        overflow: visible;
+        transform: rotate(-14deg);
+        transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      span {
+        position: absolute;
+        left: calc(100% + 12px);
+        padding: 7px 12px;
+        border-radius: 10px;
+        background: #13343b;
+        color: #fbf8f3;
+        font: 600 13px var(--body);
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateX(-6px);
+        transition:
+          opacity 180ms ease,
+          transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+        pointer-events: none;
+      }
+    }
+    .otra-vez::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 2px solid #ffd23f;
+      animation: aro 2.6s ease-out infinite 3s;
+    }
+    @keyframes aro {
+      0% {
+        opacity: 0.9;
+        transform: scale(1);
+      }
+      70%,
+      100% {
+        opacity: 0;
+        transform: scale(1.35);
+      }
+    }
+    .otra-vez:hover svg,
+    .otra-vez:focus-visible svg {
+      transform: rotate(8deg) scale(1.1);
+    }
+    .otra-vez:hover span,
+    .otra-vez:focus-visible span {
+      opacity: 1;
+      transform: none;
+    }
+    .otra-vez:active {
+      transform: scale(0.94);
+    }
+    .otra-vez.oculto {
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes asoma {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.8);
+      }
+    }
+    @media (max-width: 560px) {
+      .otra-vez {
+        left: 14px;
+        bottom: 20px;
+        width: 50px;
+        height: 50px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .otra-vez,
+      .otra-vez::after {
+        animation: none;
+      }
     }
     .sorpresa {
       position: absolute;
@@ -75,6 +189,8 @@ export class NavidadFx {
     ? 'Empieza 2027 cuidándote: agenda tu chequeo y arranca el año sabiendo cómo estás. En el consultorio del Dr. Jeison Patiño te esperamos con tiempo para escucharte.'
     : 'Papá Noel pasó a recordarte que el mejor regalo es tu salud: disfruta las fiestas comiendo con medida, moviéndote, descansando y celebrando sin pólvora. En el consultorio del Dr. Jeison Patiño te esperamos con tiempo para escucharte.';
   protected readonly sorpresa = signal(false);
+  /** En celular el botón de Papá Noel solo aparece arriba, para no tapar contenido. */
+  protected readonly lejos = signal(false);
   private readonly noel = viewChild.required<PapaNoel>('noel');
   private readonly lienzo = viewChild.required<ElementRef<HTMLCanvasElement>>('nieve');
 
@@ -97,6 +213,8 @@ export class NavidadFx {
           this.noel().volar(false);
         }
       }, 75000);
+      const alDesplazar = () => this.lejos.set(innerWidth < 700 && scrollY > innerHeight * 0.5);
+      addEventListener('scroll', alDesplazar, { passive: true });
       const raiz = document.documentElement;
       raiz.classList.add('temporada');
       const quitar = iniciarChispitas();
@@ -104,11 +222,12 @@ export class NavidadFx {
       const quitarSorpresa = iniciarSorpresaDelLogo(() => {
         this.sorpresa.set(true);
         setTimeout(() => this.sorpresa.set(false), 3200);
-        this.noel().volar(true);
+        this.noel().volar(true, true);
       });
       destroy.onDestroy(() => {
         clearTimeout(vuelo);
         clearInterval(repaso);
+        removeEventListener('scroll', alDesplazar);
         this.noel().detener();
         raiz.classList.remove('temporada');
         quitarSorpresa();

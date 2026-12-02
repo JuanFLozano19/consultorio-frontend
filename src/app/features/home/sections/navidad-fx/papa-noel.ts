@@ -110,7 +110,10 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
         [class.sale]="saliendo()"
         [style.--dy.px]="desde()"
         role="dialog"
+        aria-modal="true"
         aria-labelledby="pn-titulo"
+        tabindex="-1"
+        #carta
       >
         <span class="guirnalda" aria-hidden="true">
           @for (c of luces; track $index) {
@@ -185,6 +188,13 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
             >
             <button type="button" class="btn seguir" (click)="cerrar()">Seguir viendo</button>
           </div>
+          <button type="button" class="compartir" (click)="compartir()">
+            {{
+              compartida()
+                ? '¡Listo! Gracias por compartir 💚'
+                : 'Enviarle esta carta a alguien que quieras 🎄'
+            }}
+          </button>
         </div>
         <span class="lacre" aria-hidden="true">JP</span>
       </div>
@@ -608,6 +618,24 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
     .btn:active {
       transform: scale(0.97);
     }
+    .compartir {
+      margin-top: 14px;
+      padding: 6px 10px;
+      border: 0;
+      background: none;
+      color: #8a4b2e;
+      font: 600 14px var(--body);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      animation: aparece 500ms ease-out 1650ms both;
+    }
+    .compartir:hover {
+      color: #b3261e;
+    }
+    .carta:focus {
+      outline: none;
+    }
     .lacre {
       position: absolute;
       left: 50%;
@@ -641,6 +669,7 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
       .msg,
       .firma,
       .acciones,
+      .compartir,
       .lacre,
       .noche i {
         animation: none;
@@ -688,6 +717,24 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
       .firma strong {
         font-size: 25px;
       }
+      .compartir {
+        margin-top: 14px;
+        padding: 6px 10px;
+        border: 0;
+        background: none;
+        color: #8a4b2e;
+        font: 600 14px var(--body);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        cursor: pointer;
+        animation: aparece 500ms ease-out 1650ms both;
+      }
+      .compartir:hover {
+        color: #b3261e;
+      }
+      .carta:focus {
+        outline: none;
+      }
       .lacre {
         width: 46px;
         height: 46px;
@@ -713,6 +760,9 @@ export class PapaNoel {
   /** Distancia vertical desde el regalo hasta la carta, para que salga de la caja. */
   protected readonly desde = signal(120);
   protected readonly anio = new Date().getFullYear();
+  protected readonly compartida = signal(false);
+  /** Mientras dura el vuelo o la carta está abierta. */
+  readonly enEscena = signal(false);
   protected readonly luces = Array.from(
     { length: 13 },
     (_, i) => ['#ffd23f', '#e2774a', '#8fd3c8', '#f0b893', '#fff6d8'][i % 5],
@@ -739,11 +789,16 @@ export class PapaNoel {
   private readonly burbuja = viewChild.required<ElementRef<HTMLElement>>('burbuja');
   private readonly caja = viewChild.required<ElementRef<HTMLElement>>('regalo');
   private readonly sombra = viewChild.required<ElementRef<HTMLElement>>('sombra');
+  private readonly cartaEl = viewChild<ElementRef<HTMLElement>>('carta');
+  private focoPrevio: HTMLElement | null = null;
   private raf = 0;
   private relojes: ReturnType<typeof setTimeout>[] = [];
 
-  volar(conCartel = true): void {
+  /** @param sonido cascabeles; solo cuando la persona lo pidió con un toque (los navegadores lo exigen). */
+  volar(conCartel = true, sonido = false): void {
     this.detener();
+    if (conCartel) this.enEscena.set(true);
+    if (sonido) cascabeles();
     const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (conCartel) this.noche.set(true);
     if (reducir) {
@@ -926,7 +981,11 @@ export class PapaNoel {
 
   private mostrarCartel(): void {
     this.saliendo.set(false);
+    this.compartida.set(false);
+    this.focoPrevio = document.activeElement as HTMLElement | null;
     this.cartel.set(true);
+    // Llevar el foco a la carta para quien navega con teclado o lector de pantalla.
+    setTimeout(() => this.cartaEl()?.nativeElement.focus({ preventScroll: true }), 60);
     this.relojes.push(setTimeout(() => this.cerrar(), 18000));
   }
 
@@ -939,8 +998,25 @@ export class PapaNoel {
       .forEach((a) => a.cancel());
     setTimeout(() => {
       this.cartel.set(false);
+      this.enEscena.set(false);
+      this.focoPrevio?.focus?.({ preventScroll: true });
       this.cerrado.emit();
     }, 360);
+  }
+
+  protected async compartir(): Promise<void> {
+    const url = location.origin + '/';
+    const texto = `🎄 ${this.titulo()} Papá Noel te dejó una carta en la página del Dr. Jeison Patiño, médico general: `;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: this.titulo(), text: texto, url });
+      } else {
+        open(`https://wa.me/?text=${encodeURIComponent(texto + url)}`, '_blank', 'noopener');
+      }
+      this.compartida.set(true);
+    } catch {
+      /* la persona canceló */
+    }
   }
 
   detener(): void {
@@ -948,6 +1024,76 @@ export class PapaNoel {
     this.relojes.forEach(clearTimeout);
     this.relojes = [];
   }
+}
+
+/**
+ * Cascabeles sintetizados: el inicio de «Jingle Bells» (1857, dominio público) con campanitas,
+ * a volumen bajo. Solo suena tras un toque de la persona.
+ */
+function cascabeles(): void {
+  const AC =
+    window.AudioContext ??
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AC) return;
+  const ctx = new AC();
+  const maestro = ctx.createGain();
+  maestro.gain.value = 0.16;
+  maestro.connect(ctx.destination);
+  const E = 659.25,
+    G = 783.99,
+    C = 523.25,
+    D = 587.33;
+  const notas: [number, number][] = [
+    [E, 1],
+    [E, 1],
+    [E, 2],
+    [E, 1],
+    [E, 1],
+    [E, 2],
+    [E, 1],
+    [G, 1],
+    [C, 1.5],
+    [D, 0.5],
+    [E, 4],
+  ];
+  const negra = 0.24;
+  let t = ctx.currentTime + 0.05;
+  for (const [f, d] of notas) {
+    for (const [mult, vol] of [
+      [1, 0.5],
+      [2.01, 0.18],
+      [3.02, 0.08],
+    ] as const) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.value = f * mult;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.35, d * negra * 1.6));
+      o.connect(g).connect(maestro);
+      o.start(t);
+      o.stop(t + Math.max(0.4, d * negra * 1.7));
+    }
+    t += d * negra;
+  }
+  // Sonajero de cascabeles: ráfagas cortas de ruido agudo en cada tiempo.
+  const ruido = ctx.createBuffer(1, ctx.sampleRate * 0.12, ctx.sampleRate);
+  const datos = ruido.getChannelData(0);
+  for (let i = 0; i < datos.length; i++)
+    datos[i] = (Math.random() * 2 - 1) * (1 - i / datos.length) ** 3;
+  for (let b = 0; b < 16; b++) {
+    const fuente = ctx.createBufferSource();
+    fuente.buffer = ruido;
+    const filtro = ctx.createBiquadFilter();
+    filtro.type = 'highpass';
+    filtro.frequency.value = 6000;
+    const g = ctx.createGain();
+    g.gain.value = b % 2 ? 0.12 : 0.2;
+    fuente.connect(filtro).connect(g).connect(maestro);
+    fuente.start(ctx.currentTime + 0.05 + b * negra);
+  }
+  setTimeout(() => ctx.close(), 6000);
 }
 
 /** Nubecita de nieve que levanta el regalo al caer. */
