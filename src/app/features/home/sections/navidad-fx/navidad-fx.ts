@@ -2,14 +2,16 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   afterNextRender,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
+import { PapaNoel } from './papa-noel';
 import { hoyTemporada, temporadaActiva } from '../../../../core/config/temporada';
 import { saludoTemporada } from '../../../../core/config/adviento';
 
-const COLORES = ['#ffd23f', '#f0b893', '#e2774a', '#fff6d8', '#8fd3c8'];
 /** Chispitas: colores con contraste sobre fondo claro y oscuro. */
 const CHISPAS = ['#f2b705', '#e2774a', '#2a8c82', '#c8553d', '#ffd23f'];
 
@@ -19,29 +21,11 @@ const CHISPAS = ['#f2b705', '#e2774a', '#2a8c82', '#c8553d', '#ffd23f'];
  */
 @Component({
   selector: 'app-navidad-fx',
+  imports: [PapaNoel],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (visible()) {
-      <div class="saludo" [class.sale]="saliendo()" role="status" (click)="cerrar()">
-        <span class="luces" aria-hidden="true">
-          @for (c of luces; track $index) {
-            <i [style.background]="c" [style.--k]="$index"></i>
-          }
-        </span>
-        <p class="t">
-          {{ saludo.titulo }} <em>{{ saludo.enfasis }}</em>
-        </p>
-        <p class="s">Te desea el Dr. Jeison Patiño · Con tiempo para escucharte</p>
-        <button type="button" class="x" aria-label="Cerrar saludo" (click)="cerrar()">×</button>
-        <span class="brillos" aria-hidden="true">
-          @for (b of brillos; track $index) {
-            <svg viewBox="0 0 24 24" [style.left.%]="b.x" [style.top.%]="b.y" [style.--r]="b.r">
-              <path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#ffd23f" />
-            </svg>
-          }
-        </span>
-      </div>
-    }
+    <canvas #nieve class="nieve" aria-hidden="true"></canvas>
+    <app-papa-noel #noel [titulo]="titulo" [mensaje]="mensaje" />
     @if (sorpresa()) {
       <div class="sorpresa" role="status">🎁 ¡Encontraste la sorpresa! Feliz Navidad</div>
     }
@@ -53,117 +37,11 @@ const CHISPAS = ['#f2b705', '#e2774a', '#2a8c82', '#c8553d', '#ffd23f'];
       pointer-events: none;
       z-index: 60;
     }
-    .saludo {
+    .nieve {
       position: absolute;
-      left: 50%;
-      top: 150px;
-      width: min(440px, calc(100vw - 32px));
-      transform: translateX(-50%);
-      padding: 26px 28px 22px;
-      border-radius: 26px;
-      background: #13343b;
-      color: #f6efe4;
-      text-align: center;
-      box-shadow: 0 30px 70px -20px rgb(0 0 0 / 0.55);
-      pointer-events: auto;
-      cursor: pointer;
-      overflow: hidden;
-      animation: entra 650ms cubic-bezier(0.23, 1, 0.32, 1) both;
-    }
-    .saludo.sale {
-      animation: sale 380ms ease-in both;
-    }
-    @keyframes entra {
-      from {
-        opacity: 0;
-        transform: translate(-50%, -24px) scale(0.94);
-      }
-    }
-    @keyframes sale {
-      to {
-        opacity: 0;
-        transform: translate(-50%, -16px) scale(0.97);
-      }
-    }
-    .luces {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 10px;
-      display: flex;
-      justify-content: space-around;
-      i {
-        width: 9px;
-        height: 12px;
-        border-radius: 50% 50% 45% 45%;
-        opacity: 0.25;
-        animation: prende 1.6s ease-in-out infinite;
-        animation-delay: calc(var(--k) * 110ms);
-      }
-    }
-    @keyframes prende {
-      30%,
-      70% {
-        opacity: 1;
-        box-shadow: 0 0 12px currentColor;
-      }
-    }
-    .t {
-      margin: 14px 0 6px;
-      font-family: var(--display);
-      font-size: 46px;
-      line-height: 1;
-      em {
-        font-style: italic;
-        color: #f0b893;
-      }
-    }
-    .s {
-      margin: 0;
-      font-size: 15px;
-      opacity: 0.85;
-    }
-    .x {
-      position: absolute;
-      right: 10px;
-      top: 8px;
-      width: 34px;
-      height: 34px;
-      border: 0;
-      border-radius: 50%;
-      background: transparent;
-      color: inherit;
-      font-size: 22px;
-      cursor: pointer;
-      opacity: 0.7;
-    }
-    .brillos svg {
-      position: absolute;
-      width: 14px;
-      opacity: 0;
-      animation: brilla 1.4s ease-out 0.35s both;
-      animation-delay: calc(0.3s + var(--r) * 1s);
-    }
-    @keyframes brilla {
-      40% {
-        opacity: 1;
-        transform: scale(1.2) rotate(40deg);
-      }
-      to {
-        opacity: 0;
-        transform: scale(0.4) rotate(90deg);
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .saludo,
-      .saludo.sale,
-      .luces i,
-      .brillos svg {
-        animation: none;
-      }
-      .luces i {
-        opacity: 0.9;
-      }
+      inset: 0;
+      width: 100%;
+      height: 100%;
     }
     .sorpresa {
       position: absolute;
@@ -178,67 +56,139 @@ const CHISPAS = ['#f2b705', '#e2774a', '#2a8c82', '#c8553d', '#ffd23f'];
       white-space: nowrap;
       box-shadow: 0 16px 36px -12px rgb(0 0 0 / 0.5);
       animation: entra 500ms cubic-bezier(0.23, 1, 0.32, 1) both;
+      z-index: 2;
     }
-    @media (max-width: 560px) {
-      .saludo {
-        top: 132px;
-      }
-      .t {
-        font-size: 38px;
+    @keyframes entra {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 20px) scale(0.94);
       }
     }
   `,
 })
 export class NavidadFx {
   private readonly hoy = hoyTemporada();
-  protected readonly saludo = saludoTemporada(this.hoy);
-  protected readonly visible = signal(false);
-  protected readonly saliendo = signal(false);
+  private readonly saludo = saludoTemporada(this.hoy);
+  private readonly anioNuevo = this.saludo.enfasis.startsWith('Año');
+  protected readonly titulo = this.anioNuevo ? '¡Feliz Año Nuevo!' : '¡La Navidad ha llegado!';
+  protected readonly mensaje = this.anioNuevo
+    ? 'Empieza 2027 cuidándote: agenda tu chequeo y arranca el año sabiendo cómo estás. En el consultorio del Dr. Jeison Patiño te esperamos con tiempo para escucharte.'
+    : 'Papá Noel pasó a recordarte que el mejor regalo es tu salud: disfruta las fiestas comiendo con medida, moviéndote, descansando y celebrando sin pólvora. En el consultorio del Dr. Jeison Patiño te esperamos con tiempo para escucharte.';
   protected readonly sorpresa = signal(false);
-  protected readonly luces = Array.from({ length: 12 }, (_, i) => COLORES[i % COLORES.length]);
-  protected readonly brillos = Array.from({ length: 9 }, (_, i) => ({
-    x: 6 + ((i * 37) % 88),
-    y: 12 + ((i * 53) % 76),
-    r: (i % 5) / 5,
-  }));
-  private temporizador?: ReturnType<typeof setTimeout>;
+  private readonly noel = viewChild.required<PapaNoel>('noel');
+  private readonly lienzo = viewChild.required<ElementRef<HTMLCanvasElement>>('nieve');
 
   constructor() {
     const destroy = inject(DestroyRef);
     afterNextRender(() => {
       if (!temporadaActiva(this.hoy)) return;
-      const clave = `saludo-temporada-${this.hoy.getFullYear()}-${this.saludo.enfasis}`;
+      const clave = `papa-noel-${this.hoy.getFullYear()}-${this.anioNuevo ? 'an' : 'nav'}`;
+      let primera = false;
       try {
-        if (!sessionStorage.getItem(clave)) {
-          sessionStorage.setItem(clave, '1');
-          setTimeout(() => this.visible.set(true), 700);
-          this.temporizador = setTimeout(() => this.cerrar(), 6200);
-        }
+        primera = !sessionStorage.getItem(clave);
+        if (primera) sessionStorage.setItem(clave, '1');
       } catch {
-        /* sin almacenamiento: no mostrar */
+        /* sin almacenamiento */
       }
+      const vuelo = primera ? setTimeout(() => this.noel().volar(true), 900) : undefined;
+      // Cada tanto vuelve a pasar a lo lejos, sin cartel, mientras la persona esté arriba.
+      const repaso = setInterval(() => {
+        if (document.visibilityState === 'visible' && scrollY < innerHeight * 0.8) {
+          this.noel().volar(false);
+        }
+      }, 75000);
       const raiz = document.documentElement;
       raiz.classList.add('temporada');
       const quitar = iniciarChispitas();
+      const quitarNieve = iniciarNieve(this.lienzo().nativeElement);
       const quitarSorpresa = iniciarSorpresaDelLogo(() => {
         this.sorpresa.set(true);
         setTimeout(() => this.sorpresa.set(false), 3200);
+        this.noel().volar(true);
       });
       destroy.onDestroy(() => {
+        clearTimeout(vuelo);
+        clearInterval(repaso);
+        this.noel().detener();
         raiz.classList.remove('temporada');
         quitarSorpresa();
+        quitarNieve();
         quitar();
-        clearTimeout(this.temporizador);
       });
     });
   }
+}
 
-  protected cerrar(): void {
-    if (!this.visible() || this.saliendo()) return;
-    clearTimeout(this.temporizador);
-    this.saliendo.set(true);
-    setTimeout(() => this.visible.set(false), 380);
-  }
+/** Copitos suaves que caen; pocos, livianos y en pausa cuando la pestaña no se ve. */
+function iniciarNieve(c: HTMLCanvasElement): () => void {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+  const ctx = c.getContext('2d');
+  if (!ctx) return () => {};
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  let W = 0;
+  let H = 0;
+  const ajustar = () => {
+    W = innerWidth;
+    H = innerHeight;
+    c.width = W * dpr;
+    c.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  ajustar();
+  const n = Math.round(Math.min(46, Math.max(14, W / 32)));
+  const copos = Array.from({ length: n }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: 1.6 + Math.random() * 3.2,
+    v: 0.25 + Math.random() * 0.6,
+    f: Math.random() * Math.PI * 2,
+    tipo: Math.random() > 0.65,
+  }));
+  let raf = 0;
+  const dibujar = (t: number) => {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of copos) {
+      p.y += p.v;
+      p.x += Math.sin(t / 1600 + p.f) * 0.35;
+      if (p.y > H + 8) {
+        p.y = -8;
+        p.x = Math.random() * W;
+      }
+      if (p.tipo) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(t / 3000 + p.f);
+        ctx.strokeStyle = 'rgba(120,168,180,.55)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        for (let k = 0; k < 3; k++) {
+          const a = (k * Math.PI) / 3;
+          ctx.moveTo(Math.cos(a) * p.r * 1.9, Math.sin(a) * p.r * 1.9);
+          ctx.lineTo(-Math.cos(a) * p.r * 1.9, -Math.sin(a) * p.r * 1.9);
+        }
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        ctx.fillStyle = 'rgba(160,196,206,.5)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 0.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    raf = requestAnimationFrame(dibujar);
+  };
+  const visibilidad = () => {
+    cancelAnimationFrame(raf);
+    if (document.visibilityState === 'visible') raf = requestAnimationFrame(dibujar);
+  };
+  raf = requestAnimationFrame(dibujar);
+  addEventListener('resize', ajustar);
+  document.addEventListener('visibilitychange', visibilidad);
+  return () => {
+    cancelAnimationFrame(raf);
+    removeEventListener('resize', ajustar);
+    document.removeEventListener('visibilitychange', visibilidad);
+  };
 }
 
 /** Estrellitas que saltan donde la persona hace clic o toca. Devuelve cómo apagarlas. */

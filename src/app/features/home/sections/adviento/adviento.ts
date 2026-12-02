@@ -20,7 +20,42 @@ const URL_WEB = 'https://dr-jeison-patino.vercel.app';
   template: `
     <section id="adviento" class="band" aria-labelledby="adviento-titulo">
       <div class="wrap">
-        <div class="section-head" appReveal>
+        <div class="section-head cabeza" appReveal>
+          <svg class="arbol" viewBox="0 0 200 300" aria-hidden="true">
+            <rect x="88" y="244" width="24" height="30" rx="4" fill="#8a4b2e" />
+            <path
+              d="M100 26 L150 110 H126 L168 180 H138 L184 248 H16 L62 180 H32 L74 110 H50 Z"
+              fill="#2f6b3e"
+            />
+            <path
+              d="M60 128 Q100 150 142 118 M48 198 Q100 226 156 186"
+              stroke="#ffd23f"
+              stroke-width="3"
+              fill="none"
+              opacity=".8"
+            />
+            <circle class="lz" cx="88" cy="70" r="5" fill="#ffd23f" style="--d:0s" />
+            <circle class="lz" cx="112" cy="96" r="5" fill="#e2774a" style="--d:0.3s" />
+            <circle class="lz" cx="76" cy="118" r="5" fill="#8fd3c8" style="--d:0.6s" />
+            <circle class="lz" cx="130" cy="140" r="5" fill="#ffd23f" style="--d:0.9s" />
+            <circle class="lz" cx="64" cy="160" r="5" fill="#f0b893" style="--d:0.2s" />
+            <circle class="lz" cx="100" cy="170" r="5" fill="#e2774a" style="--d:0.5s" />
+            <circle class="lz" cx="142" cy="190" r="5" fill="#8fd3c8" style="--d:0.8s" />
+            <circle class="lz" cx="52" cy="200" r="5" fill="#ffd23f" style="--d:1.1s" />
+            <circle class="lz" cx="90" cy="214" r="5" fill="#f0b893" style="--d:0.4s" />
+            <circle class="lz" cx="126" cy="226" r="5" fill="#e2774a" style="--d:0.7s" />
+            <g class="punta">
+              <path
+                d="M100 4 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2z"
+                fill="#ffd23f"
+              />
+            </g>
+            <rect x="22" y="252" width="40" height="32" rx="4" fill="#e2774a" />
+            <rect x="39" y="252" width="6" height="32" fill="#ffd23f" />
+            <rect x="132" y="258" width="46" height="26" rx="4" fill="#4a6670" />
+            <rect x="152" y="258" width="6" height="26" fill="#f0b893" />
+            <rect x="66" y="266" width="26" height="18" rx="3" fill="#c8553d" />
+          </svg>
           <p class="eyebrow">Diciembre saludable</p>
           <h2 id="adviento-titulo">Calendario de adviento <em>de la salud</em></h2>
           <p>
@@ -144,6 +179,55 @@ const URL_WEB = 'https://dr-jeison-patino.vercel.app';
     </section>
   `,
   styles: `
+    .cabeza {
+      position: relative;
+      max-width: none;
+      padding-right: 220px;
+    }
+    .arbol {
+      position: absolute;
+      right: 0;
+      bottom: -10px;
+      width: 190px;
+      height: auto;
+      filter: drop-shadow(0 18px 24px rgb(20 40 46 / 0.25));
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .arbol .lz {
+        animation: lz 1.6s ease-in-out infinite;
+        animation-delay: var(--d);
+      }
+      .arbol .punta {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: punta 2.4s ease-in-out infinite;
+      }
+    }
+    @keyframes lz {
+      50% {
+        opacity: 0.25;
+      }
+    }
+    @keyframes punta {
+      50% {
+        transform: scale(1.15) rotate(8deg);
+        filter: drop-shadow(0 0 10px #ffd23f);
+      }
+    }
+    @media (max-width: 760px) {
+      .cabeza {
+        padding-right: 0;
+        padding-top: 150px;
+      }
+      .arbol {
+        top: 0;
+        bottom: auto;
+        left: 50%;
+        right: auto;
+        width: 110px;
+        transform: translateX(-50%);
+      }
+    }
     h2 em,
     h3 em {
       font-style: italic;

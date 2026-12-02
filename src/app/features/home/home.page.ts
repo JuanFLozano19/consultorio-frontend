@@ -4,6 +4,7 @@ import { Activity } from './sections/activity/activity';
 import { Booking } from './sections/booking/booking';
 import { Faq } from './sections/faq/faq';
 import { Adviento } from './sections/adviento/adviento';
+import { Pesebre } from './sections/pesebre/pesebre';
 import { NavidadFx } from './sections/navidad-fx/navidad-fx';
 import { hoyTemporada, temporadaActiva } from '../../core/config/temporada';
 import { Descargables } from './sections/descargables/descargables';
@@ -55,6 +56,7 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
     Booking,
     Faq,
     Adviento,
+    Pesebre,
     NavidadFx,
     Descargables,
     Preguntale,
@@ -174,6 +176,13 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
         <div id="ubicacion" class="diferido" style="--h-d: 822px; --h-m: 1121px"></div>
       }
     </main>
+    @if (navidad) {
+      @defer (on viewport; prefetch on idle) {
+        <app-pesebre />
+      } @placeholder {
+        <div class="diferido" style="--h-d: 340px; --h-m: 280px"></div>
+      }
+    }
     <app-footer />
     <app-whatsapp-float />
   `,
