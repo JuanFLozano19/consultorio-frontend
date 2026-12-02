@@ -4,7 +4,11 @@ const H = 1350;
 const ESTRELLA = new Path2D('M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z');
 const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><g fill="none" stroke="#F0B893" stroke-width="8" stroke-linecap="round"><path d="M55 32 C 22 62, 38 108, 100 142"/><path d="M145 32 C 178 62, 162 108, 100 142"/><path d="M100 142 C 100 180, 116 198, 136 192"/><path d="M48 26 L58 32 M152 26 L142 32"/></g><circle cx="152" cy="186" r="17" fill="none" stroke="#F0B893" stroke-width="8"/><circle cx="152" cy="186" r="7" fill="#F0B893"/></svg>`;
 
-function partirLineas(ctx: CanvasRenderingContext2D, texto: string, ancho: number): string[] {
+export function partirLineas(
+  ctx: CanvasRenderingContext2D,
+  texto: string,
+  ancho: number,
+): string[] {
   const palabras = texto.split(' ');
   const lineas: string[] = [];
   let actual = '';
@@ -19,7 +23,7 @@ function partirLineas(ctx: CanvasRenderingContext2D, texto: string, ancho: numbe
   return lineas;
 }
 
-function cargarLogo(): Promise<HTMLImageElement | null> {
+export function cargarLogo(): Promise<HTMLImageElement | null> {
   return new Promise((ok) => {
     const img = new Image();
     img.onload = () => ok(img);

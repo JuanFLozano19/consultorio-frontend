@@ -7,10 +7,9 @@
     <a
       class="brand"
       href="#inicio"
-      [attr.aria-label]="doctor.name + ' ' + doctor.title + ', ir al inicio'"
       (click)="menuAbierto.set(false)"
     >
-      <span class="brand__logo">
+      <span class="brand__logo" aria-hidden="true">
         <app-logo [size]="44" class="brand__mark" />
         @if (navidad) {
           <svg class="gorrito" viewBox="0 0 60 48" aria-hidden="true">

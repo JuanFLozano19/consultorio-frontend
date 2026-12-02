@@ -54,7 +54,11 @@
           <img
             class="arco__foto"
             src="images/dr-jeison-hero.webp"
-            srcset="images/dr-jeison-hero-420.webp 420w, images/dr-jeison-hero.webp 720w"
+            srcset="
+              images/dr-jeison-hero-420.webp 420w,
+              images/dr-jeison-hero-560.webp 560w,
+              images/dr-jeison-hero.webp     720w
+            "
             sizes="(max-width: 860px) 78vw, 420px"
             [alt]="'Dr. ' + doctor.fullName + ', médico general'"
             width="720"

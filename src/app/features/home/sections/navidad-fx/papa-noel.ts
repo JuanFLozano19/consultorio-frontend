@@ -199,9 +199,19 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
             <button type="button" class="btn seguir" (click)="cerrar()">Seguir viendo</button>
           </div>
           @if (!enviando()) {
-            <button type="button" class="abrir-envio" (click)="abrirEnvio()">
-              Envíale esta carta a alguien que quieras 🎄
-            </button>
+            <div class="extras">
+              <button type="button" class="abrir-envio" (click)="abrirEnvio()">
+                Envíasela a alguien 🎄
+              </button>
+              <button
+                type="button"
+                class="abrir-envio"
+                [disabled]="guardando()"
+                (click)="guardarHistoria()"
+              >
+                {{ guardando() ? 'Preparando la imagen…' : 'Guardar para historias 📸' }}
+              </button>
+            </div>
           } @else {
             <form class="enviar" (submit)="$event.preventDefault(); compartir()">
               <label for="pn-nombre">¿Para quién es? Le llegará con su nombre</label>
@@ -227,6 +237,7 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
       </div>
     }
     <div #cielo class="cielo" aria-hidden="true">
+      <canvas #chispas class="chispas"></canvas>
       <div #silueta class="trineo silueta" [innerHTML]="dibujo"></div>
       <div #trineo class="trineo" [innerHTML]="dibujo"></div>
       <div #burbuja class="jojo"><span>¡Jo, jo, jo!</span></div>
@@ -284,6 +295,12 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
       inset: 0;
       overflow: hidden;
     }
+    .chispas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
     .trineo {
       position: absolute;
       left: 0;
@@ -291,7 +308,6 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
       width: min(540px, 82vw);
       aspect-ratio: 520 / 190;
       will-change: transform;
-      filter: drop-shadow(0 12px 16px rgb(0 0 0 / 0.28));
       transform: translate(-9999px, 0);
     }
     .trineo.silueta {
@@ -345,7 +361,6 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
     @keyframes nariz {
       to {
         fill: #ff9a8a;
-        filter: drop-shadow(0 0 8px #ff4a3a);
       }
     }
     @keyframes saluda {
@@ -673,8 +688,19 @@ const CONFETI = ['#ffd23f', '#e2774a', '#8fd3c8', '#f6efe4', '#c8302c', '#2f6b3e
         line-height: 1.45;
       }
     }
+    .extras {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2px 14px;
+      margin-top: 10px;
+    }
+    .abrir-envio[disabled] {
+      opacity: 0.6;
+      cursor: progress;
+    }
     .abrir-envio {
-      margin-top: 12px;
+      margin-top: 2px;
       padding: 6px 10px;
       border: 0;
       background: none;
@@ -907,13 +933,14 @@ export class PapaNoel {
   /** Nombre que escribe la persona para enviarla a alguien más. */
   protected readonly nombreEnvio = signal('');
   protected readonly enviando = signal(false);
+  protected readonly guardando = signal(false);
   /** Mientras dura el vuelo o la carta está abierta. */
   readonly enEscena = signal(false);
   protected readonly luces = Array.from(
     { length: 13 },
     (_, i) => ['#ffd23f', '#e2774a', '#8fd3c8', '#f0b893', '#fff6d8'][i % 5],
   );
-  protected readonly estrellas = Array.from({ length: 46 }, () => ({
+  protected readonly estrellas = Array.from({ length: 30 }, () => ({
     x: Math.random() * 100,
     y: Math.random() * 70,
     k: Math.random() * 2.4,
@@ -935,6 +962,12 @@ export class PapaNoel {
   private readonly burbuja = viewChild.required<ElementRef<HTMLElement>>('burbuja');
   private readonly caja = viewChild.required<ElementRef<HTMLElement>>('regalo');
   private readonly sombra = viewChild.required<ElementRef<HTMLElement>>('sombra');
+  private readonly lienzoChispas = viewChild.required<ElementRef<HTMLCanvasElement>>('chispas');
+  private chispas?: Particulas;
+  /** Una sola capa de dibujo para estela, confeti y nieve: mucho más liviano que cientos de elementos. */
+  private get particulas(): Particulas {
+    return (this.chispas ??= new Particulas(this.lienzoChispas().nativeElement));
+  }
   private readonly cartaEl = viewChild<ElementRef<HTMLElement>>('carta');
   private readonly campoNombre = viewChild<ElementRef<HTMLInputElement>>('campoNombre');
   private readonly lienzoFuegos = viewChild.required<ElementRef<HTMLCanvasElement>>('fuegos');
@@ -979,7 +1012,8 @@ export class PapaNoel {
     const inicio = performance.now() + (conCartel ? 450 : 0);
     let soltado = false;
     let giro = 0;
-    const polvo = new Polvo(this.cielo().nativeElement);
+    const polvo = new Polvo(this.particulas);
+    let anchoJo = 0;
     const paso = (ahora: number) => {
       const k = Math.max(0, Math.min(1, (ahora - inicio) / dur));
       const { x, y } = pos(k);
@@ -990,9 +1024,14 @@ export class PapaNoel {
       // La estela sale de los patines del trineo.
       if (k > 0) polvo.soltar(x + (430 + 80) * s, y + (24 + 145) * s);
       const texto = soltado ? '¡Un regalo para ti! 🎁' : '¡Jo, jo, jo!';
-      if (jo.firstElementChild!.textContent !== texto) jo.firstElementChild!.textContent = texto;
+      if (jo.firstElementChild!.textContent !== texto) {
+        jo.firstElementChild!.textContent = texto;
+        anchoJo = 0;
+      }
+      // Se mide una sola vez por texto (medir en cada cuadro obliga a recalcular la página).
+      if (!anchoJo) anchoJo = jo.offsetWidth;
       jo.classList.toggle('ve', k > 0.1 && k < (conCartel ? 0.5 : 0.42));
-      const jx = Math.min(x + (300 + 80) * s, W - jo.offsetWidth - 10);
+      const jx = Math.min(x + (300 + 80) * s, W - anchoJo - 10);
       jo.style.transform = `translate(${jx}px, ${y - 30}px)`;
       if (conCartel && !soltado && k > 0.3) {
         soltado = true;
@@ -1063,7 +1102,7 @@ export class PapaNoel {
       { duration: 1500, fill: 'forwards' },
     );
     // Estela dorada que sigue al regalo mientras cae.
-    const estela = new Polvo(capa);
+    const estela = new Polvo(this.particulas);
     let sigue = true;
     const seguir = () => {
       if (!sigue) return;
@@ -1072,7 +1111,7 @@ export class PapaNoel {
       requestAnimationFrame(seguir);
     };
     requestAnimationFrame(seguir);
-    this.relojes.push(setTimeout(() => polvillo(capa, lx + 36, ly + 70), 1110));
+    this.relojes.push(setTimeout(() => polvillo(this.particulas, lx + 36, ly + 70), 1110));
     caida.onfinish = () => {
       sigue = false;
       // Tiembla un par de veces, como si algo quisiera salir.
@@ -1091,7 +1130,7 @@ export class PapaNoel {
             ],
             { duration: 700, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' },
           );
-        destello(capa, lx + 36, ly + 30);
+        destello(capa, this.particulas, lx + 36, ly + 30);
         this.mostrarCartel();
         this.relojes.push(
           setTimeout(() => {
@@ -1159,6 +1198,38 @@ export class PapaNoel {
       this.focoPrevio?.focus?.({ preventScroll: true });
       this.cerrado.emit();
     }, 360);
+  }
+
+  /** Genera la carta como imagen 1080×1920 y la comparte (celular) o la descarga (computador). */
+  protected async guardarHistoria(): Promise<void> {
+    if (this.guardando()) return;
+    this.guardando.set(true);
+    try {
+      const { dibujarCartaHistoria } = await import('./carta-historia');
+      const blob = await dibujarCartaHistoria({
+        para: this.nombre(),
+        titulo: this.titulo(),
+        mensaje: this.mensaje(),
+        consejo: this.consejo(),
+        anio: this.anio,
+        web: location.host,
+        whatsapp: '312 688 5199',
+      });
+      if (!blob) return;
+      const archivo = new File([blob], 'carta-de-papa-noel.png', { type: 'image/png' });
+      if (navigator.canShare?.({ files: [archivo] })) {
+        await navigator.share({ files: [archivo], title: this.titulo() }).catch(() => undefined);
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = archivo.name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+    } finally {
+      this.guardando.set(false);
+    }
   }
 
   protected abrirEnvio(): void {
@@ -1370,29 +1441,143 @@ function iniciarFuegos(c: HTMLCanvasElement): () => void {
   };
 }
 
+/** Partícula dibujada en el lienzo. Velocidades en píxeles por cuadro (a 60 fps). */
+interface Particula {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  g: number;
+  friccion: number;
+  vida: number;
+  /** Cuánta vida pierde por cuadro. */
+  baja: number;
+  tam: number;
+  color: string;
+  forma: 'punto' | 'estrella' | 'confeti';
+  rot: number;
+  vr: number;
+  encoge: boolean;
+}
+
+/** Motor mínimo de partículas en canvas: solo anima mientras haya algo que dibujar. */
+class Particulas {
+  private readonly ctx: CanvasRenderingContext2D | null;
+  private lista: Particula[] = [];
+  private raf = 0;
+  private antes = 0;
+  private W = 0;
+  private H = 0;
+
+  constructor(private readonly lienzo: HTMLCanvasElement) {
+    this.ctx = lienzo.getContext('2d');
+  }
+
+  agregar(p: Partial<Particula> & Pick<Particula, 'x' | 'y'>): void {
+    if (!this.ctx) return;
+    this.lista.push({
+      vx: 0,
+      vy: 0,
+      g: 0,
+      friccion: 1,
+      vida: 1,
+      baja: 0.016,
+      tam: 4,
+      color: '#ffd23f',
+      forma: 'punto',
+      rot: 0,
+      vr: 0,
+      encoge: true,
+      ...p,
+    });
+    if (!this.raf) {
+      this.ajustar();
+      this.antes = performance.now();
+      this.raf = requestAnimationFrame((t) => this.paso(t));
+    }
+  }
+
+  private ajustar(): void {
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    if (this.W === innerWidth && this.H === innerHeight) return;
+    this.W = innerWidth;
+    this.H = innerHeight;
+    this.lienzo.width = this.W * dpr;
+    this.lienzo.height = this.H * dpr;
+    this.ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  private paso(t: number): void {
+    const ctx = this.ctx!;
+    const k = Math.min(3, (t - this.antes) / 16.7);
+    this.antes = t;
+    ctx.clearRect(0, 0, this.W, this.H);
+    const siguen: Particula[] = [];
+    for (const p of this.lista) {
+      p.vx *= p.friccion ** k;
+      p.vy = p.vy * p.friccion ** k + p.g * k;
+      p.x += p.vx * k;
+      p.y += p.vy * k;
+      p.rot += p.vr * k;
+      p.vida -= p.baja * k;
+      if (p.vida <= 0 || p.y > this.H + 40) continue;
+      siguen.push(p);
+      const tam = p.encoge ? p.tam * (0.25 + 0.75 * p.vida) : p.tam;
+      ctx.globalAlpha = Math.min(1, p.vida * 1.4);
+      ctx.fillStyle = p.color;
+      if (p.forma === 'punto') {
+        ctx.globalAlpha *= 0.28;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, tam * 1.9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = Math.min(1, p.vida * 1.4);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, tam, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        if (p.forma === 'confeti') {
+          ctx.fillRect(-tam / 2, -tam / 4, tam, tam / 2);
+        } else {
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const r = i % 2 ? tam * 0.22 : tam;
+            const a = (i * Math.PI) / 4;
+            ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+    ctx.globalAlpha = 1;
+    this.lista = siguen;
+    this.raf = siguen.length ? requestAnimationFrame((n) => this.paso(n)) : 0;
+    if (!this.raf) ctx.clearRect(0, 0, this.W, this.H);
+  }
+}
+
 /** Nubecita de nieve que levanta el regalo al caer. */
-function polvillo(capa: HTMLElement, x: number, y: number): void {
+function polvillo(capa: Particulas, x: number, y: number): void {
   for (let i = 0; i < 14; i++) {
-    const p = document.createElement('span');
-    const t = 5 + Math.random() * 7;
     const lado = i % 2 ? 1 : -1;
-    p.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${t}px;height:${t}px;border-radius:50%;background:#fff;opacity:.9`;
-    capa.appendChild(p);
-    p.animate(
-      [
-        { transform: 'translate(0,0) scale(1)', opacity: 0.9 },
-        {
-          transform: `translate(${lado * (30 + Math.random() * 60)}px,${-10 - Math.random() * 28}px) scale(.3)`,
-          opacity: 0,
-        },
-      ],
-      { duration: 600 + Math.random() * 400, easing: 'cubic-bezier(.2,.8,.4,1)' },
-    ).onfinish = () => p.remove();
+    capa.agregar({
+      x,
+      y,
+      vx: lado * (1.2 + Math.random() * 2.4),
+      vy: -0.6 - Math.random() * 1.4,
+      friccion: 0.93,
+      baja: 0.022 + Math.random() * 0.012,
+      tam: 2.5 + Math.random() * 3.5,
+      color: '#ffffff',
+    });
   }
 }
 
 /** Rayos de luz y confeti que salen del regalo al abrirse. */
-function destello(capa: HTMLElement, x: number, y: number): void {
+function destello(capa: HTMLElement, chispas: Particulas, x: number, y: number): void {
   const luz = document.createElement('span');
   const mascara = 'radial-gradient(circle, #000 20%, transparent 70%)';
   luz.style.cssText = `position:absolute;left:${x - 180}px;top:${y - 180}px;width:360px;height:360px;border-radius:50%;background:repeating-conic-gradient(rgb(255 214 90 / .55) 0 8deg, transparent 8deg 24deg);mask:${mascara};-webkit-mask:${mascara}`;
@@ -1405,59 +1590,48 @@ function destello(capa: HTMLElement, x: number, y: number): void {
     ],
     { duration: 1400, easing: 'ease-out' },
   ).onfinish = () => luz.remove();
-  for (let i = 0; i < 34; i++) {
-    const p = document.createElement('span');
+  for (let i = 0; i < 40; i++) {
     const a = Math.random() * Math.PI * 2;
-    const v = 90 + Math.random() * 170;
-    const w = 6 + Math.random() * 6;
-    p.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${w * 0.5}px;border-radius:2px;background:${CONFETI[i % CONFETI.length]}`;
-    capa.appendChild(p);
-    const dx = Math.cos(a) * v;
-    const dy = Math.sin(a) * v - 60;
-    p.animate(
-      [
-        { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
-        {
-          transform: `translate(${dx}px,${dy}px) rotate(${360 + Math.random() * 360}deg)`,
-          opacity: 1,
-          offset: 0.55,
-        },
-        {
-          transform: `translate(${dx * 1.2}px,${dy + 160}px) rotate(${720 + Math.random() * 360}deg)`,
-          opacity: 0,
-        },
-      ],
-      { duration: 1500 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.4,1)' },
-    ).onfinish = () => p.remove();
+    const v = 3 + Math.random() * 5;
+    chispas.agregar({
+      x,
+      y,
+      vx: Math.cos(a) * v,
+      vy: Math.sin(a) * v - 3,
+      g: 0.14,
+      friccion: 0.965,
+      baja: 0.008 + Math.random() * 0.004,
+      tam: 7 + Math.random() * 6,
+      color: CONFETI[i % CONFETI.length],
+      forma: 'confeti',
+      rot: Math.random() * 6,
+      vr: (Math.random() - 0.5) * 0.4,
+      encoge: false,
+    });
   }
 }
 
 /** Estela de polvo dorado y estrellitas detrás del trineo. */
 class Polvo {
   private ultimo = 0;
-  constructor(private readonly capa: HTMLElement) {}
+  constructor(private readonly capa: Particulas) {}
   soltar(x: number, y: number): void {
     const ahora = performance.now();
-    if (ahora - this.ultimo < 34) return;
+    if (ahora - this.ultimo < 30) return;
     this.ultimo = ahora;
     for (let i = 0; i < 2; i++) {
-      const p = document.createElement('span');
       const estrella = Math.random() < 0.3;
-      const t = estrella ? 10 + Math.random() * 8 : 3 + Math.random() * 5;
-      p.textContent = estrella ? '✦' : '';
-      p.style.cssText = estrella
-        ? `position:absolute;left:0;top:0;font-size:${t}px;line-height:1;color:#ffe48a;text-shadow:0 0 8px #ffd23f`
-        : `position:absolute;left:0;top:0;width:${t}px;height:${t}px;border-radius:50%;background:${Math.random() > 0.4 ? '#ffd23f' : '#fff6d8'};box-shadow:0 0 8px #ffd23f`;
-      this.capa.appendChild(p);
-      const dx = 30 + Math.random() * 50;
-      const dy = 10 + Math.random() * 60;
-      p.animate(
-        [
-          { transform: `translate(${x}px,${y}px) scale(1)`, opacity: 1 },
-          { transform: `translate(${x + dx}px,${y + dy}px) scale(.2) rotate(90deg)`, opacity: 0 },
-        ],
-        { duration: 1000 + Math.random() * 700, easing: 'ease-out' },
-      ).onfinish = () => p.remove();
+      this.capa.agregar({
+        x: x + (Math.random() - 0.5) * 8,
+        y: y + (Math.random() - 0.5) * 8,
+        vx: 0.5 + Math.random() * 0.9,
+        vy: 0.2 + Math.random() * 0.9,
+        baja: 0.0105 + Math.random() * 0.006,
+        tam: estrella ? 5 + Math.random() * 4 : 1.6 + Math.random() * 2.4,
+        color: estrella ? '#ffe48a' : Math.random() > 0.4 ? '#ffd23f' : '#fff6d8',
+        forma: estrella ? 'estrella' : 'punto',
+        vr: estrella ? 0.05 : 0,
+      });
     }
   }
 }

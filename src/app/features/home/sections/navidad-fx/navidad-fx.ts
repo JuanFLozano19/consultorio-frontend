@@ -231,8 +231,13 @@ export class NavidadFx {
         u.searchParams.delete('para');
         history.replaceState(history.state, '', u.pathname + u.search + u.hash);
       }
-      const vuelo =
-        primera || this.para ? setTimeout(() => this.noel().volar(true), 900) : undefined;
+      // El show arranca cuando la página ya cargó y está desocupada, para no frenar la carga.
+      let vuelo: ReturnType<typeof setTimeout> | undefined;
+      let quitarNieve = () => {};
+      const cancelarEspera = cuandoEsteLibre(() => {
+        quitarNieve = iniciarNieve(this.lienzo().nativeElement);
+        if (primera || this.para) vuelo = setTimeout(() => this.noel().volar(true), 400);
+      });
       // Cada tanto vuelve a pasar a lo lejos, sin cartel, mientras la persona esté arriba.
       const repaso = setInterval(() => {
         if (document.visibilityState === 'visible' && scrollY < innerHeight * 0.8) {
@@ -244,13 +249,13 @@ export class NavidadFx {
       const raiz = document.documentElement;
       raiz.classList.add('temporada');
       const quitar = iniciarChispitas();
-      const quitarNieve = iniciarNieve(this.lienzo().nativeElement);
       const quitarSorpresa = iniciarSorpresaDelLogo(() => {
         this.sorpresa.set(true);
         setTimeout(() => this.sorpresa.set(false), 3200);
         this.noel().volar(true, true);
       });
       destroy.onDestroy(() => {
+        cancelarEspera();
         clearTimeout(vuelo);
         clearInterval(repaso);
         removeEventListener('scroll', alDesplazar);
@@ -262,6 +267,31 @@ export class NavidadFx {
       });
     });
   }
+}
+
+/**
+ * Ejecuta `hacer` cuando la página terminó de cargar y el navegador está desocupado
+ * (como mínimo 1,5 s después de la carga). Devuelve cómo cancelarlo.
+ */
+function cuandoEsteLibre(hacer: () => void): () => void {
+  let cancelado = false;
+  let reloj: ReturnType<typeof setTimeout> | undefined;
+  let idle = 0;
+  const luego = () => {
+    reloj = setTimeout(() => {
+      const ric = window.requestIdleCallback;
+      if (ric) idle = ric(() => !cancelado && hacer(), { timeout: 2500 });
+      else if (!cancelado) hacer();
+    }, 1500);
+  };
+  if (document.readyState === 'complete') luego();
+  else addEventListener('load', luego, { once: true });
+  return () => {
+    cancelado = true;
+    removeEventListener('load', luego);
+    clearTimeout(reloj);
+    if (idle) window.cancelIdleCallback?.(idle);
+  };
 }
 
 /** Copitos suaves que caen; pocos, livianos y en pausa cuando la pestaña no se ve. */
@@ -290,11 +320,17 @@ function iniciarNieve(c: HTMLCanvasElement): () => void {
     tipo: Math.random() > 0.65,
   }));
   let raf = 0;
+  let ultimo = 0;
   const dibujar = (t: number) => {
+    raf = requestAnimationFrame(dibujar);
+    // 30 cuadros por segundo bastan para nieve que cae despacio y gastan la mitad.
+    if (t - ultimo < 32) return;
+    const k = ultimo ? Math.min(3, (t - ultimo) / 16.7) : 1;
+    ultimo = t;
     ctx.clearRect(0, 0, W, H);
     for (const p of copos) {
-      p.y += p.v;
-      p.x += Math.sin(t / 1600 + p.f) * 0.35;
+      p.y += p.v * k;
+      p.x += Math.sin(t / 1600 + p.f) * 0.35 * k;
       if (p.y > H + 8) {
         p.y = -8;
         p.x = Math.random() * W;
@@ -320,7 +356,6 @@ function iniciarNieve(c: HTMLCanvasElement): () => void {
         ctx.fill();
       }
     }
-    raf = requestAnimationFrame(dibujar);
   };
   const visibilidad = () => {
     cancelAnimationFrame(raf);
