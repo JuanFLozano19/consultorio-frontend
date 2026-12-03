@@ -19,6 +19,8 @@ export const SITE = {
     fullName: 'Jeison Armando Patiño Godoy',
     title: 'Médico general',
     medicalRegistry: '1071550470',
+    /** Cédula de ciudadanía (es el mismo número del registro médico). */
+    idNumber: '1071550470',
     education: [
       {
         label: 'Pregrado',

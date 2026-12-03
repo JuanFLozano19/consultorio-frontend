@@ -27,8 +27,9 @@ import { Logo } from '../../shared/components/logo/logo';
 
       <h2>Quién es el responsable</h2>
       <p>
-        {{ doctor.fullName }}, médico general. {{ a.street }}, {{ a.floor.toLowerCase() }},
-        {{ a.building }}, {{ a.city }}. Contacto: WhatsApp
+        {{ doctor.fullName }}, médico general, identificado con cédula de ciudadanía
+        {{ doctor.idNumber }}. {{ a.street }}, {{ a.floor.toLowerCase() }}, {{ a.building }},
+        {{ a.city }}. Contacto: WhatsApp
         <a [href]="wa" target="_blank" rel="noopener">{{ waTexto }}</a
         >.
       </p>
