@@ -4,7 +4,16 @@
     <script>
       // Siempre abrir la página arriba: si la dirección trae «#seccion» (p. ej. del historial
       // o el autocompletado del navegador), se quita antes de que el navegador salte hasta ella.
-      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      if (location.hash) {
+        // Carta de Papá Noel con nombre (#para=Ana): el nombre va después del # para que nunca
+        // llegue a ningún servidor ni a la analítica; se guarda aquí antes de limpiar la dirección.
+        var m = /^#para=([^&]*)/.exec(location.hash);
+        if (m)
+          try {
+            window.__paraCarta = decodeURIComponent(m[1]);
+          } catch (e) {}
+        history.replaceState(null, '', location.pathname + location.search);
+      }
     </script>
     <meta charset="utf-8" />
     <title>Dr. Jeison Patiño · Médico general en Bogotá · Habital Medical Center</title>

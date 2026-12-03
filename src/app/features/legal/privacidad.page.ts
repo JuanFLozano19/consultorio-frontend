@@ -37,17 +37,29 @@ import { Logo } from '../../shared/components/logo/logo';
       <ul>
         <li>
           <b>No hay registro ni cuentas.</b> La página no guarda en servidores lo que escribes. El
-          formulario de reserva y «Prepara tu consulta» solo arman un mensaje que tú decides enviar
-          por WhatsApp.
+          formulario de reserva, «Pregúntale al doctor» y «Prepara tu consulta» solo arman un
+          mensaje que tú decides enviar por WhatsApp.
         </li>
         <li>
-          <b>En tu propio navegador</b> se guardan, si los usas, tus notas de «Prepara tu consulta»,
-          el modo claro u oscuro y si cerraste el aviso de temporada. Puedes borrarlos desde la
-          configuración de tu navegador.
+          <b>En tu propio navegador</b> se guardan, si los usas: tus notas de «Prepara tu consulta»,
+          las casillas del calendario de adviento y del plan «Vuelve a tu ritmo», el modo claro u
+          oscuro, el tamaño de letra y los avisos que cerraste. Nadie más los ve y puedes borrarlos
+          desde la configuración de tu navegador.
+        </li>
+        <li>
+          <b>Postales y cartas navideñas.</b> Las imágenes se arman en tu propio celular o
+          computador y no se suben a ningún servidor. Si envías la carta de Papá Noel con el nombre
+          de alguien, ese nombre va en el enlace después del símbolo «#», que no llega a ningún
+          servidor: solo lo ve quien abre el enlace. Comparte el enlace solo con esa persona.
         </li>
         <li>
           <b>Estadísticas anónimas.</b> Contamos visitas y clics a WhatsApp, Instagram y el mapa con
-          Vercel Web Analytics, que no usa cookies ni identifica a las personas.
+          Vercel Web Analytics, que no usa cookies ni identifica a las personas. Antes de contar una
+          visita se quita de la dirección cualquier nombre.
+        </li>
+        <li>
+          <b>Página instalable.</b> Para cargar más rápido y funcionar sin conexión, tu navegador
+          guarda una copia de la página (textos, imágenes y videos), no datos tuyos.
         </li>
         <li>
           <b>Servicios de terceros.</b> El mapa (Google Maps) y los enlaces a WhatsApp, Instagram y
@@ -71,6 +83,19 @@ import { Logo } from '../../shared/components/logo/logo';
       </ul>
       <p>Tus datos no se venden ni se comparten con terceros, salvo cuando la ley lo exija.</p>
 
+      <h2>Quién más interviene</h2>
+      <p>
+        La página está alojada en Vercel y los mensajes viajan por WhatsApp (Meta). Estas empresas
+        pueden tener servidores fuera de Colombia y actúan solo como proveedores de esos servicios,
+        con sus propias medidas de seguridad.
+      </p>
+
+      <h2>Niñas, niños y adolescentes</h2>
+      <p>
+        Los datos de menores de edad solo se tratan con la autorización de su madre, padre o
+        representante legal, respetando siempre su interés superior.
+      </p>
+
       <h2>Tus derechos</h2>
       <p>Como titular de tus datos puedes:</p>
       <ul>
@@ -86,12 +111,15 @@ import { Logo } from '../../shared/components/logo/logo';
 
       <h2>Cómo ejercerlos</h2>
       <p>
-        Escribe por WhatsApp al <a [href]="wa" target="_blank" rel="noopener">{{ waTexto }}</a> o
-        pídelo en consulta. Las consultas se responden en máximo 10 días hábiles y los reclamos en
-        máximo 15 días hábiles.
+        Escribe por WhatsApp al <a [href]="wa" target="_blank" rel="noopener">{{ waTexto }}</a
+        >, pídelo en consulta o déjalo por escrito en el consultorio. Las consultas se responden en
+        máximo 10 días hábiles y los reclamos en máximo 15 días hábiles.
       </p>
 
-      <p class="vigencia">Vigente desde noviembre de 2026. Si cambia, lo publicaremos aquí.</p>
+      <p class="vigencia">
+        Vigente desde noviembre de 2026; actualizado en diciembre de 2026. Si se activan las citas
+        en línea u otro cambio, lo publicaremos aquí antes.
+      </p>
     </main>
   `,
   styleUrl: './marco-legal.scss',

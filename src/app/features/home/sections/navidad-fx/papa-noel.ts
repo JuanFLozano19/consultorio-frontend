@@ -1245,7 +1245,8 @@ export class PapaNoel {
   /** Comparte el enlace; si lleva nombre, quien lo abre ve su carta con su nombre. */
   protected async compartir(): Promise<void> {
     const nombre = nombreDeCarta(this.nombreEnvio());
-    const url = location.origin + '/' + (nombre ? `?para=${encodeURIComponent(nombre)}` : '');
+    // El nombre va después del # para que no llegue a ningún servidor ni a la analítica.
+    const url = location.origin + '/' + (nombre ? `#para=${encodeURIComponent(nombre)}` : '');
     const texto =
       `🎅 ${nombre ? nombre + ', ' : ''}Papá Noel te dejó una carta de Navidad ` +
       'en la página del Dr. Jeison Patiño, médico general. Ábrela aquí: ';

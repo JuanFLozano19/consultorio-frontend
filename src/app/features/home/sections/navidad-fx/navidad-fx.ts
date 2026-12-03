@@ -202,11 +202,14 @@ export class NavidadFx {
     : 'Papá Noel pasó a recordarte que el mejor regalo es tu salud: disfruta las fiestas comiendo con medida, moviéndote, descansando y celebrando sin pólvora. En el consultorio del Dr. Jeison Patiño te esperamos con tiempo para escucharte.';
   protected readonly consejo = consejoDelDia(this.hoy);
   protected readonly fuegos = esFinDeAnio(this.hoy);
-  /** Quien abre un enlace compartido (?para=Ana) ve la carta con su nombre. */
+  /** Quien abre un enlace compartido (#para=Ana, o el antiguo ?para=Ana) ve la carta con su nombre. */
   protected readonly para =
     typeof location === 'undefined'
       ? ''
-      : nombreDeCarta(new URLSearchParams(location.search).get('para'));
+      : nombreDeCarta(
+          (window as { __paraCarta?: string }).__paraCarta ??
+            new URLSearchParams(location.search).get('para'),
+        );
   protected readonly sorpresa = signal(false);
   /** En celular el botón de Papá Noel solo aparece arriba, para no tapar contenido. */
   protected readonly lejos = signal(false);

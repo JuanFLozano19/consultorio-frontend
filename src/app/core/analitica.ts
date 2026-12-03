@@ -42,9 +42,24 @@ export function seccionDe(el: Element): string {
   return (s.getAttribute('data-seccion') || s.id || s.tagName.toLowerCase()).slice(0, 40);
 }
 
+/** Quita de la dirección los datos que pueden ser personales (el nombre de la carta) antes de contarla. */
+export function sinDatosPersonales(url: string): string {
+  try {
+    const u = new URL(url);
+    u.searchParams.delete('para');
+    u.hash = '';
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
 export function iniciarAnalitica(): void {
   if (typeof window === 'undefined') return;
-  iniciarVercel({ mode: isDevMode() ? 'development' : 'production' });
+  iniciarVercel({
+    mode: isDevMode() ? 'development' : 'production',
+    beforeSend: (evento) => ({ ...evento, url: sinDatosPersonales(evento.url) }),
+  });
   document.addEventListener(
     'click',
     (e) => {
