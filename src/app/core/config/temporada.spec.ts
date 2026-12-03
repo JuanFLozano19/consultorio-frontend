@@ -5,7 +5,15 @@ const dia = (a: number, m: number, d: number) => new Date(a, m - 1, d);
 describe('avisoTemporada', () => {
   it('no se muestra fuera de la temporada', () => {
     expect(avisoTemporada(dia(2026, 11, 30))).toBeNull();
-    expect(avisoTemporada(dia(2027, 1, 7))).toBeNull();
+    expect(avisoTemporada(dia(2027, 2, 8))).toBeNull();
+  });
+
+  it('del 7 de enero al 7 de febrero invita al plan «Vuelve a tu ritmo»', () => {
+    expect(avisoTemporada(dia(2027, 1, 6))?.etiqueta).toBe('¡Feliz 2027!');
+    const a = avisoTemporada(dia(2027, 1, 7));
+    expect(a?.etiqueta).toBe('Vuelve a tu ritmo · Semana 1');
+    expect(a?.accion?.destino).toBe('ritmo');
+    expect(avisoTemporada(dia(2027, 1, 21))?.etiqueta).toBe('Vuelve a tu ritmo · Semana 3');
   });
 
   it('antes de la novena no hay aviso (salvo el Día de Velitas)', () => {

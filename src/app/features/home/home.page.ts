@@ -4,9 +4,11 @@ import { Activity } from './sections/activity/activity';
 import { Booking } from './sections/booking/booking';
 import { Faq } from './sections/faq/faq';
 import { Adviento } from './sections/adviento/adviento';
+import { Ritmo } from './sections/ritmo/ritmo';
 import { Pesebre } from './sections/pesebre/pesebre';
 import { NavidadFx } from './sections/navidad-fx/navidad-fx';
 import { hoyTemporada, temporadaActiva } from '../../core/config/temporada';
+import { ritmoActivo } from '../../core/config/ritmo';
 import { Descargables } from './sections/descargables/descargables';
 import { Preguntale } from './sections/preguntale/preguntale';
 import { Galeria } from './sections/galeria/galeria';
@@ -34,6 +36,7 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
 @Component({
   selector: 'app-home-page',
   imports: [
+    Ritmo,
     Header,
     Hero,
     Services,
@@ -83,6 +86,13 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
           <app-adviento />
         } @placeholder {
           <div id="adviento" class="diferido" style="--h-d: 1500px; --h-m: 2400px"></div>
+        }
+      }
+      @if (ritmo) {
+        @defer (on viewport; prefetch on idle) {
+          <app-ritmo />
+        } @placeholder {
+          <div id="ritmo" class="diferido" style="--h-d: 1100px; --h-m: 2300px"></div>
         }
       }
       @defer (on viewport; prefetch on idle) {
@@ -189,4 +199,6 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
 })
 export class HomePage {
   protected readonly navidad = temporadaActiva(hoyTemporada());
+  /** 7 ene – 7 feb: plan «Vuelve a tu ritmo». */
+  protected readonly ritmo = ritmoActivo(hoyTemporada());
 }

@@ -14,13 +14,14 @@
  * - 1 ene: ¡feliz año nuevo! con confeti.
  */
 import { Ahora, ahoraEnBogota } from './horario';
+import { PLAN_RITMO, ritmoActivo, semanaRitmo } from './ritmo';
 
 export interface AvisoTemporada {
   /** Clave para recordar si la persona lo cerró (cambia con cada mensaje). */
   clave: string;
   etiqueta: string;
   texto: string;
-  accion?: { texto: string; destino: 'instagram' | 'whatsapp' | 'adviento' };
+  accion?: { texto: string; destino: 'instagram' | 'whatsapp' | 'adviento' | 'ritmo' };
   /** Ícono del aviso. */
   icono?: 'estrella' | 'vela' | 'regalo' | 'uvas' | 'confeti';
 }
@@ -96,6 +97,17 @@ export function escenaTemporada(hoy: Date, minutos = 0): Escena | null {
 }
 
 export function avisoTemporada(hoy: Date, minutos = 0): AvisoTemporada | null {
+  // Enero (después de Reyes): el plan para volver al ritmo.
+  if (ritmoActivo(hoy)) {
+    const n = semanaRitmo(hoy);
+    return {
+      clave: `ritmo-${hoy.getFullYear()}-s${n}`,
+      etiqueta: `Vuelve a tu ritmo · Semana ${n}`,
+      texto: `${PLAN_RITMO[n - 1].titulo}: el plan de 4 semanas para empezar el año.`,
+      accion: { texto: 'Ver el plan', destino: 'ritmo' },
+      icono: 'estrella',
+    };
+  }
   if (!temporadaActiva(hoy)) return null;
   const [a, m, d] = partes(hoy);
   const insta = { texto: 'Síguela en Instagram', destino: 'instagram' as const };

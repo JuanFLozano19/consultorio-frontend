@@ -11,11 +11,13 @@ const LLAVE = 'aviso-temporada-cerrado';
   template: `
     @if (aviso(); as a) {
       <aside class="temp" aria-label="Aviso de temporada">
-        <span class="luces" aria-hidden="true">
-          @for (c of luces; track $index) {
-            <i [style.background]="c" [style.--k]="$index"></i>
-          }
-        </span>
+        @if (!a.clave.startsWith('ritmo')) {
+          <span class="luces" aria-hidden="true">
+            @for (c of luces; track $index) {
+              <i [style.background]="c" [style.--k]="$index"></i>
+            }
+          </span>
+        }
         <p class="txt">
           @if (a.icono === 'vela') {
             <svg class="vela" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -65,8 +67,8 @@ const LLAVE = 'aviso-temporada-cerrado';
           <span class="sep" aria-hidden="true">·</span>
           <span>{{ a.texto }}</span>
           @if (a.accion; as acc) {
-            @if (acc.destino === 'adviento') {
-              <a class="cta" href="#adviento">{{ acc.texto }} →</a>
+            @if (acc.destino === 'adviento' || acc.destino === 'ritmo') {
+              <a class="cta" [href]="'#' + acc.destino">{{ acc.texto }} →</a>
             } @else {
               <a
                 class="cta"
