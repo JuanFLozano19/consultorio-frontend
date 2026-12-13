@@ -8,10 +8,19 @@ import { Guirnalda } from '../../../../shared/components/guirnalda/guirnalda';
 import { hoyTemporada, temporadaActiva } from '../../../../core/config/temporada';
 import { RelojTemporada } from '../../../../core/reloj-temporada';
 import { EscenaTemporada } from '../escena/escena';
+import { CuentaRegresivaFiestas } from '../cuenta-regresiva/cuenta-regresiva';
 
 @Component({
   selector: 'app-hero',
-  imports: [Logo, Estado, ScrollProgreso, Guirnalda, EscenaTemporada, Ramas],
+  imports: [
+    Logo,
+    Estado,
+    ScrollProgreso,
+    Guirnalda,
+    EscenaTemporada,
+    Ramas,
+    CuentaRegresivaFiestas,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hero.html',
   styleUrl: './hero.scss',

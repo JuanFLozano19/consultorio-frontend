@@ -6,6 +6,7 @@ import { ServicioService } from '../../../../core/services/servicio.service';
 import { Icon } from '../../../../shared/components/icon/icon';
 import { RouterLink } from '@angular/router';
 import { slugDeServicio } from '../../../../core/config/servicios-paginas';
+import { hoyTemporada, temporadaActiva } from '../../../../core/config/temporada';
 
 @Component({
   selector: 'app-services',
@@ -13,8 +14,11 @@ import { slugDeServicio } from '../../../../core/config/servicios-paginas';
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './services.html',
   styleUrl: './services.scss',
+  host: { '[class.navidad]': 'navidad' },
 })
 export class Services {
+  /** En diciembre, nieve acumulada encima de cada tarjeta. */
+  protected readonly navidad = temporadaActiva(hoyTemporada());
   private readonly servicioService = inject(ServicioService);
   protected readonly servicios = toSignal(this.servicioService.listarActivos(), {
     initialValue: SITE.servicios,

@@ -106,4 +106,28 @@ describe('fechas especiales con hora', () => {
     expect(escenaTemporada(dia(2026, 12, 16))).toMatchObject({ tipo: 'novena', dia: 1 });
     expect(escenaTemporada(dia(2026, 12, 20))).toMatchObject({ tipo: 'novena', dia: 5 });
   });
+
+  it('cuenta regresiva: a Navidad hasta el 25 y luego al año nuevo', async () => {
+    const { cuentaRegresiva } = await import('./temporada');
+    // 13 dic 2026, 5:47 p. m. en Bogotá (22:47 UTC)
+    expect(cuentaRegresiva(Date.UTC(2026, 11, 13, 22, 47, 30))).toEqual({
+      meta: 'navidad',
+      anio: 2027,
+      dias: 11,
+      horas: 6,
+      minutos: 12,
+      segundos: 30,
+    });
+    // 24 dic, 11:59:59 p. m. en Bogotá: falta 1 segundo
+    expect(cuentaRegresiva(Date.UTC(2026, 11, 25, 4, 59, 59))).toMatchObject({
+      meta: 'navidad',
+      dias: 0,
+      segundos: 1,
+    });
+    // 25 dic a la medianoche: ya cuenta para el año nuevo (7 días)
+    expect(cuentaRegresiva(Date.UTC(2026, 11, 25, 5))).toMatchObject({ meta: 'anonuevo', dias: 7 });
+    // En enero y en noviembre no hay cuenta
+    expect(cuentaRegresiva(Date.UTC(2027, 0, 1, 5, 0, 1))).toBeNull();
+    expect(cuentaRegresiva(Date.UTC(2026, 10, 30, 12))).toBeNull();
+  });
 });

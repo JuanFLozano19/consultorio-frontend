@@ -209,6 +209,43 @@ function desfaseSimulado(): number {
 
 const DESFASE = desfaseSimulado();
 
+/** Instante actual en milisegundos (respeta `?fecha=` para revisar). */
+export function ahoraMs(): number {
+  return Date.now() + DESFASE;
+}
+
+export interface CuentaRegresiva {
+  meta: 'navidad' | 'anonuevo';
+  /** Año que empieza (solo para año nuevo). */
+  anio: number;
+  dias: number;
+  horas: number;
+  minutos: number;
+  segundos: number;
+}
+
+/**
+ * Cuenta regresiva de diciembre (hora de Bogotá, UTC−5): hasta la Navidad (25 a las 00:00)
+ * y desde ese momento hasta el año nuevo. Fuera de diciembre no hay cuenta (null).
+ */
+export function cuentaRegresiva(ms: number): CuentaRegresiva | null {
+  const bog = new Date(ms - 5 * 3_600_000);
+  if (bog.getUTCMonth() !== 11) return null;
+  const a = bog.getUTCFullYear();
+  const navidad = Date.UTC(a, 11, 25, 5);
+  const anonuevo = Date.UTC(a + 1, 0, 1, 5);
+  const meta = ms < navidad ? 'navidad' : 'anonuevo';
+  const r = Math.max(0, Math.floor(((meta === 'navidad' ? navidad : anonuevo) - ms) / 1000));
+  return {
+    meta,
+    anio: a + 1,
+    dias: Math.floor(r / 86400),
+    horas: Math.floor((r % 86400) / 3600),
+    minutos: Math.floor((r % 3600) / 60),
+    segundos: r % 60,
+  };
+}
+
 /** Fecha y hora actuales de Bogotá para la temporada (respeta `?fecha=` para revisar). */
 export function ahoraTemporada(): Ahora {
   return ahoraEnBogota(new Date(Date.now() + DESFASE));

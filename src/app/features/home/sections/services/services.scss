@@ -150,3 +150,22 @@ p {
     box-shadow: 0 -12px 30px -18px rgba(20, 40, 46, 0.35);
   }
 }
+
+/* Diciembre: nieve acumulada encima de cada tarjeta */
+:host(.navidad) .nieve {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 22px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 14px 3px, #fff 11px, transparent 11.5px) 0 0 / 34px 18px repeat-x,
+    radial-gradient(circle at 8px 2px, #fff 8px, transparent 8.5px) 17px 0 / 34px 14px repeat-x,
+    linear-gradient(#fff, #fff) 0 0 / 100% 6px no-repeat;
+  filter: drop-shadow(0 2px 1px rgba(29, 78, 87, 0.28))
+    drop-shadow(0 4px 6px rgba(143, 211, 200, 0.35));
+}
+:host(.navidad) .svc {
+  padding-top: 36px;
+}

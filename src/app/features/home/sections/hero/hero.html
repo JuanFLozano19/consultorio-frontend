@@ -44,6 +44,9 @@
           <a class="btn btn--ghost" href="#servicios">Ver servicios</a>
         </div>
         <app-estado class="hero__estado entrada entrada--5" />
+        @if (navidad) {
+          <app-cuenta-regresiva class="hero__cuenta entrada entrada--5" />
+        }
       </div>
       <div class="hero__art entrada entrada--3" appScrollProgreso [desde]="1" [hasta]="0">
         <div class="arco">
