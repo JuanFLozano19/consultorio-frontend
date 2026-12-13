@@ -6,6 +6,7 @@ import { Faq } from './sections/faq/faq';
 import { Adviento } from './sections/adviento/adviento';
 import { Ritmo } from './sections/ritmo/ritmo';
 import { Pesebre } from './sections/pesebre/pesebre';
+import { RinconNavideno } from './sections/rincon-navideno/rincon-navideno';
 import { NavidadFx } from './sections/navidad-fx/navidad-fx';
 import { hoyTemporada, temporadaActiva } from '../../core/config/temporada';
 import { ritmoActivo } from '../../core/config/ritmo';
@@ -60,6 +61,7 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
     Faq,
     Adviento,
     Pesebre,
+    RinconNavideno,
     NavidadFx,
     Descargables,
     Preguntale,
@@ -86,6 +88,11 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
           <app-adviento />
         } @placeholder {
           <div id="adviento" class="diferido" style="--h-d: 1500px; --h-m: 2400px"></div>
+        }
+        @defer (on viewport; prefetch on idle) {
+          <app-rincon-navideno />
+        } @placeholder {
+          <div id="rincon-navideno" class="diferido" style="--h-d: 1000px; --h-m: 1650px"></div>
         }
       }
       @if (ritmo) {
