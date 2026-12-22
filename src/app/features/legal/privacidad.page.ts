@@ -48,10 +48,11 @@ import { Logo } from '../../shared/components/logo/logo';
           desde la configuración de tu navegador.
         </li>
         <li>
-          <b>Postales y cartas navideñas.</b> Las imágenes se arman en tu propio celular o
-          computador y no se suben a ningún servidor. Si envías la carta de Papá Noel con el nombre
-          de alguien, ese nombre va en el enlace después del símbolo «#», que no llega a ningún
-          servidor: solo lo ve quien abre el enlace. Comparte el enlace solo con esa persona.
+          <b>Postales, cartas navideñas y tarjeta de propósitos.</b> Las imágenes (y el nombre o los
+          propósitos que escribas) se arman en tu propio celular o computador y no se suben a ningún
+          servidor. Si envías la carta de Papá Noel con el nombre de alguien, ese nombre va en el
+          enlace después del símbolo «#», que no llega a ningún servidor: solo lo ve quien abre el
+          enlace. Comparte el enlace solo con esa persona.
         </li>
         <li>
           <b>Estadísticas anónimas.</b> Contamos visitas y clics a WhatsApp, Instagram y el mapa con

@@ -7,6 +7,8 @@ import { Adviento } from './sections/adviento/adviento';
 import { Ritmo } from './sections/ritmo/ritmo';
 import { Pesebre } from './sections/pesebre/pesebre';
 import { RinconNavideno } from './sections/rincon-navideno/rincon-navideno';
+import { Propositos } from './sections/propositos/propositos';
+import { propositosActivo } from '../../core/config/propositos';
 import { NavidadFx } from './sections/navidad-fx/navidad-fx';
 import { hoyTemporada, temporadaActiva } from '../../core/config/temporada';
 import { ritmoActivo } from '../../core/config/ritmo';
@@ -62,6 +64,7 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
     Adviento,
     Pesebre,
     RinconNavideno,
+    Propositos,
     NavidadFx,
     Descargables,
     Preguntale,
@@ -83,6 +86,13 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
       <app-manifiesto />
       <app-cinta />
       <app-services />
+      @if (propositos) {
+        @defer (on viewport; prefetch on idle) {
+          <app-propositos />
+        } @placeholder {
+          <div id="propositos" class="diferido" style="--h-d: 1000px; --h-m: 1900px"></div>
+        }
+      }
       @if (navidad) {
         @defer (on viewport; prefetch on idle) {
           <app-adviento />
@@ -208,4 +218,5 @@ export class HomePage {
   protected readonly navidad = temporadaActiva(hoyTemporada());
   /** 7 ene – 7 feb: plan «Vuelve a tu ritmo». */
   protected readonly ritmo = ritmoActivo(hoyTemporada());
+  protected readonly propositos = propositosActivo(hoyTemporada());
 }
