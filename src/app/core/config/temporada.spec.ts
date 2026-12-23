@@ -33,6 +33,9 @@ describe('avisoTemporada', () => {
   it('cambia en Navidad, fin de año y año nuevo', () => {
     expect(avisoTemporada(dia(2026, 12, 25))?.etiqueta).toBe('¡Feliz Navidad!');
     expect(avisoTemporada(dia(2026, 12, 31))?.texto).toContain('pólvora');
+    expect(avisoTemporada(dia(2026, 12, 27))?.accion?.destino).toBe('propositos');
+    expect(avisoTemporada(dia(2026, 12, 28))?.accion?.destino).toBe('inocentes');
+    expect(avisoTemporada(dia(2026, 12, 30))?.accion?.destino).toBe('uvas');
     const enero = avisoTemporada(dia(2027, 1, 3));
     expect(enero?.etiqueta).toBe('¡Feliz 2027!');
     expect(enero?.accion?.destino).toBe('whatsapp');

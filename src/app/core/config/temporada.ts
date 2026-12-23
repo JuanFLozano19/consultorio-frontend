@@ -21,7 +21,10 @@ export interface AvisoTemporada {
   clave: string;
   etiqueta: string;
   texto: string;
-  accion?: { texto: string; destino: 'instagram' | 'whatsapp' | 'adviento' | 'ritmo' };
+  accion?: {
+    texto: string;
+    destino: 'instagram' | 'whatsapp' | 'adviento' | 'ritmo' | 'propositos' | 'inocentes' | 'uvas';
+  };
   /** Ícono del aviso. */
   icono?: 'estrella' | 'vela' | 'regalo' | 'uvas' | 'confeti';
 }
@@ -158,11 +161,30 @@ export function avisoTemporada(hoy: Date, minutos = 0): AvisoTemporada | null {
         icono: 'confeti',
       };
   }
+  if (m === 12 && d === 28) {
+    return {
+      clave: `inocentes-${a}`,
+      etiqueta: 'Día de los Inocentes 🤡',
+      texto: 'El doctor tiene noticias de última hora… ¿te las crees?',
+      accion: { texto: 'Leer las noticias', destino: 'inocentes' },
+      icono: 'estrella',
+    };
+  }
+  if (m === 12 && d === 30) {
+    return {
+      clave: `uvas-${a}`,
+      etiqueta: 'Fin de año',
+      texto: 'Prueba las 12 uvas de la salud: un propósito por cada uva.',
+      accion: { texto: 'Comer las uvas', destino: 'uvas' },
+      icono: 'uvas',
+    };
+  }
   if (m === 12 && d >= 26) {
     return {
       clave: `fin-de-ano-${a}`,
       etiqueta: 'Fin de año',
-      texto: 'Este 31, celebra sin pólvora. Y si tomas, no manejes.',
+      texto: 'Haz tu tarjeta con tus 3 propósitos de salud y compártela. Este 31, sin pólvora.',
+      accion: { texto: 'Hacer mi tarjeta', destino: 'propositos' },
     };
   }
   if (m === 1) {

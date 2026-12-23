@@ -67,7 +67,7 @@ const LLAVE = 'aviso-temporada-cerrado';
           <span class="sep" aria-hidden="true">·</span>
           <span>{{ a.texto }}</span>
           @if (a.accion; as acc) {
-            @if (acc.destino === 'adviento' || acc.destino === 'ritmo') {
+            @if (acc.destino !== 'whatsapp' && acc.destino !== 'instagram') {
               <a class="cta" [href]="'#' + acc.destino">{{ acc.texto }} →</a>
             } @else {
               <a

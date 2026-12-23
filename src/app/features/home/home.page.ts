@@ -8,6 +8,9 @@ import { Ritmo } from './sections/ritmo/ritmo';
 import { Pesebre } from './sections/pesebre/pesebre';
 import { RinconNavideno } from './sections/rincon-navideno/rincon-navideno';
 import { Propositos } from './sections/propositos/propositos';
+import { Inocentes } from './sections/inocentes/inocentes';
+import { Uvas } from './sections/uvas/uvas';
+import { esDiaInocentes, uvasActivo } from '../../core/config/fiestas-fin';
 import { propositosActivo } from '../../core/config/propositos';
 import { NavidadFx } from './sections/navidad-fx/navidad-fx';
 import { hoyTemporada, temporadaActiva } from '../../core/config/temporada';
@@ -65,6 +68,8 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
     Pesebre,
     RinconNavideno,
     Propositos,
+    Inocentes,
+    Uvas,
     NavidadFx,
     Descargables,
     Preguntale,
@@ -83,6 +88,20 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
     <app-header />
     <main>
       <app-hero />
+      @if (inocentes) {
+        @defer (on viewport; prefetch on idle) {
+          <app-inocentes />
+        } @placeholder {
+          <div id="inocentes" class="diferido" style="--h-d: 700px; --h-m: 1300px"></div>
+        }
+      }
+      @if (uvas) {
+        @defer (on viewport; prefetch on idle) {
+          <app-uvas />
+        } @placeholder {
+          <div id="uvas" class="diferido" style="--h-d: 800px; --h-m: 1300px"></div>
+        }
+      }
       <app-manifiesto />
       <app-cinta />
       <app-services />
@@ -219,4 +238,6 @@ export class HomePage {
   /** 7 ene – 7 feb: plan «Vuelve a tu ritmo». */
   protected readonly ritmo = ritmoActivo(hoyTemporada());
   protected readonly propositos = propositosActivo(hoyTemporada());
+  protected readonly inocentes = esDiaInocentes(hoyTemporada());
+  protected readonly uvas = uvasActivo(hoyTemporada());
 }

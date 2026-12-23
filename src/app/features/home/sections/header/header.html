@@ -4,11 +4,7 @@
     <app-guirnalda class="header__luces header__luces--movil" [cantidad]="11" />
   }
   <div class="wrap nav">
-    <a
-      class="brand"
-      href="#inicio"
-      (click)="menuAbierto.set(false)"
-    >
+    <a class="brand" href="#inicio" (click)="menuAbierto.set(false)">
       <span class="brand__logo" aria-hidden="true">
         <app-logo [size]="44" class="brand__mark" />
         @if (navidad) {
