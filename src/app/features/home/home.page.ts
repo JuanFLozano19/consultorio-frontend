@@ -12,6 +12,8 @@ import { Inocentes } from './sections/inocentes/inocentes';
 import { Uvas } from './sections/uvas/uvas';
 import { FechaEspecialSec } from './sections/fecha-especial/fecha-especial';
 import { ProximasFechas } from './sections/proximas-fechas/proximas-fechas';
+import { ConsejoDia } from './sections/consejo-dia/consejo-dia';
+import { Cumpleanos } from './sections/cumpleanos/cumpleanos';
 import { fechaEspecialDe } from '../../core/config/fechas-especiales';
 import { esDiaInocentes, uvasActivo } from '../../core/config/fiestas-fin';
 import { propositosActivo } from '../../core/config/propositos';
@@ -75,6 +77,8 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
     Uvas,
     FechaEspecialSec,
     ProximasFechas,
+    ConsejoDia,
+    Cumpleanos,
     NavidadFx,
     Descargables,
     Preguntale,
@@ -116,6 +120,11 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
       }
       <app-manifiesto />
       <app-cinta />
+      @defer (on viewport; prefetch on idle) {
+        <app-consejo-dia />
+      } @placeholder {
+        <div id="consejo" class="diferido" style="--h-d: 200px; --h-m: 330px"></div>
+      }
       <app-services />
       @if (propositos) {
         @defer (on viewport; prefetch on idle) {
@@ -227,6 +236,11 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
         <app-proximas-fechas />
       } @placeholder {
         <div id="fechas" class="diferido" style="--h-d: 560px; --h-m: 1500px"></div>
+      }
+      @defer (on viewport; prefetch on idle) {
+        <app-cumpleanos />
+      } @placeholder {
+        <div id="cumpleanos" class="diferido" style="--h-d: 640px; --h-m: 1150px"></div>
       }
       @defer (on viewport; prefetch on idle) {
         <app-instagram />

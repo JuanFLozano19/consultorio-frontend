@@ -5,7 +5,8 @@ import { SITE } from '../../../../core/config/site.config';
 import { Estado } from '../../../../shared/components/estado/estado';
 import { Logo } from '../../../../shared/components/logo/logo';
 import { Guirnalda } from '../../../../shared/components/guirnalda/guirnalda';
-import { hoyTemporada, temporadaActiva } from '../../../../core/config/temporada';
+import { ahoraTemporada, hoyTemporada, temporadaActiva } from '../../../../core/config/temporada';
+import { saludoDe } from '../../../../core/config/consejos';
 import { RelojTemporada } from '../../../../core/reloj-temporada';
 import { EscenaTemporada } from '../escena/escena';
 import { CuentaRegresivaFiestas } from '../cuenta-regresiva/cuenta-regresiva';
@@ -27,6 +28,8 @@ import { CuentaRegresivaFiestas } from '../cuenta-regresiva/cuenta-regresiva';
 })
 export class Hero {
   protected readonly navidad = temporadaActiva(hoyTemporada());
+  /** «Buenos días ☀️», «Buenas tardes 🌤️» o «Buenas noches 🌙» (hora de Bogotá). */
+  protected readonly saludo = saludoDe(ahoraTemporada().minutos);
   /** Escena especial al pie del inicio (velitas, novena, Nochebuena, Navidad, 31, año nuevo). */
   private readonly reloj = inject(RelojTemporada);
   protected readonly hayEscena = computed(() => !!this.reloj.escena());
