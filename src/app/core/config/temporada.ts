@@ -15,6 +15,7 @@
  */
 import { Ahora, ahoraEnBogota } from './horario';
 import { PLAN_RITMO, ritmoActivo, semanaRitmo } from './ritmo';
+import { fechaEspecialDe, frase } from './fechas-especiales';
 
 export interface AvisoTemporada {
   /** Clave para recordar si la persona lo cerró (cambia con cada mensaje). */
@@ -23,7 +24,15 @@ export interface AvisoTemporada {
   texto: string;
   accion?: {
     texto: string;
-    destino: 'instagram' | 'whatsapp' | 'adviento' | 'ritmo' | 'propositos' | 'inocentes' | 'uvas';
+    destino:
+      | 'instagram'
+      | 'whatsapp'
+      | 'adviento'
+      | 'ritmo'
+      | 'propositos'
+      | 'inocentes'
+      | 'uvas'
+      | 'fecha-especial';
   };
   /** Ícono del aviso. */
   icono?: 'estrella' | 'vela' | 'regalo' | 'uvas' | 'confeti';
@@ -100,6 +109,17 @@ export function escenaTemporada(hoy: Date, minutos = 0): Escena | null {
 }
 
 export function avisoTemporada(hoy: Date, minutos = 0): AvisoTemporada | null {
+  // Fechas especiales del año (Día de la Madre, Día del Médico…), salvo las noches de Navidad.
+  const fe = fechaEspecialDe(hoy);
+  if (fe && !escenaTemporada(hoy, minutos)) {
+    return {
+      clave: `fecha-${fe.id}-${hoy.getFullYear()}`,
+      etiqueta: `${fe.emoji} ${fe.titulo}`,
+      texto: fe.tarjeta ? 'Hazle una tarjeta a quien quieras y compártela 💛' : frase(fe),
+      accion: { texto: fe.tarjeta ? 'Regala una tarjeta' : 'Ver más', destino: 'fecha-especial' },
+      icono: 'estrella',
+    };
+  }
   // Enero (después de Reyes): el plan para volver al ritmo.
   if (ritmoActivo(hoy)) {
     const n = semanaRitmo(hoy);

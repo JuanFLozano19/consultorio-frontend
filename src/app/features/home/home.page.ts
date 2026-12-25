@@ -10,6 +10,9 @@ import { RinconNavideno } from './sections/rincon-navideno/rincon-navideno';
 import { Propositos } from './sections/propositos/propositos';
 import { Inocentes } from './sections/inocentes/inocentes';
 import { Uvas } from './sections/uvas/uvas';
+import { FechaEspecialSec } from './sections/fecha-especial/fecha-especial';
+import { ProximasFechas } from './sections/proximas-fechas/proximas-fechas';
+import { fechaEspecialDe } from '../../core/config/fechas-especiales';
 import { esDiaInocentes, uvasActivo } from '../../core/config/fiestas-fin';
 import { propositosActivo } from '../../core/config/propositos';
 import { NavidadFx } from './sections/navidad-fx/navidad-fx';
@@ -70,6 +73,8 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
     Propositos,
     Inocentes,
     Uvas,
+    FechaEspecialSec,
+    ProximasFechas,
     NavidadFx,
     Descargables,
     Preguntale,
@@ -88,6 +93,13 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
     <app-header />
     <main>
       <app-hero />
+      @if (fecha) {
+        @defer (on viewport; prefetch on idle) {
+          <app-fecha-especial />
+        } @placeholder {
+          <div id="fecha-especial" class="diferido" style="--h-d: 640px; --h-m: 1300px"></div>
+        }
+      }
       @if (inocentes) {
         @defer (on viewport; prefetch on idle) {
           <app-inocentes />
@@ -212,6 +224,11 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
         <div id="novedades" class="diferido" style="--h-d: 947px; --h-m: 922px"></div>
       }
       @defer (on viewport; prefetch on idle) {
+        <app-proximas-fechas />
+      } @placeholder {
+        <div id="fechas" class="diferido" style="--h-d: 560px; --h-m: 1500px"></div>
+      }
+      @defer (on viewport; prefetch on idle) {
         <app-instagram />
       } @placeholder {
         <div class="diferido" style="--h-d: 467px; --h-m: 730px"></div>
@@ -240,4 +257,6 @@ export class HomePage {
   protected readonly propositos = propositosActivo(hoyTemporada());
   protected readonly inocentes = esDiaInocentes(hoyTemporada());
   protected readonly uvas = uvasActivo(hoyTemporada());
+  /** Día de la Madre, Día del Médico, Día del Corazón… (ver fechas-especiales.ts). */
+  protected readonly fecha = !!fechaEspecialDe(hoyTemporada());
 }
