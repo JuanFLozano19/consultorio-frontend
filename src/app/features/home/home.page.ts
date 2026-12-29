@@ -14,6 +14,7 @@ import { FechaEspecialSec } from './sections/fecha-especial/fecha-especial';
 import { ProximasFechas } from './sections/proximas-fechas/proximas-fechas';
 import { ConsejoDia } from './sections/consejo-dia/consejo-dia';
 import { Cumpleanos } from './sections/cumpleanos/cumpleanos';
+import { BlogHome } from './sections/blog-home/blog-home';
 import { fechaEspecialDe } from '../../core/config/fechas-especiales';
 import { esDiaInocentes, uvasActivo } from '../../core/config/fiestas-fin';
 import { propositosActivo } from '../../core/config/propositos';
@@ -79,6 +80,7 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
     ProximasFechas,
     ConsejoDia,
     Cumpleanos,
+    BlogHome,
     NavidadFx,
     Descargables,
     Preguntale,
@@ -221,6 +223,11 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
         <app-preguntale />
       } @placeholder {
         <div id="preguntale" class="diferido" style="--h-d: 700px; --h-m: 1200px"></div>
+      }
+      @defer (on viewport; prefetch on idle) {
+        <app-blog-home />
+      } @placeholder {
+        <div id="blog" class="diferido" style="--h-d: 520px; --h-m: 1100px"></div>
       }
       @defer (on viewport; prefetch on idle) {
         <app-noticias />

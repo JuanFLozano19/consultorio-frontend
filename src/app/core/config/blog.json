@@ -1,0 +1,354 @@
+[
+  {
+    "slug": "presion-alta-sin-sintomas",
+    "titulo": "Presión alta: por qué puedes tenerla sin sentir nada",
+    "descripcion": "La hipertensión muchas veces no da síntomas. Qué es, por qué importa y cómo saber si la tienes. Explicado por el Dr. Jeison Patiño, médico general en Bogotá.",
+    "fecha": "2026-12-29",
+    "emoji": "🩺",
+    "tema": "Corazón",
+    "minutos": 4,
+    "alarma": true,
+    "secciones": [
+      {
+        "h": "¿Qué es la presión alta?",
+        "p": [
+          "La presión arterial es la fuerza con la que la sangre empuja las paredes de las arterias. Se habla de hipertensión cuando esa presión se mantiene alta: 140/90 mmHg o más.",
+          "Con el tiempo, la presión alta sin control puede dañar el corazón, el cerebro, los riñones y los ojos. Por eso vale la pena conocer tus cifras."
+        ]
+      },
+      {
+        "h": "Por qué muchas personas no saben que la tienen",
+        "p": [
+          "La mayoría de las veces la presión alta no da síntomas. Puedes sentirte perfectamente bien y tenerla elevada. La única forma de saberlo es midiéndola."
+        ]
+      },
+      {
+        "h": "Qué puedes hacer desde hoy",
+        "lista": [
+          "Mídete la presión de vez en cuando, aunque te sientas bien.",
+          "Come con menos sal y menos comida de paquete.",
+          "Muévete más: caminar todos los días ya suma.",
+          "Si fumas, busca ayuda para dejarlo.",
+          "Si ya te formularon medicamento, tómalo como te lo indicaron y no lo suspendas por tu cuenta."
+        ]
+      },
+      {
+        "h": "¿Cuándo consultar?",
+        "p": [
+          "Si en varias tomas tu presión sale alta, o si tienes familiares con hipertensión y nunca te la has medido, es buen momento para una consulta. Juntos miramos tus cifras, tus hábitos y qué conviene hacer."
+        ]
+      }
+    ],
+    "fuentes": [
+      {
+        "nombre": "OMS · Hipertensión (datos y cifras)",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/hypertension"
+      }
+    ]
+  },
+  {
+    "slug": "cuanta-actividad-fisica-necesito",
+    "titulo": "¿Cuánta actividad física necesitas a la semana?",
+    "descripcion": "Las recomendaciones de la OMS para adultos, niños y personas mayores, en palabras sencillas y con ideas para empezar sin gimnasio.",
+    "fecha": "2026-12-29",
+    "emoji": "🏃",
+    "tema": "Actividad física",
+    "minutos": 4,
+    "secciones": [
+      {
+        "h": "Adultos",
+        "p": [
+          "La OMS recomienda entre 150 y 300 minutos a la semana de actividad física moderada (como caminar rápido), o entre 75 y 150 minutos de actividad intensa. Además, ejercicios de fuerza al menos 2 días por semana."
+        ]
+      },
+      {
+        "h": "Niños y adolescentes",
+        "p": [
+          "En promedio, 60 minutos al día de actividad moderada a intensa: jugar, correr, montar bicicleta, bailar."
+        ]
+      },
+      {
+        "h": "Personas mayores",
+        "p": [
+          "Las mismas metas de los adultos, sumando ejercicios de equilibrio y fuerza, que ayudan a prevenir caídas."
+        ]
+      },
+      {
+        "h": "Ideas para empezar",
+        "lista": [
+          "Divide: 3 caminatas de 10 minutos también cuentan.",
+          "Usa las escaleras en lugar del ascensor.",
+          "Bájate del bus una parada antes.",
+          "Pon una canción y baila mientras haces oficio.",
+          "Pasa menos tiempo sentado: levántate un poco cada hora."
+        ]
+      },
+      {
+        "h": "Moverte también es medicina",
+        "p": [
+          "Si tienes alguna enfermedad, dolor o llevas mucho tiempo sin hacer ejercicio, en consulta armamos un plan a tu medida: qué tipo de ejercicio, cuánta intensidad, cuántos días y cuántas repeticiones."
+        ]
+      }
+    ],
+    "fuentes": [
+      {
+        "nombre": "OMS · Actividad física (datos y cifras)",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/physical-activity"
+      }
+    ]
+  },
+  {
+    "slug": "menos-sal-mas-salud",
+    "titulo": "Menos sal, más salud: cuánta es demasiada",
+    "descripcion": "Cuánta sal recomienda la OMS al día, dónde se esconde y trucos sencillos para reducirla sin que la comida pierda sabor.",
+    "fecha": "2026-12-29",
+    "emoji": "🧂",
+    "tema": "Alimentación",
+    "minutos": 3,
+    "secciones": [
+      {
+        "h": "La cifra que vale la pena recordar",
+        "p": [
+          "La OMS recomienda consumir menos de 5 gramos de sal al día, más o menos una cucharadita, contando la que ya traen los alimentos."
+        ]
+      },
+      {
+        "h": "Dónde se esconde la sal",
+        "lista": [
+          "Embutidos: salchichas, jamón, salchichón.",
+          "Comida de paquete: papas, chitos, galletas saladas.",
+          "Caldos en cubo, sopas instantáneas y salsas.",
+          "Comida rápida y pan."
+        ]
+      },
+      {
+        "h": "Trucos que funcionan",
+        "lista": [
+          "Quita el salero de la mesa.",
+          "Sazona con ajo, cebolla, cilantro, limón y especias.",
+          "Lee las etiquetas y prefiere las que traen menos sodio.",
+          "Cocina más en casa: así sabes cuánta sal le pones."
+        ]
+      },
+      {
+        "h": "Tu paladar se acostumbra",
+        "p": [
+          "Al principio la comida puede saber simple, pero en unas semanas el gusto se adapta. Menos sal ayuda a cuidar la presión y el corazón."
+        ]
+      }
+    ],
+    "fuentes": [
+      {
+        "nombre": "OMS · Alimentación sana (datos y cifras)",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/healthy-diet"
+      }
+    ]
+  },
+  {
+    "slug": "antibioticos-y-gripa",
+    "titulo": "¿Sirven los antibióticos para la gripa?",
+    "descripcion": "Por qué los antibióticos no curan la gripa ni los resfriados, qué es la resistencia a los antimicrobianos y cómo usarlos bien.",
+    "fecha": "2026-12-29",
+    "emoji": "💊",
+    "tema": "Medicamentos",
+    "minutos": 3,
+    "secciones": [
+      {
+        "h": "La respuesta corta: no",
+        "p": [
+          "La gripa y el resfriado común los causan virus. Los antibióticos actúan contra bacterias, así que no curan la gripa ni hacen que pase más rápido."
+        ]
+      },
+      {
+        "h": "¿Y por qué importa?",
+        "p": [
+          "Usar antibióticos cuando no se necesitan ayuda a que las bacterias se vuelvan resistentes. Eso hace que, cuando de verdad los necesitemos, funcionen peor. La OMS considera la resistencia a los antimicrobianos una de las grandes amenazas para la salud mundial."
+        ]
+      },
+      {
+        "h": "Cómo usarlos bien",
+        "lista": [
+          "Tómalos solo cuando te los formule un profesional de la salud.",
+          "Cumple la dosis y los días indicados.",
+          "No guardes sobrantes ni los compartas.",
+          "No los pidas en la droguería sin fórmula."
+        ]
+      },
+      {
+        "h": "¿Cuándo consultar por una gripa?",
+        "p": [
+          "Si la fiebre no cede, la tos dura más de dos semanas, te cuesta respirar o te sientes cada vez peor, consulta. Y si hay falta de aire o dolor de pecho, ve a urgencias."
+        ]
+      }
+    ],
+    "fuentes": [
+      {
+        "nombre": "OMS · Resistencia a los antimicrobianos",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/antimicrobial-resistance"
+      }
+    ]
+  },
+  {
+    "slug": "prevenir-diabetes-tipo-2",
+    "titulo": "Diabetes tipo 2: lo que sí puedes hacer para prevenirla",
+    "descripcion": "Hábitos que ayudan a prevenir o retrasar la diabetes tipo 2 y señales para hacerte un chequeo.",
+    "fecha": "2026-12-29",
+    "emoji": "🥗",
+    "tema": "Prevención",
+    "minutos": 4,
+    "secciones": [
+      {
+        "h": "Una enfermedad que se puede prevenir",
+        "p": [
+          "Según la OMS, comer sano, hacer actividad física con regularidad, mantener un peso saludable y no fumar ayudan a prevenir o retrasar la diabetes tipo 2."
+        ]
+      },
+      {
+        "h": "Hábitos que hacen la diferencia",
+        "lista": [
+          "Menos gaseosas, jugos de caja y dulces.",
+          "Más frutas, verduras, granos y legumbres.",
+          "Caminar o moverte la mayoría de los días.",
+          "Dormir bien y manejar el estrés.",
+          "No fumar."
+        ]
+      },
+      {
+        "h": "Señales para consultar",
+        "lista": [
+          "Mucha sed y ganas de orinar con frecuencia.",
+          "Cansancio que no se explica.",
+          "Bajar de peso sin intentarlo.",
+          "Heridas que tardan en sanar.",
+          "Familiares cercanos con diabetes."
+        ]
+      },
+      {
+        "h": "Un chequeo a tiempo",
+        "p": [
+          "Si tienes alguna de estas señales o factores de riesgo, un chequeo con exámenes sencillos permite saber cómo estás y actuar a tiempo."
+        ]
+      }
+    ],
+    "fuentes": [
+      {
+        "nombre": "OMS · Diabetes (datos y cifras)",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/diabetes"
+      }
+    ]
+  },
+  {
+    "slug": "dejar-de-fumar",
+    "titulo": "Dejar de fumar: nunca es tarde",
+    "descripcion": "Los beneficios de dejar el cigarrillo a cualquier edad y pasos prácticos para lograrlo con apoyo.",
+    "fecha": "2026-12-29",
+    "emoji": "🚭",
+    "tema": "Hábitos",
+    "minutos": 3,
+    "secciones": [
+      {
+        "h": "Siempre vale la pena",
+        "p": [
+          "Dejar de fumar trae beneficios para la salud a cualquier edad, sin importar cuántos años lleves fumando."
+        ]
+      },
+      {
+        "h": "Pasos que ayudan",
+        "lista": [
+          "Escoge una fecha para dejarlo y cuéntaselo a alguien de confianza.",
+          "Identifica los momentos en que más fumas y cámbialos por otra actividad.",
+          "Aleja encendedores y cigarrillos de la casa y el carro.",
+          "Si recaes, no te rindas: muchas personas lo logran después de varios intentos."
+        ]
+      },
+      {
+        "h": "No tienes que hacerlo solo",
+        "p": [
+          "En consulta podemos hablar de tu caso y de las opciones de apoyo que existen. Pedir ayuda aumenta las posibilidades de lograrlo."
+        ]
+      }
+    ],
+    "fuentes": [
+      {
+        "nombre": "OMS · Tabaco (datos y cifras)",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/tobacco"
+      }
+    ]
+  },
+  {
+    "slug": "tos-mas-de-15-dias",
+    "titulo": "Tos con flema por más de 15 días: no la dejes pasar",
+    "descripcion": "Por qué una tos con flema que dura más de 15 días merece una consulta, según el Ministerio de Salud de Colombia.",
+    "fecha": "2026-12-29",
+    "emoji": "🫁",
+    "tema": "Respiración",
+    "minutos": 3,
+    "alarma": true,
+    "secciones": [
+      {
+        "h": "Una señal que importa",
+        "p": [
+          "Para el Ministerio de Salud de Colombia, la tos con flema que dura más de 15 días es la señal más frecuente de la tuberculosis en adultos. No siempre es tuberculosis, pero sí es motivo para consultar."
+        ]
+      },
+      {
+        "h": "Otras señales que pueden acompañarla",
+        "lista": ["Fiebre.", "Pérdida de peso.", "Sudor en la noche.", "Cansancio."]
+      },
+      {
+        "h": "Tiene tratamiento",
+        "p": [
+          "La tuberculosis se puede diagnosticar con exámenes sencillos y tiene tratamiento. Consultar a tiempo te cuida a ti y a quienes viven contigo."
+        ]
+      }
+    ],
+    "fuentes": [
+      {
+        "nombre": "Minsalud · ABECÉ de la tuberculosis",
+        "url": "https://www2.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/PP/ET/abece-tuberculosis-msps.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "que-es-un-chequeo-preventivo",
+    "titulo": "¿Qué es un chequeo preventivo y para qué sirve?",
+    "descripcion": "Qué se revisa en un chequeo preventivo, por qué hacerlo aunque te sientas bien y cómo prepararte para aprovecharlo.",
+    "fecha": "2026-12-29",
+    "emoji": "📋",
+    "tema": "Prevención",
+    "minutos": 3,
+    "secciones": [
+      {
+        "h": "Ir al médico sin estar enfermo",
+        "p": [
+          "Un chequeo preventivo es una consulta para revisar cómo estás antes de que aparezcan problemas. Muchas enfermedades, como la presión alta o la diabetes, pueden avanzar sin dar síntomas."
+        ]
+      },
+      {
+        "h": "Qué se suele revisar",
+        "lista": [
+          "Tu historia: antecedentes, familia, hábitos y medicamentos.",
+          "Presión arterial, peso y medidas.",
+          "Exámenes según tu edad y tus factores de riesgo.",
+          "Vacunas pendientes.",
+          "Actividad física, alimentación, sueño y ánimo."
+        ]
+      },
+      {
+        "h": "Cómo aprovecharlo",
+        "lista": [
+          "Lleva la lista de tus medicamentos y exámenes anteriores.",
+          "Anota tus preguntas antes de llegar.",
+          "Cuenta todo, aunque te parezca poco importante."
+        ]
+      },
+      {
+        "h": "Con tiempo para escucharte",
+        "p": [
+          "En el consultorio la consulta es sin afán: te explicamos cada resultado y armamos juntos un plan de prevención."
+        ]
+      }
+    ],
+    "fuentes": []
+  }
+]

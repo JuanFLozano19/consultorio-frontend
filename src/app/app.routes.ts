@@ -35,6 +35,16 @@ export const routes: Routes = [
     title: 'Glosario médico en palabras sencillas · Dr. Jeison Patiño',
   },
   {
+    path: 'blog',
+    loadComponent: () => import('./features/blog/blog.page').then((m) => m.BlogPage),
+    title: 'Blog de salud · Dr. Jeison Patiño',
+  },
+  {
+    path: 'blog/:slug',
+    loadComponent: () => import('./features/blog/articulo.page').then((m) => m.ArticuloPage),
+    title: 'Blog de salud · Dr. Jeison Patiño',
+  },
+  {
     path: 'privacidad',
     loadComponent: () => import('./features/legal/privacidad.page').then((m) => m.PrivacidadPage),
     title: 'Aviso de privacidad · Dr. Jeison Patiño',

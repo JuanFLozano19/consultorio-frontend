@@ -67,6 +67,7 @@
               <a [href]="l.href">{{ l.label }}</a>
             </li>
           }
+          <li><a routerLink="/blog">Blog de salud</a></li>
         </ul>
       </nav>
 
@@ -113,7 +114,8 @@
 
     <div class="footer__base">
       <p>
-        © {{ year }} {{ doctor.name }} · <a routerLink="/glosario">Glosario médico</a> ·
+        © {{ year }} {{ doctor.name }} · <a routerLink="/blog">Blog de salud</a> ·
+        <a routerLink="/glosario">Glosario médico</a> ·
         <a routerLink="/privacidad">Aviso de privacidad</a>
         @if (enLinea) {
           · <a routerLink="/admin">Acceso consultorio</a>

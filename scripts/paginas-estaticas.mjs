@@ -13,6 +13,19 @@ paginas.push({
   descripcion:
     'Glosario médico en palabras sencillas: qué significa cefalea, disnea, glicemia, hipertensión y más. Por el Dr. Jeison Patiño, médico general en Bogotá.',
 });
+paginas.push({
+  ruta: 'blog',
+  titulo: 'Blog de salud en palabras sencillas · Dr. Jeison Patiño',
+  descripcion:
+    'Artículos cortos de salud en palabras sencillas: presión alta, actividad física, sal, antibióticos, diabetes y más. Por el Dr. Jeison Patiño, médico general en Bogotá.',
+});
+for (const a of JSON.parse(readFileSync('src/app/core/config/blog.json', 'utf8'))) {
+  paginas.push({
+    ruta: `blog/${a.slug}`,
+    titulo: `${a.titulo} · Dr. Jeison Patiño`,
+    descripcion: a.descripcion,
+  });
+}
 const base = readFileSync(`${DIST}/index.html`, 'utf8');
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
