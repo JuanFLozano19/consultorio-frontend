@@ -299,7 +299,11 @@ function cuandoEsteLibre(hacer: () => void): () => void {
 
 /** Copitos suaves que caen; pocos, livianos y en pausa cuando la pestaña no se ve. */
 function iniciarNieve(c: HTMLCanvasElement): () => void {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+  if (
+    matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    document.documentElement.classList.contains('sin-movimiento')
+  )
+    return () => {};
   const ctx = c.getContext('2d');
   if (!ctx) return () => {};
   const dpr = Math.min(2, devicePixelRatio || 1);
@@ -376,7 +380,11 @@ function iniciarNieve(c: HTMLCanvasElement): () => void {
 
 /** Estrellitas que saltan donde la persona hace clic o toca. Devuelve cómo apagarlas. */
 function iniciarChispitas(): () => void {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+  if (
+    matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    document.documentElement.classList.contains('sin-movimiento')
+  )
+    return () => {};
   const capa = document.createElement('div');
   capa.setAttribute('aria-hidden', 'true');
   capa.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden';
@@ -429,7 +437,11 @@ function iniciarSorpresaDelLogo(avisar: () => void): () => void {
     if (toques.length < 5) return;
     toques = [];
     avisar();
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) lluviaDeRegalos();
+    if (!(
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.classList.contains('sin-movimiento')
+    ))
+      lluviaDeRegalos();
   };
   document.addEventListener('click', alClic, true);
   return () => document.removeEventListener('click', alClic, true);

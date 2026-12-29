@@ -75,37 +75,7 @@
           </svg>
         }
       </button>
-      <button
-        type="button"
-        class="tema letra"
-        (click)="alternarLetra()"
-        [attr.aria-pressed]="letraGrande()"
-        [attr.aria-label]="letraGrande() ? 'Volver a la letra normal' : 'Agrandar la letra'"
-        [attr.title]="letraGrande() ? 'Letra normal' : 'Letra más grande'"
-      >
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-          <text
-            x="2"
-            y="18"
-            font-size="13"
-            font-weight="600"
-            fill="currentColor"
-            font-family="inherit"
-          >
-            A
-          </text>
-          <text
-            x="11"
-            y="19"
-            font-size="18"
-            font-weight="600"
-            fill="currentColor"
-            font-family="inherit"
-          >
-            A
-          </text>
-        </svg>
-      </button>
+      <app-lectura-facil class="lectura" />
       <a class="btn nav__cta" href="#reserva">Reservar cita</a>
       <button
         type="button"
@@ -130,36 +100,7 @@
           >{{ l.label }}</a
         >
       }
-      <button
-        type="button"
-        class="movil__letra"
-        (click)="alternarLetra()"
-        [attr.aria-pressed]="letraGrande()"
-      >
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-          <text
-            x="2"
-            y="18"
-            font-size="13"
-            font-weight="600"
-            fill="currentColor"
-            font-family="inherit"
-          >
-            A
-          </text>
-          <text
-            x="11"
-            y="19"
-            font-size="18"
-            font-weight="600"
-            fill="currentColor"
-            font-family="inherit"
-          >
-            A
-          </text>
-        </svg>
-        {{ letraGrande() ? 'Volver a la letra normal' : 'Letra más grande' }}
-      </button>
+      <app-lectura-facil class="movil__lectura" [enLinea]="true" />
       <a class="btn" href="#reserva" (click)="menuAbierto.set(false)">Reserva tu consulta</a>
     </div>
   </nav>

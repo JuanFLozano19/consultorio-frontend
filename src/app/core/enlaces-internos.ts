@@ -31,7 +31,10 @@ export function iniciarEnlacesInternos(): void {
 
 /** Desplaza hasta el elemento (o arriba del todo) y le pasa el foco para teclado y lectores. */
 export function irA(destino: HTMLElement | null): void {
-  const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const suave = !(
+    matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    document.documentElement.classList.contains('sin-movimiento')
+  );
   if (!destino || destino.id === 'inicio') {
     window.scrollTo({ top: 0, behavior: suave ? 'smooth' : 'auto' });
   } else {

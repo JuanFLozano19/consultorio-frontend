@@ -97,7 +97,9 @@ export class Carrusel {
     const destroyRef = inject(DestroyRef);
     const host = inject(ElementRef<HTMLElement>);
     afterNextRender(() => {
-      const reducido = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+      const reducido =
+        (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false) ||
+        document.documentElement.classList.contains('sin-movimiento');
       if (reducido) this.pausa.set(true);
       this.medir();
 

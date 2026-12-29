@@ -987,7 +987,9 @@ export class PapaNoel {
     this.detener();
     if (conCartel) this.enEscena.set(true);
     if (sonido) cascabeles();
-    const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducir =
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.classList.contains('sin-movimiento');
     if (conCartel) this.noche.set(true);
     if (reducir) {
       if (conCartel) this.mostrarCartel();
@@ -1341,7 +1343,11 @@ function cascabeles(): void {
 
 /** Fuegos artificiales de luz (sin ruido) en el cielo de la noche. Devuelve cómo detenerlos. */
 function iniciarFuegos(c: HTMLCanvasElement): () => void {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+  if (
+    matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    document.documentElement.classList.contains('sin-movimiento')
+  )
+    return () => {};
   const ctx = c.getContext('2d');
   if (!ctx) return () => {};
   const dpr = Math.min(2, devicePixelRatio || 1);

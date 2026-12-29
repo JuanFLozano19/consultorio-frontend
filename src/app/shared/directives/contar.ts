@@ -16,7 +16,8 @@ export class Contar implements OnInit, OnDestroy {
     const fin = this.appContar();
     if (
       typeof IntersectionObserver === 'undefined' ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.classList.contains('sin-movimiento')
     ) {
       return;
     }

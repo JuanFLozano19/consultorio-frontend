@@ -89,7 +89,11 @@
       rel="preload"
       as="image"
       href="images/dr-jeison-hero.webp"
-      imagesrcset="images/dr-jeison-hero-420.webp 420w, images/dr-jeison-hero.webp 720w"
+      imagesrcset="
+        images/dr-jeison-hero-420.webp 420w,
+        images/dr-jeison-hero-560.webp 560w,
+        images/dr-jeison-hero.webp 720w
+      "
       imagesizes="(max-width: 860px) 78vw, 420px"
       fetchpriority="high"
     />
@@ -101,10 +105,15 @@
         if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
         if (localStorage.getItem('letra') === 'grande')
           document.documentElement.classList.add('letra-grande');
+        if (localStorage.getItem('contraste') === 'alto')
+          document.documentElement.classList.add('contraste');
+        if (localStorage.getItem('movimiento') === 'quieto')
+          document.documentElement.classList.add('sin-movimiento');
       } catch (e) {}
       if (
         'IntersectionObserver' in window &&
-        !matchMedia('(prefers-reduced-motion: reduce)').matches
+        !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        !document.documentElement.classList.contains('sin-movimiento')
       ) {
         document.documentElement.classList.add('js-reveal');
       }

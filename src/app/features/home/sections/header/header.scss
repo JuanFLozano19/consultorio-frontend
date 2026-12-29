@@ -44,7 +44,7 @@
 }
 .brand__sub {
   display: block;
-  font-size: 10px;
+  font-size: 11.5px;
   letter-spacing: 0.3em;
   color: var(--muted);
   margin-top: 4px;
@@ -238,32 +238,16 @@
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.15));
 }
 
-/* Botón de letra grande: en celular va dentro del menú */
-.letra[aria-pressed='true'] {
-  background: var(--slate-ink);
-  color: var(--on-slate);
-  border-color: var(--slate-ink);
-}
+/* Lectura fácil: en celular va dentro del menú, abierta */
 @media (max-width: 860px) {
-  .letra {
+  .lectura {
     display: none;
   }
 }
-.movil__letra {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  align-self: flex-start;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1.5px solid var(--line);
-  background: transparent;
-  color: var(--slate-ink);
-  font: inherit;
-  font-size: 16px;
-  cursor: pointer;
-  &[aria-pressed='true'] {
-    background: var(--slate-ink);
-    color: var(--on-slate);
-  }
+.movil__lectura {
+  display: flex;
+  width: 100%;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
 }

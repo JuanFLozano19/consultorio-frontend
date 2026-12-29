@@ -368,6 +368,75 @@ html.letra-grande {
   }
 }
 
+/* Casillas y enlaces de texto: más fáciles de tocar con el dedo */
+input[type='checkbox'],
+input[type='radio'] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--slate);
+}
+.svc__mas,
+.svc__link,
+.reiniciar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ----- Lectura fácil: alto contraste ----- */
+html.contraste {
+  --text: #10181b;
+  --muted: #2b3a3f;
+  --slate: #2f474f;
+  --line: #8c8173;
+  --clay: #6e3820;
+}
+html.contraste[data-theme='dark'] {
+  --text: #ffffff;
+  --muted: #dde5e7;
+  --slate: #c9e2ea;
+  --line: #7d9299;
+  --clay: #f2bd9c;
+}
+html.contraste a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html.contraste :focus-visible {
+  outline: 3px solid currentColor !important;
+  outline-offset: 3px;
+}
+
+/* ----- Lectura fácil: sin animaciones ----- */
+html.sin-movimiento *,
+html.sin-movimiento *::before,
+html.sin-movimiento *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Secciones de abajo: el navegador no las dibuja hasta que la persona se acerca (más rápido). */
+app-rincon-navideno,
+app-pesebre,
+app-galeria,
+app-videos,
+app-herramientas,
+app-adviento,
+app-noticias,
+app-novedades,
+app-instagram,
+app-location,
+app-faq,
+app-descargables,
+app-test-actividad,
+app-cumpleanos,
+app-proximas-fechas {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 /* Secciones que se cargan al acercarse: reservan su alto para que la página no salte */
 .diferido {
   min-height: var(--h-m);

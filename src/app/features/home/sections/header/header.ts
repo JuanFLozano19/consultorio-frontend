@@ -2,11 +2,12 @@ import { ChangeDetectionStrategy, Component, afterNextRender, inject, signal } f
 import { SITE } from '../../../../core/config/site.config';
 import { Logo } from '../../../../shared/components/logo/logo';
 import { Guirnalda } from '../../../../shared/components/guirnalda/guirnalda';
+import { LecturaFacil } from '../../../../shared/components/lectura-facil/lectura-facil';
 import { hoyTemporada, temporadaActiva } from '../../../../core/config/temporada';
 
 @Component({
   selector: 'app-header',
-  imports: [Logo, Guirnalda],
+  imports: [Logo, Guirnalda, LecturaFacil],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.html',
   styleUrl: './header.scss',
@@ -75,22 +76,6 @@ export class Header {
 
   protected alternarMenu(): void {
     this.menuAbierto.update((v) => !v);
-  }
-
-  /** Letra más grande para leer cómodo (se recuerda en este navegador). */
-  protected readonly letraGrande = signal(
-    typeof document !== 'undefined' && document.documentElement.classList.contains('letra-grande'),
-  );
-
-  protected alternarLetra(): void {
-    const grande = !this.letraGrande();
-    this.letraGrande.set(grande);
-    document.documentElement.classList.toggle('letra-grande', grande);
-    try {
-      localStorage.setItem('letra', grande ? 'grande' : 'normal');
-    } catch {
-      /* sin almacenamiento: dura hasta recargar */
-    }
   }
 
   /** Cambia entre modo claro y oscuro y lo recuerda en este navegador. */

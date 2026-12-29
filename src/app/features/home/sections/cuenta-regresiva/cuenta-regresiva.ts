@@ -209,7 +209,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
       display: block;
     }
     .cr__caja small {
-      font-size: 0.66rem;
+      font-size: 0.75rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #b9c9c6;
