@@ -3,7 +3,7 @@ import { RelojTemporada } from '../../../../core/reloj-temporada';
 
 const COLORES = ['#f6efe4', '#f0b893', '#ffd23f', '#8fd3c8', '#e2774a'];
 
-/** Escena de temporada al pie del inicio (velitas, novena, Nochebuena, Navidad, 31, año nuevo). */
+/** Escena de temporada al pie del inicio (velitas, novena, Nochebuena, Navidad, 31, año nuevo, Reyes). */
 @Component({
   selector: 'app-escena-temporada',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,6 +26,11 @@ export class EscenaTemporada {
     giro: ((i * 7) % 5) - 2,
   }));
   protected readonly uvas = [...Array(12)].map((_, i) => i);
+  protected readonly reyes = [
+    { oro: '#ffd23f', banda: '#e2774a', joya: '#2a8c82' },
+    { oro: '#f0b893', banda: '#1d4e57', joya: '#e2774a' },
+    { oro: '#e9c46a', banda: '#8a4b2e', joya: '#8fd3c8' },
+  ];
   protected readonly confeti = [...Array(36)].map((_, i) => ({
     x: (i * 29) % 100,
     c: ['#e2774a', '#ffd23f', '#8fd3c8', '#4a6670', '#f0b893'][i % 5],
@@ -49,6 +54,8 @@ export class EscenaTemporada {
         return `Las 12 uvas: faltan ${e.faltan} para ${e.anio}`;
       case 'anonuevo':
         return `Feliz ${e.anio}`;
+      case 'reyes':
+        return 'Tres coronas por el Día de Reyes';
       default:
         return '';
     }

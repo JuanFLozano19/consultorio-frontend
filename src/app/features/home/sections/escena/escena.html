@@ -95,6 +95,27 @@
         </p>
         <p class="texto">Propósito número 1: tu chequeo preventivo.</p>
       }
+      @case ('reyes') {
+        <div class="fila fila--reyes">
+          @for (r of reyes; track $index) {
+            <svg class="corona" [style.--k]="$index" viewBox="0 0 48 40" aria-hidden="true">
+              <path d="M4 34 7 10l10 11 7-15 7 15 10-11 3 24z" [attr.fill]="r.oro" />
+              <rect x="4" y="32" width="40" height="6" rx="2" [attr.fill]="r.banda" />
+              <circle cx="24" cy="5" r="3" [attr.fill]="r.joya" />
+              <circle cx="7" cy="8.5" r="2.4" [attr.fill]="r.joya" />
+              <circle cx="41" cy="8.5" r="2.4" [attr.fill]="r.joya" />
+              <circle cx="24" cy="26" r="2.6" fill="#fbf8f3" opacity=".8" />
+            </svg>
+          }
+        </div>
+        <svg class="estrella-guia" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 0c.8 7.6 3.6 10.4 12 12-8.4 1.6-11.2 4.4-12 12-.8-7.6-3.6-10.4-12-12C8.4 10.4 11.2 7.6 12 0z"
+          />
+        </svg>
+        <p class="grande">Feliz <em>Día de Reyes</em></p>
+        <p class="texto">Hoy se despide la Navidad. ¡Gracias por celebrarla con nosotros!</p>
+      }
     }
   </div>
 }

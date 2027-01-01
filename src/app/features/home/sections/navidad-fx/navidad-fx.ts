@@ -196,10 +196,19 @@ export class NavidadFx {
   private readonly hoy = hoyTemporada();
   private readonly saludo = saludoTemporada(this.hoy);
   private readonly anioNuevo = this.saludo.enfasis.startsWith('Año');
-  protected readonly titulo = this.anioNuevo ? '¡Feliz Año Nuevo!' : '¡La Navidad ha llegado!';
-  protected readonly mensaje = this.anioNuevo
-    ? 'Empieza 2027 cuidándote: agenda tu chequeo y arranca el año sabiendo cómo estás. En el consultorio del Dr. Jeison Patiño te esperamos con tiempo para escucharte.'
-    : 'Papá Noel pasó a recordarte que el mejor regalo es tu salud: disfruta las fiestas comiendo con medida, moviéndote, descansando y celebrando sin pólvora. En el consultorio del Dr. Jeison Patiño te esperamos con tiempo para escucharte.';
+  /** 1–6 de enero: confeti dorado en vez de nieve. */
+  private readonly enero = this.hoy.getMonth() === 0;
+  private readonly reyes = this.enero && this.hoy.getDate() === 6;
+  protected readonly titulo = this.reyes
+    ? '¡Feliz Día de Reyes!'
+    : this.anioNuevo
+      ? '¡Feliz Año Nuevo!'
+      : '¡La Navidad ha llegado!';
+  protected readonly mensaje = this.reyes
+    ? 'Hoy me despido hasta diciembre: gracias por celebrar la Navidad con nosotros. Que este año esté lleno de salud, calma y tiempo para los tuyos. En el consultorio del Dr. Jeison Patiño te esperamos con tiempo para escucharte.'
+    : this.anioNuevo
+      ? `Empieza ${this.hoy.getFullYear() + (this.enero ? 0 : 1)} cuidándote: agenda tu chequeo y arranca el año sabiendo cómo estás. En el consultorio del Dr. Jeison Patiño te esperamos con tiempo para escucharte.`
+      : 'Papá Noel pasó a recordarte que el mejor regalo es tu salud: disfruta las fiestas comiendo con medida, moviéndote, descansando y celebrando sin pólvora. En el consultorio del Dr. Jeison Patiño te esperamos con tiempo para escucharte.';
   protected readonly consejo = consejoDelDia(this.hoy);
   protected readonly fuegos = esFinDeAnio(this.hoy);
   /** Quien abre un enlace compartido (#para=Ana, o el antiguo ?para=Ana) ve la carta con su nombre. */
@@ -220,7 +229,7 @@ export class NavidadFx {
     const destroy = inject(DestroyRef);
     afterNextRender(() => {
       if (!temporadaActiva(this.hoy)) return;
-      const clave = `papa-noel-${this.hoy.getFullYear()}-${this.anioNuevo ? 'an' : 'nav'}`;
+      const clave = `papa-noel-${this.hoy.getFullYear()}-${this.reyes ? 'reyes' : this.anioNuevo ? 'an' : 'nav'}`;
       let primera = false;
       try {
         primera = !sessionStorage.getItem(clave);
@@ -238,7 +247,8 @@ export class NavidadFx {
       let vuelo: ReturnType<typeof setTimeout> | undefined;
       let quitarNieve = () => {};
       const cancelarEspera = cuandoEsteLibre(() => {
-        quitarNieve = iniciarNieve(this.lienzo().nativeElement);
+        const lienzo = this.lienzo().nativeElement;
+        quitarNieve = this.enero ? iniciarConfeti(lienzo) : iniciarNieve(lienzo);
         if (primera || this.para) vuelo = setTimeout(() => this.noel().volar(true), 400);
       });
       // Cada tanto vuelve a pasar a lo lejos, sin cartel, mientras la persona esté arriba.
@@ -363,6 +373,87 @@ function iniciarNieve(c: HTMLCanvasElement): () => void {
         ctx.fill();
       }
     }
+  };
+  const visibilidad = () => {
+    cancelAnimationFrame(raf);
+    if (document.visibilityState === 'visible') raf = requestAnimationFrame(dibujar);
+  };
+  raf = requestAnimationFrame(dibujar);
+  addEventListener('resize', ajustar);
+  document.addEventListener('visibilitychange', visibilidad);
+  return () => {
+    cancelAnimationFrame(raf);
+    removeEventListener('resize', ajustar);
+    document.removeEventListener('visibilitychange', visibilidad);
+  };
+}
+
+/** Confeti dorado que cae despacio (1 al 6 de enero), con las mismas pausas que la nieve. */
+function iniciarConfeti(c: HTMLCanvasElement): () => void {
+  if (
+    matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    document.documentElement.classList.contains('sin-movimiento')
+  )
+    return () => {};
+  const ctx = c.getContext('2d');
+  if (!ctx) return () => {};
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  let W = 0;
+  let H = 0;
+  const ajustar = () => {
+    W = innerWidth;
+    H = innerHeight;
+    c.width = W * dpr;
+    c.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  ajustar();
+  const colores = ['#f2b705', '#e9c46a', '#e2774a', '#2a8c82', '#c8963f', '#f0b893'];
+  const n = Math.round(Math.min(40, Math.max(12, W / 36)));
+  const piezas = Array.from({ length: n }, (_, i) => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    w: 5 + Math.random() * 5,
+    h: 2.5 + Math.random() * 3,
+    v: 0.35 + Math.random() * 0.6,
+    f: Math.random() * Math.PI * 2,
+    giro: (Math.random() - 0.5) * 0.08,
+    a: Math.random() * Math.PI,
+    color: colores[i % colores.length],
+    circulo: Math.random() > 0.75,
+  }));
+  let raf = 0;
+  let ultimo = 0;
+  const dibujar = (t: number) => {
+    raf = requestAnimationFrame(dibujar);
+    if (t - ultimo < 32) return;
+    const k = ultimo ? Math.min(3, (t - ultimo) / 16.7) : 1;
+    ultimo = t;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of piezas) {
+      p.y += p.v * k;
+      p.x += Math.sin(t / 1400 + p.f) * 0.4 * k;
+      p.a += p.giro * k;
+      if (p.y > H + 10) {
+        p.y = -10;
+        p.x = Math.random() * W;
+      }
+      ctx.globalAlpha = 0.75;
+      ctx.fillStyle = p.color;
+      if (p.circulo) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.h * 0.8, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.a);
+        // El ancho cambia con el giro para que parezca que da vueltas en el aire.
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w * Math.abs(Math.cos(t / 700 + p.f)) + 1, p.h);
+        ctx.restore();
+      }
+    }
+    ctx.globalAlpha = 1;
   };
   const visibilidad = () => {
     cancelAnimationFrame(raf);

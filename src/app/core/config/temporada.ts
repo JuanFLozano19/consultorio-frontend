@@ -11,7 +11,8 @@
  * - 24 dic desde las 6:00 p. m.: Nochebuena, con cuenta regresiva a la medianoche.
  * - 25 dic: Navidad.
  * - 31 dic: noche vieja, con las 12 uvas y cuenta regresiva al año nuevo.
- * - 1 ene: ¡feliz año nuevo! con confeti.
+ * - 1–5 ene: ¡feliz año nuevo! con confeti (y confeti en vez de nieve).
+ * - 6 ene: Día de Reyes, despedida de la Navidad.
  */
 import { Ahora, ahoraEnBogota } from './horario';
 import { PLAN_RITMO, ritmoActivo, semanaRitmo } from './ritmo';
@@ -32,10 +33,14 @@ export interface AvisoTemporada {
       | 'propositos'
       | 'inocentes'
       | 'uvas'
-      | 'fecha-especial';
+      | 'fecha-especial'
+      | 'recuperate'
+      | 'chequeo-inicio'
+      | 'carta-futuro'
+      | 'galeria-anio';
   };
   /** Ícono del aviso. */
-  icono?: 'estrella' | 'vela' | 'regalo' | 'uvas' | 'confeti';
+  icono?: 'estrella' | 'vela' | 'regalo' | 'uvas' | 'confeti' | 'corona';
 }
 
 export type Escena =
@@ -44,7 +49,8 @@ export type Escena =
   | { tipo: 'nochebuena'; faltan: string }
   | { tipo: 'navidad' }
   | { tipo: 'nochevieja'; faltan: string; anio: number }
-  | { tipo: 'anonuevo'; anio: number };
+  | { tipo: 'anonuevo'; anio: number }
+  | { tipo: 'reyes' };
 
 /** [año, mes (1-12), día] */
 type Dia = [number, number, number];
@@ -104,9 +110,49 @@ export function escenaTemporada(hoy: Date, minutos = 0): Escena | null {
   if (m === 12 && d === 31) {
     return { tipo: 'nochevieja', faltan: faltaParaMedianoche(minutos), anio: a + 1 };
   }
-  if (m === 1 && d === 1) return { tipo: 'anonuevo', anio: a };
+  if (m === 1 && d <= 5) return { tipo: 'anonuevo', anio: a };
+  if (m === 1 && d === 6) return { tipo: 'reyes' };
   return null;
 }
+
+/** Un aviso distinto cada día del 1 al 5 de enero, que lleva a las secciones del año nuevo. */
+const AVISOS_ENERO: ((a: number) => AvisoTemporada)[] = [
+  (a) => ({
+    clave: `ano-nuevo-${a}`,
+    etiqueta: `¡Feliz ${a}!`,
+    texto: 'Propósito número 1: tu chequeo preventivo.',
+    accion: { texto: 'Agenda por WhatsApp', destino: 'whatsapp' },
+    icono: 'confeti',
+  }),
+  (a) => ({
+    clave: `ano-nuevo-${a}-2`,
+    etiqueta: `¡Feliz ${a}!`,
+    texto: '¿Quedaste cansado de las fiestas? Así recuperas el ritmo, paso a paso.',
+    accion: { texto: 'Recupérate', destino: 'recuperate' },
+    icono: 'confeti',
+  }),
+  (a) => ({
+    clave: `ano-nuevo-${a}-3`,
+    etiqueta: `¡Feliz ${a}!`,
+    texto: '¿Cuándo fue tu último chequeo? Descubre qué te conviene revisar este año.',
+    accion: { texto: 'Hacer el test', destino: 'chequeo-inicio' },
+    icono: 'confeti',
+  }),
+  (a) => ({
+    clave: `ano-nuevo-${a}-4`,
+    etiqueta: `¡Feliz ${a}!`,
+    texto: 'Escríbele una carta a tu yo de diciembre: se abrirá sola a fin de año.',
+    accion: { texto: 'Escribir mi carta', destino: 'carta-futuro' },
+    icono: 'confeti',
+  }),
+  (a) => ({
+    clave: `ano-nuevo-${a}-5`,
+    etiqueta: `¡Feliz ${a}!`,
+    texto: 'Mira las postales de año nuevo del consultorio y compártelas.',
+    accion: { texto: 'Ver las postales', destino: 'galeria-anio' },
+    icono: 'confeti',
+  }),
+];
 
 export function avisoTemporada(hoy: Date, minutos = 0): AvisoTemporada | null {
   // Fechas especiales del año (Día de la Madre, Día del Médico…), salvo las noches de Navidad.
@@ -173,12 +219,15 @@ export function avisoTemporada(hoy: Date, minutos = 0): AvisoTemporada | null {
         icono: 'uvas',
       };
     case 'anonuevo':
+      return AVISOS_ENERO[d - 1](a);
+    case 'reyes':
       return {
-        clave: `ano-nuevo-${a}`,
-        etiqueta: `¡Feliz ${a}!`,
-        texto: 'Propósito número 1: tu chequeo preventivo.',
-        accion: { texto: 'Agenda por WhatsApp', destino: 'whatsapp' },
-        icono: 'confeti',
+        clave: `reyes-${a}`,
+        etiqueta: '👑 Día de Reyes',
+        texto:
+          'Hoy se despide la Navidad. ¡Gracias por celebrarla con nosotros y nos vemos en diciembre!',
+        accion: { texto: 'Ver las fotos de año nuevo', destino: 'galeria-anio' },
+        icono: 'corona',
       };
   }
   if (m === 12 && d === 28) {
@@ -205,14 +254,6 @@ export function avisoTemporada(hoy: Date, minutos = 0): AvisoTemporada | null {
       etiqueta: 'Fin de año',
       texto: 'Haz tu tarjeta con tus 3 propósitos de salud y compártela. Este 31, sin pólvora.',
       accion: { texto: 'Hacer mi tarjeta', destino: 'propositos' },
-    };
-  }
-  if (m === 1) {
-    return {
-      clave: `ano-nuevo-${a}`,
-      etiqueta: `¡Feliz ${a}!`,
-      texto: 'Propósito número 1: tu chequeo preventivo.',
-      accion: { texto: 'Agenda por WhatsApp', destino: 'whatsapp' },
     };
   }
   // 1 al 15 de diciembre: cuenta regresiva a Navidad y el regalo del día del calendario.

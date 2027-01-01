@@ -47,6 +47,12 @@ const LLAVE = 'aviso-temporada-cerrado';
               </g>
               <path d="M12 6V2" stroke="#8fd3c8" stroke-width="2" stroke-linecap="round" />
             </svg>
+          } @else if (a.icono === 'corona') {
+            <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M3 18l1.5-10 4.5 5 3-7 3 7 4.5-5L21 18z" fill="#ffd23f" />
+              <rect x="3" y="18" width="18" height="3" rx="1" fill="#e2774a" />
+              <circle cx="12" cy="4.5" r="1.6" fill="#f0b893" />
+            </svg>
           } @else if (a.icono === 'confeti') {
             <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
               <path d="M3 21l5-14 9 9z" fill="#ffd23f" />

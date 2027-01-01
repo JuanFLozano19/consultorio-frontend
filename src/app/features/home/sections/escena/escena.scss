@@ -249,3 +249,46 @@
     display: none;
   }
 }
+
+/* ----- Día de Reyes ----- */
+.fila--reyes {
+  gap: 0 clamp(18px, 4vw, 40px);
+}
+.corona {
+  width: 52px;
+  height: 44px;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.18));
+  animation: corona 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--k) * -0.9s);
+}
+.corona:nth-child(2) {
+  width: 64px;
+  height: 54px;
+}
+@keyframes corona {
+  50% {
+    transform: translateY(-5px) rotate(-3deg);
+  }
+}
+.estrella-guia {
+  position: absolute;
+  top: -34px;
+  left: calc(50% + 70px);
+  width: 26px;
+  height: 26px;
+  fill: #ffd23f;
+  filter: drop-shadow(0 0 8px rgb(255 210 63 / 0.8));
+  animation: guia 2.2s ease-in-out infinite;
+}
+@keyframes guia {
+  50% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .corona,
+  .estrella-guia {
+    animation: none;
+  }
+}

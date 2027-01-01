@@ -15,6 +15,18 @@ import { ProximasFechas } from './sections/proximas-fechas/proximas-fechas';
 import { ConsejoDia } from './sections/consejo-dia/consejo-dia';
 import { Cumpleanos } from './sections/cumpleanos/cumpleanos';
 import { BlogHome } from './sections/blog-home/blog-home';
+import { Recuperate } from './sections/recuperate/recuperate';
+import { ChequeoInicio } from './sections/chequeo-inicio/chequeo-inicio';
+import { CartaFuturo } from './sections/carta-futuro/carta-futuro';
+import { GaleriaAnio } from './sections/galeria-anio/galeria-anio';
+import {
+  cartaEscribirActiva,
+  cartaLista,
+  chequeoInicioActivo,
+  galeriaAnioActiva,
+  leerCarta,
+  recuperateActivo,
+} from '../../core/config/anio-nuevo';
 import { fechaEspecialDe } from '../../core/config/fechas-especiales';
 import { esDiaInocentes, uvasActivo } from '../../core/config/fiestas-fin';
 import { propositosActivo } from '../../core/config/propositos';
@@ -81,6 +93,10 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
     ConsejoDia,
     Cumpleanos,
     BlogHome,
+    Recuperate,
+    ChequeoInicio,
+    CartaFuturo,
+    GaleriaAnio,
     NavidadFx,
     Descargables,
     Preguntale,
@@ -120,6 +136,13 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
           <div id="uvas" class="diferido" style="--h-d: 800px; --h-m: 1300px"></div>
         }
       }
+      @if (galeriaAnio) {
+        @defer (on viewport; prefetch on idle) {
+          <app-galeria-anio />
+        } @placeholder {
+          <div id="galeria-anio" class="diferido" style="--h-d: 950px; --h-m: 930px"></div>
+        }
+      }
       <app-manifiesto />
       <app-cinta />
       @defer (on viewport; prefetch on idle) {
@@ -133,6 +156,27 @@ import { WhatsappFloat } from './sections/whatsapp-float/whatsapp-float';
           <app-propositos />
         } @placeholder {
           <div id="propositos" class="diferido" style="--h-d: 1000px; --h-m: 1900px"></div>
+        }
+      }
+      @if (recuperate) {
+        @defer (on viewport; prefetch on idle) {
+          <app-recuperate />
+        } @placeholder {
+          <div id="recuperate" class="diferido" style="--h-d: 900px; --h-m: 2100px"></div>
+        }
+      }
+      @if (chequeoInicio) {
+        @defer (on viewport; prefetch on idle) {
+          <app-chequeo-inicio />
+        } @placeholder {
+          <div id="chequeo-inicio" class="diferido" style="--h-d: 1100px; --h-m: 1900px"></div>
+        }
+      }
+      @if (carta) {
+        @defer (on viewport; prefetch on idle) {
+          <app-carta-futuro />
+        } @placeholder {
+          <div id="carta-futuro" class="diferido" style="--h-d: 720px; --h-m: 1150px"></div>
         }
       }
       @if (navidad) {
@@ -280,4 +324,16 @@ export class HomePage {
   protected readonly uvas = uvasActivo(hoyTemporada());
   /** Día de la Madre, Día del Médico, Día del Corazón… (ver fechas-especiales.ts). */
   protected readonly fecha = !!fechaEspecialDe(hoyTemporada());
+  /** Secciones de comienzo de año (ver anio-nuevo.ts). */
+  protected readonly recuperate = recuperateActivo(hoyTemporada());
+  protected readonly chequeoInicio = chequeoInicioActivo(hoyTemporada());
+  protected readonly galeriaAnio = galeriaAnioActiva(hoyTemporada());
+  /** La carta se escribe a comienzo de año y vuelve a aparecer el día que se abre. */
+  protected readonly carta =
+    cartaEscribirActiva(hoyTemporada()) ||
+    (typeof window !== 'undefined' &&
+      (() => {
+        const c = leerCarta();
+        return !!c && cartaLista(c.abre, hoyTemporada());
+      })());
 }

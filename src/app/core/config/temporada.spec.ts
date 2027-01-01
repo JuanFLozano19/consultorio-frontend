@@ -9,7 +9,7 @@ describe('avisoTemporada', () => {
   });
 
   it('del 7 de enero al 7 de febrero invita al plan «Vuelve a tu ritmo»', () => {
-    expect(avisoTemporada(dia(2027, 1, 6))?.etiqueta).toBe('¡Feliz 2027!');
+    expect(avisoTemporada(dia(2027, 1, 6))?.etiqueta).toContain('Reyes');
     const a = avisoTemporada(dia(2027, 1, 7));
     expect(a?.etiqueta).toBe('Vuelve a tu ritmo · Semana 1');
     expect(a?.accion?.destino).toBe('ritmo');
@@ -36,9 +36,14 @@ describe('avisoTemporada', () => {
     expect(avisoTemporada(dia(2026, 12, 27))?.accion?.destino).toBe('propositos');
     expect(avisoTemporada(dia(2026, 12, 28))?.accion?.destino).toBe('inocentes');
     expect(avisoTemporada(dia(2026, 12, 30))?.accion?.destino).toBe('uvas');
-    const enero = avisoTemporada(dia(2027, 1, 3));
+    const enero = avisoTemporada(dia(2027, 1, 1));
     expect(enero?.etiqueta).toBe('¡Feliz 2027!');
     expect(enero?.accion?.destino).toBe('whatsapp');
+    expect(avisoTemporada(dia(2027, 1, 2))?.accion?.destino).toBe('recuperate');
+    expect(avisoTemporada(dia(2027, 1, 3))?.accion?.destino).toBe('chequeo-inicio');
+    expect(avisoTemporada(dia(2027, 1, 4))?.accion?.destino).toBe('carta-futuro');
+    expect(avisoTemporada(dia(2027, 1, 5))?.accion?.destino).toBe('galeria-anio');
+    expect(avisoTemporada(dia(2027, 1, 6))?.etiqueta).toContain('Reyes');
   });
 
   it('cada mensaje tiene su propia clave para recordar si se cerró', () => {
@@ -98,10 +103,12 @@ describe('fechas especiales con hora', () => {
     expect(avisoTemporada(dia(2026, 12, 31), h(23, 50))?.texto).toContain('para 2027');
   });
 
-  it('el 1 de enero es año nuevo y el 2 ya no hay escena', async () => {
+  it('del 1 al 5 de enero es año nuevo, el 6 Reyes y el 7 ya no hay escena', async () => {
     const { escenaTemporada } = await import('./temporada');
     expect(escenaTemporada(dia(2027, 1, 1), 1)).toEqual({ tipo: 'anonuevo', anio: 2027 });
-    expect(escenaTemporada(dia(2027, 1, 2), 1)).toBeNull();
+    expect(escenaTemporada(dia(2027, 1, 5), 1)).toEqual({ tipo: 'anonuevo', anio: 2027 });
+    expect(escenaTemporada(dia(2027, 1, 6), 1)).toEqual({ tipo: 'reyes' });
+    expect(escenaTemporada(dia(2027, 1, 7), 1)).toBeNull();
   });
 
   it('la novena enciende una estrella por día', async () => {
